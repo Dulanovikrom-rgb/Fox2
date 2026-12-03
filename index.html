@@ -7,6 +7,17 @@
 <meta name="theme-color" content="#16121F">
 <title>FoxSpeak</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:500 16px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;background:light-dark(#FAF7F2,#16121F);color:light-dark(#1E1B26,#F5EFE6);padding:env(safe-area-inset-top) 0 0;overflow:hidden}
+#app{height:100%;overflow-y:auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
+.ov,.sheet,.modal,.drop{display:none}
+nav#nav{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5;background:light-dark(#FFFFFF,#221C31)}
+.boot-err{margin:40px auto;max-width:340px;padding:20px;text-align:center;border:1px solid light-dark(#E8E2D9,#332B45);border-radius:18px}
+.boot-err code{display:block;margin-top:10px;font-size:12px;color:light-dark(#DC2626,#F87171);word-break:break-all;text-align:left}
+</style>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,10 +32,10 @@
  <div class="row" style="gap:10px"><button class="btn g" style="flex:1" id="hb" type="button"></button><button class="btn g" id="vb" type="button">&#128483;&#65039;</button></div>
 </div>
 <div class="sheet" id="sh"><div class="sl" id="sl"></div><div class="dots" id="dt"></div><div style="padding:0 24px"><button class="btn big" id="shx" type="button"></button></div></div>
-<div class="ov" id="tour" style="background:#000d;justify-content:center;align-items:center;z-index:25"><div class="glass" style="padding:24px;max-width:340px;text-align:center"><div class="note" id="tn"></div><p id="tp"></p><button class="btn" id="tb2" type="button"></button></div></div>
+<div class="ov" id="tour"><div class="glass" style="padding:24px;max-width:340px;text-align:center"><div class="note" id="tn"></div><p id="tp"></p><button class="btn" id="tb2" type="button"></button></div></div>
 <div class="modal" id="md"><div class="glass mbox" id="mb"></div></div>
-<div class="modal" id="vm" style="align-items:flex-end;padding:0"><div class="glass mbox" id="vsh" style="max-width:none;width:100%;border-radius:28px 28px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))"></div></div>
-<div class="ov" id="tr"><div class="row sp"><button class="btn g" id="trx" type="button">&#10005;</button><b id="trt"></b><span id="trs" class="mut"></span></div><div id="trb" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center"></div></div>
+<div class="modal" id="vm"><div class="glass mbox" id="vsh"></div></div>
+<div class="ov" id="tr"><div class="row sp"><button class="btn g" id="trx" type="button">&#10005;</button><b id="trt"></b><span id="trs" class="mut"></span></div><div id="trb"></div></div>
 <div class="drop glass" id="dr"></div>
 <script src="i18n.js"></script>
 <script src="content.js"></script>
