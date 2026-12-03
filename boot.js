@@ -1,45 +1,45 @@
-/* FoxSpeak 2.0 — boot.js: запуск с защитой и диагностикой. Пустого экрана не бывает. */
+/* FoxSpeak 2.0 — boot.js. Диагностика сборки + защита запуска. */
 (function(){
 'use strict';
-function fail(where,err){
- try{console.error('FoxSpeak boot:',where,err)}catch(e){}
- var a=document.getElementById('app');
- if(a)a.innerHTML='<div class="boot-err"><h2>Не запустилось</h2><p>Модуль: '+where+'</p><code>'+String(err&&err.message||err)+'</code><p>Обнови страницу. Если повторяется — пришли этот текст.</p></div>';
+var app=document.getElementById('app');
+function box(title,text,list){
+ if(!app)return;
+ var h='<div class="boot-err"><h2>'+title+'</h2><p>'+text+'</p>';
+ if(list)h+='<code>'+list+'</code>';
+ h+='</div>';
+ app.innerHTML=h;
 }
-window.FoxBoot={fail:fail};
-async function start(){
- var need=[
-  [typeof LN,'i18n.js'],
-  [typeof METH,'content.js'],
-  [typeof CH2,'cheats.js'],
-  [typeof PHRASES,'phrases.js'],
-  [typeof FoxState,'state.js'],
-  [typeof FoxAudio,'audio.js'],
-  [typeof FoxMusic,'music.js'],
-  [typeof FoxProgress,'progress.js'],
-  [typeof FoxSprint,'sprint.js'],
-  [typeof FoxGames,'games.js'],
-  [typeof FoxScreens,'screens.js'],
-  [typeof FoxExtras,'extras.js']
- ];
+function has(name){
+ try{return typeof window[name]!=='undefined'}catch(e){return false}
+}
+function defined(expr){
+ try{return eval('typeof '+expr)!=='undefined'}catch(e){return false}
+}
+function start(){
  var missing=[];
- for(var j=0;j<need.length;j++){if(need[j][0]==='undefined')missing.push(need[j][1])}
+ if(!defined('LN'))missing.push('i18n.js');
+ if(!defined('METH'))missing.push('content.js');
+ if(!defined('CH2'))missing.push('cheats.js');
+ if(!defined('PHRASES'))missing.push('phrases.js');
+ if(!has('FoxState'))missing.push('state.js');
+ if(!has('FoxAudio'))missing.push('audio.js');
+ if(!has('FoxMusic'))missing.push('music.js');
+ if(!has('FoxProgress'))missing.push('progress.js');
+ if(!has('FoxSprint'))missing.push('sprint.js');
+ if(!has('FoxGames'))missing.push('games.js');
+ if(!has('FoxScreens'))missing.push('screens.js');
+ if(!has('FoxExtras'))missing.push('extras.js');
  if(missing.length){
-  var a=document.getElementById('app');
-  if(a)a.innerHTML='<div class="boot-err"><h2>Каркас работает</h2><p>Осталось залить файлы:</p><code>'+missing.join('<br>')+'</code><p>Это нормально на этапе сборки. Залей следующий файл по плану.</p></div>';
+  box('Каркас работает','Осталось залить файлы:',missing.join('<br>'));
   return;
  }
- var steps=[
-  ['state',function(){return FoxState.init()}],
-  ['progress',function(){return FoxProgress.init()}],
-  ['games',function(){return FoxGames.init()}],
-  ['screens',function(){return FoxScreens.render()}],
-  ['fox',function(){return typeof FoxChar!=='undefined'&&FoxChar.init()}]
- ];
- for(var i=0;i<steps.length;i++){
-  try{await steps[i][1]()}catch(err){fail(steps[i][0],err);return}
- }
+ try{FoxState.init()}catch(e){box('Ошибка запуска','state.js',String(e&&e.message||e));return}
+ try{FoxProgress.init()}catch(e){box('Ошибка запуска','progress.js',String(e&&e.message||e));return}
+ try{FoxGames.init()}catch(e){box('Ошибка запуска','games.js',String(e&&e.message||e));return}
+ try{FoxScreens.render()}catch(e){box('Ошибка запуска','screens.js',String(e&&e.message||e));return}
+ try{if(has('FoxChar'))FoxChar.init()}catch(e){}
 }
+window.FoxBoot={box:box};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
 else start();
 })();
