@@ -1,0 +1,24 @@
+/* FoxSpeak 2.0 — state.js: память и прогресс. IndexedDB foxspeak, ключ S. */
+'use strict';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const GOAL=60;
+let S={lang:'ru',acc:'en-US',rate:1,pitch:1,vol:1,learned:{},cyc:{},today:0,day:'',days:{},words:0,secs:0,seen:0,lofi:false,amode:'w',sr:{},timer:12,diff:'auto',tele:[],hist:[],sw:0};
+const DB={db:null,
+ open(){return new Promise(r=>{try{const q=indexedDB.open('foxspeak',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{this.db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})},
+ get(k){return new Promise(r=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})},
+ set(k,v){try{this.db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}};
+const save=()=>DB.set('S',S);
+const today=()=>new Date().toISOString().slice(0,10);
+function hist(v){S.hist=(S.hist||[]).concat(v?1:0).slice(-10)}
+const FoxState={
+ async init(){
+  await DB.open();
+  const s=await DB.get('S');
+  if(s)Object.assign(S,s);
+  else{const n=(navigator.language||'ru').slice(0,2);S.lang=(typeof LN!=='undefined'&&LN[n])?n:'ru'}
+  if(S.day!==today()){S.day=today();S.today=0}
+  save();
+ }
+};
+window.FoxState=FoxState;
