@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#16121F">
+<title>FoxSpeak</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<nav class="glass" id="nav"></nav>
+<div class="ov" id="sp">
+ <div class="row sp"><button class="btn g" id="spx" type="button">&#10005;</button><div class="mut" id="hud"></div><div class="mut" id="tt"></div></div>
+ <div class="bar" style="margin-top:10px"><i id="tb"></i></div>
+ <div class="mut" id="cal" style="margin-top:8px;text-align:center"></div>
+ <div class="seg" id="am" role="group"><button class="pill sel" id="amw" type="button" aria-pressed="true"></button><button class="pill" id="amm" type="button" aria-pressed="false"></button></div>
+ <div class="scene"><div class="card" id="cd"><div class="face glass" id="fr"></div><div class="face glass back" id="bk"></div></div></div>
+ <div class="row" style="gap:10px"><button class="btn g" style="flex:1" id="hb" type="button"></button><button class="btn g" id="vb" type="button">&#128483;&#65039;</button></div>
+</div>
+<div class="sheet" id="sh"><div class="sl" id="sl"></div><div class="dots" id="dt"></div><div style="padding:0 24px"><button class="btn big" id="shx" type="button"></button></div></div>
+<div class="ov" id="tour" style="background:#000d;justify-content:center;align-items:center;z-index:25"><div class="glass" style="padding:24px;max-width:340px;text-align:center"><div class="note" id="tn"></div><p id="tp"></p><button class="btn" id="tb2" type="button"></button></div></div>
+<div class="modal" id="md"><div class="glass mbox" id="mb"></div></div>
+<div class="modal" id="vm" style="align-items:flex-end;padding:0"><div class="glass mbox" id="vsh" style="max-width:none;width:100%;border-radius:28px 28px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))"></div></div>
+<div class="ov" id="tr"><div class="row sp"><button class="btn g" id="trx" type="button">&#10005;</button><b id="trt"></b><span id="trs" class="mut"></span></div><div id="trb" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center"></div></div>
+<div class="drop glass" id="dr"></div>
+<script src="i18n.js"></script>
+<script src="content.js"></script>
+<script src="cheats.js"></script>
+<script src="phrases.js"></script>
+<script src="state.js"></script>
+<script src="audio.js"></script>
+<script src="music.js"></script>
+<script src="progress.js"></script>
+<script src="sprint.js"></script>
+<script src="games.js"></script>
+<script src="screens.js"></script>
+<script src="extras.js"></script>
+<script src="fox.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
