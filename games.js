@@ -1,7 +1,7 @@
-/* FoxSpeak 2.0 — games.js: 4 тренажёра. Дублёр, Караоке, Эхо-повтор, Лисий след. */
+/* FoxSpeak 2.0 — games.js: 4 тренажёра с понятными инструкциями и рабочим проигрыванием записи. */
 'use strict';
 const FoxGames=(()=>{
- let mode=null,idx=0,score=0,total=5,trlOff=0,rec=null,chunks=[],recOn=false,rhyTimer=null;
+ let mode=null,idx=0,score=0,total=5,trlOff=0,rec=null,chunks=[],recOn=false,rhyTimer=null,lastURL=null;
 
  function el(id){return document.getElementById(id)}
  function open(){var e=el('tr');if(e)e.classList.add('on')}
@@ -24,6 +24,26 @@ const FoxGames=(()=>{
  }
  function pickIdx(n){return Math.floor(Math.random()*n)}
 
+ function mime(){
+  var list=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'];
+  if(!window.MediaRecorder)return '';
+  for(var i=0;i<list.length;i++){
+   try{if(MediaRecorder.isTypeSupported(list[i]))return list[i]}catch(e){}
+  }
+  return '';
+ }
+ function playMine(url){
+  var old=document.getElementById('myaudio');
+  if(old)old.remove();
+  var a=document.createElement('audio');
+  a.id='myaudio';a.src=url;a.controls=true;a.setAttribute('playsinline','');
+  a.style.width='100%';a.style.marginTop='10px';
+  var host=el('sres')||el('trb');
+  if(host)host.appendChild(a);
+  var p=a.play();
+  if(p&&p.catch)p.catch(function(){FoxAudio.toast('Нажми ▶ чтобы послушать себя')});
+ }
+
  function start(m){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast('База пуста');return}
   mode=m;idx=0;score=0;
@@ -37,27 +57,31 @@ const FoxGames=(()=>{
 
  function dub(){
   head(t('n1'),(idx+1)+' / '+total);
-  var a=PHRASES[pickIdx(PHRASES.length)];
-  var b=PHRASES[pickIdx(PHRASES.length)];
-  var ins=(typeof D!=='undefined'&&D.dubin)?t('dubin'):'Слушай A → повтори B вслух за диктором → отметь, получилось ли';
-  el('trb').innerHTML='<div class="ins">'+ins+'</div><div class="glass" style="padding:16px"><div class="mut">A</div><h3>'+a.e.join(' ')+'</h3><button class="btn g" id="pa" type="button">'+t('uhear')+'</button></div><div class="glass" style="padding:16px"><div class="mut">B</div><h3>'+b.e.join(' ')+'</h3><div class="note">'+P(b)+'</div></div><div class="row" style="gap:8px"><button class="btn" style="flex:1" id="dok" type="button">'+t('aok')+'</button><button class="btn g" style="flex:1" id="dno" type="button">'+t('aretry')+'</button></div>';
-  el('pa').onclick=function(){say(a.e.join(' '),'en-US')};
-  say(a.e.join(' '),'en-US');
-  setTimeout(function(){say(b.e.join(' '),'en-US')},1800);
+  var p=PHRASES[pickIdx(PHRASES.length)];
+  el('trb').innerHTML='<div class="ins">Диктор скажет фразу. Повтори её вслух сразу за ним, как актёр дублирует фильм. Потом отметь честно.</div>'
+   +'<div class="em">'+EM(p)+'</div>'
+   +'<h2>'+p.e.join(' ')+'</h2>'
+   +'<div class="note">'+P(p)+'</div>'
+   +'<button class="btn g" id="pa" type="button">▶ Послушать диктора</button>'
+   +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="dok" type="button">Повторил чётко</button><button class="btn g" style="flex:1" id="dno" type="button">Ещё раз</button></div>';
+  el('pa').onclick=function(){say(p.e.join(' '),'en-US')};
+  say(p.e.join(' '),'en-US');
   el('dok').onclick=function(){score++;step(dub)};
-  el('dno').onclick=function(){step(dub)};
+  el('dno').onclick=function(){say(p.e.join(' '),'en-US')};
  }
 
  function rhy(){
   head(t('n2'),(idx+1)+' / '+total);
   var p=PHRASES[pickIdx(PHRASES.length)];
   var words=p.e.map(function(w,i){return '<span class="sy pill" data-k="'+i+'" style="margin:4px">'+w+'</span>'}).join('');
-  el('trb').innerHTML='<div class="pills" id="rw">'+words+'</div><div class="note">'+P(p)+'</div><button class="btn big" id="rgo" type="button">'+t('chk')+'</button>';
+  el('trb').innerHTML='<div class="ins">Нажми старт. Слова будут загораться по очереди — читай их вслух в такт, как в караоке.</div>'
+   +'<div class="pills" id="rw">'+words+'</div><div class="note">'+P(p)+'</div>'
+   +'<button class="btn big" id="rgo" type="button">▶ Старт</button>';
   el('rgo').onclick=function(){
    var nodes=el('rw').querySelectorAll('.sy');
    var k=0;
+   el('rgo').disabled=true;
    if(window.FoxMusic)FoxMusic.pause();
-   say(p.e.join(' '),'en-US');
    rhyTimer=setInterval(function(){
     nodes.forEach(function(n){n.classList.remove('sel')});
     if(k>=nodes.length){
@@ -68,37 +92,50 @@ const FoxGames=(()=>{
     nodes[k].classList.add('sel');
     if(window.FoxAudio)FoxAudio.beep(k===0);
     k++;
-   },420);
+   },600);
   };
  }
 
  function sha(){
   head(t('n3'),(idx+1)+' / '+total);
   var p=PHRASES[pickIdx(PHRASES.length)];
-  el('trb').innerHTML='<div class="em">'+EM(p)+'</div><h2>'+p.e.join(' ')+'</h2><div class="note">'+P(p)+'</div><button class="btn g" id="sref" type="button">'+t('aref')+'</button><button class="btn big abtn" id="srec" type="button">'+t('abm')+'</button><div id="sres"></div>';
+  el('trb').innerHTML='<div class="ins">Сначала послушай диктора. Потом запиши себя и сравни — похоже или нет.</div>'
+   +'<div class="em">'+EM(p)+'</div><h2>'+p.e.join(' ')+'</h2><div class="note">'+P(p)+'</div>'
+   +'<button class="btn g" id="sref" type="button">▶ Послушать диктора</button>'
+   +'<button class="btn big abtn" id="srec" type="button">🎤 Записать себя</button>'
+   +'<div id="sres"></div>';
   el('sref').onclick=function(){say(p.e.join(' '),'en-US')};
   el('srec').onclick=function(){shaToggle(p)};
-  say(p.e.join(' '),'en-US');
  }
  function shaToggle(p){
   if(recOn){stopSha();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){FoxAudio.toast(t('anomic'));return}
   if(window.FoxMusic)FoxMusic.pause();
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-   chunks=[];rec=new MediaRecorder(stream);
-   rec.ondataavailable=function(e){chunks.push(e.data)};
+   chunks=[];
+   var mt=mime();
+   rec=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream);
+   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
    rec.onstop=function(){
     stream.getTracks().forEach(function(tr){tr.stop()});
-    var url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));
-    var au=new Audio(url);
-    el('sres').innerHTML='<div class="row" style="gap:8px;margin-top:10px"><button class="btn g" style="flex:1" id="spl" type="button">'+t('alis')+'</button><button class="btn" style="flex:1" id="sok" type="button">'+t('aok')+'</button></div>';
-    el('spl').onclick=function(){au.play()};
+    var type=(rec&&rec.mimeType)||mt||'audio/mp4';
+    var blob=new Blob(chunks,{type:type});
+    if(lastURL){try{URL.revokeObjectURL(lastURL)}catch(e){}}
+    lastURL=URL.createObjectURL(blob);
+    el('sres').innerHTML='<div class="mut" style="margin-top:10px">Твоя запись:</div>';
+    playMine(lastURL);
+    var row=document.createElement('div');
+    row.className='row';row.style.gap='8px';row.style.marginTop='10px';
+    row.innerHTML='<button class="btn g" style="flex:1" id="sref2" type="button">▶ Диктор</button><button class="btn" style="flex:1" id="sok" type="button">Похоже</button><button class="btn g" style="flex:1" id="sno" type="button">Ещё раз</button>';
+    el('sres').appendChild(row);
+    el('sref2').onclick=function(){say(p.e.join(' '),'en-US')};
     el('sok').onclick=function(){if(window.FoxMusic)FoxMusic.resume();score++;step(sha)};
+    el('sno').onclick=function(){sha()};
     if(window.FoxMusic)FoxMusic.resume();
    };
    rec.start();recOn=true;
    var b=el('srec');
-   if(b){b.textContent=t('abs');b.classList.add('rec')}
+   if(b){b.textContent='⏹ Стоп';b.classList.add('rec')}
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
    FoxAudio.toast(t('anomic'));
@@ -109,7 +146,7 @@ const FoxGames=(()=>{
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
   var b=el('srec');
-  if(b){b.textContent=t('abm');b.classList.remove('rec')}
+  if(b){b.textContent='🎤 Записать себя';b.classList.remove('rec')}
  }
 
  function trl(){
@@ -123,16 +160,16 @@ const FoxGames=(()=>{
   }
   opts=shuffle(opts);
   var btns=opts.map(function(k){return '<button class="pill" data-k="'+k+'" type="button" style="width:100%;margin:5px 0">'+P(PHRASES[k])+'</button>'}).join('');
-  el('trb').innerHTML='<div class="em">'+EM(p)+'</div><h2>'+p.e.join(' ')+'</h2><div id="to">'+btns+'</div><button class="btn g" id="tex" type="button">'+t('uback')+'</button>';
+  el('trb').innerHTML='<div class="ins">Что значит эта фраза? Выбери правильный перевод.</div>'
+   +'<div class="em">'+EM(p)+'</div><h2>'+p.e.join(' ')+'</h2><div id="to">'+btns+'</div>';
   el('to').querySelectorAll('button').forEach(function(b){
    b.onclick=function(){
     var k=+b.getAttribute('data-k');
     if(k===i){score++;b.classList.add('sel');if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok)}
     else{if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no)}
-    setTimeout(function(){step(trl)},600);
+    setTimeout(function(){step(trl)},700);
    };
   });
-  el('tex').onclick=close;
   say(p.e.join(' '),'en-US');
  }
 
@@ -145,7 +182,9 @@ const FoxGames=(()=>{
   stopAll();
   var names={dub:1,rhy:2,sha:3,trl:4};
   head(t('n'+(names[mode]||1)),'');
-  el('trb').innerHTML='<div class="em">🏆</div><h2>'+score+' / '+total+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="tag" type="button">'+t('aretry')+'</button><button class="btn g" id="tex2" type="button">'+t('uback')+'</button>';
+  el('trb').innerHTML='<div class="em">🏆</div><h2>'+score+' / '+total+'</h2>'
+   +'<button class="btn big" id="tag" type="button">Ещё раз</button>'
+   +'<button class="btn g" id="tex2" type="button">Выйти</button>';
   el('tag').onclick=function(){start(mode)};
   el('tex2').onclick=close;
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
