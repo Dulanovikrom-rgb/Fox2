@@ -1,10 +1,29 @@
-/* FoxSpeak 2.0 — sprint.js: спринт, таймер, сборка слов, микрофон, подсказка, тур. */
+/* FoxSpeak 2.0 — sprint.js: спринт, таймер, слова, микрофон с рабочим плеером, подсказка, тур. */
 'use strict';
 const FoxSprint=(()=>{
- let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false;
+ let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false,lastURL=null;
 
  function el(id){return document.getElementById(id)}
  function show(on){var e=el('sp');if(e)e.classList.toggle('on',!!on)}
+
+ function mime(){
+  var list=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'];
+  if(!window.MediaRecorder)return '';
+  for(var i=0;i<list.length;i++){
+   try{if(MediaRecorder.isTypeSupported(list[i]))return list[i]}catch(e){}
+  }
+  return '';
+ }
+ function playMine(url,host){
+  var old=document.getElementById('myaudio2');
+  if(old)old.remove();
+  var a=document.createElement('audio');
+  a.id='myaudio2';a.src=url;a.controls=true;a.setAttribute('playsinline','');
+  a.style.width='100%';a.style.marginTop='8px';
+  if(host)host.appendChild(a);
+  var p=a.play();
+  if(p&&p.catch)p.catch(function(){FoxAudio.toast('Нажми ▶ чтобы послушать себя')});
+ }
 
  function open(){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast('База пуста');return}
@@ -56,7 +75,6 @@ const FoxSprint=(()=>{
   limit=S.timer||12;
   render();
   if(limit>0)startTimer();
-  say(cur.e.join(' '),'en-US');
  }
 
  function startTimer(){
@@ -86,11 +104,18 @@ const FoxSprint=(()=>{
   var fr=el('fr'),bk=el('bk');
   el('cd').classList.remove('f');
   if(S.amode==='m'){
-   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+P(cur)+'</h2><div class="ins">'+t('ainm')+'</div><button class="btn big abtn" id="rb" type="button">'+t('abm')+'</button>';
+   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+P(cur)+'</h2>'
+    +'<div class="ins">Скажи эту фразу по-английски вслух. Нажми запись, говори, нажми стоп — послушаешь себя.</div>'
+    +'<button class="btn g" id="rf0" type="button">▶ Послушать диктора</button>'
+    +'<button class="btn big abtn" id="rb" type="button">🎤 Записать себя</button>';
+   el('rf0').onclick=function(){say(cur.e.join(' '),'en-US')};
    el('rb').onclick=toggleRec;
   }else{
    var pills=bank.map(function(w,i){return '<button class="pill" data-i="'+i+'" type="button">'+w+'</button>'}).join('');
-   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+P(cur)+'</h2><div class="ins">'+t('ainw')+'</div><div class="pills" id="pk">'+pills+'</div><div class="note" id="ans"></div><button class="btn big abtn" id="ck" type="button">'+t('chk')+'</button>';
+   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+P(cur)+'</h2>'
+    +'<div class="ins">Собери эту фразу по-английски: нажимай слова в правильном порядке.</div>'
+    +'<div class="pills" id="pk">'+pills+'</div><div class="note" id="ans"></div>'
+    +'<button class="btn big abtn" id="ck" type="button">'+t('chk')+'</button>';
    var pk=el('pk');
    pk.querySelectorAll('button').forEach(function(b){
     b.onclick=function(){
@@ -162,7 +187,6 @@ const FoxSprint=(()=>{
    var i=Math.round(el('sl').scrollLeft/el('sl').clientWidth);
    el('dt').querySelectorAll('i').forEach(function(d,k){d.classList.toggle('on',k===i)});
   };
-  say(assoc,S.lang==='ru'?'ru-RU':'en-US');
  }
 
  function toggleRec(){
@@ -170,17 +194,21 @@ const FoxSprint=(()=>{
   if(!navigator.mediaDevices||!window.MediaRecorder){FoxAudio.toast(t('anomic'));setMode('w');return}
   if(window.FoxMusic)FoxMusic.pause();
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-   chunks=[];rec=new MediaRecorder(stream);
-   rec.ondataavailable=function(e){chunks.push(e.data)};
+   chunks=[];
+   var mt=mime();
+   rec=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream);
+   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
    rec.onstop=function(){
     stream.getTracks().forEach(function(tr){tr.stop()});
-    var blob=new Blob(chunks,{type:'audio/webm'});
-    var url=URL.createObjectURL(blob);
-    selfAssess(url);
+    var type=(rec&&rec.mimeType)||mt||'audio/mp4';
+    var blob=new Blob(chunks,{type:type});
+    if(lastURL){try{URL.revokeObjectURL(lastURL)}catch(e){}}
+    lastURL=URL.createObjectURL(blob);
+    selfAssess(lastURL);
    };
    rec.start();recOn=true;
    var b=el('rb');
-   if(b){b.textContent=t('abs');b.classList.add('rec')}
+   if(b){b.textContent='⏹ Стоп';b.classList.add('rec')}
    el('cal').textContent=t('ainr');
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
@@ -193,17 +221,20 @@ const FoxSprint=(()=>{
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
   var b=el('rb');
-  if(b){b.textContent=t('abm');b.classList.remove('rec')}
+  if(b){b.textContent='🎤 Записать себя';b.classList.remove('rec')}
  }
 
  function selfAssess(url){
-  var audio=new Audio(url);
+  stopTimer();
   el('cd').classList.add('f');
-  el('bk').innerHTML='<h2>'+cur.e.join(' ')+'</h2><div class="row" style="gap:8px;justify-content:center"><button class="btn g" id="pl" type="button">'+t('alis')+'</button><button class="btn g" id="rf" type="button">'+t('aref')+'</button></div><div class="row" style="gap:8px"><button class="btn" style="flex:1" id="ok2" type="button">'+t('aok')+'</button><button class="btn g" style="flex:1" id="no2" type="button">'+t('aretry')+'</button></div>';
-  el('pl').onclick=function(){audio.play()};
+  el('bk').innerHTML='<h2>'+cur.e.join(' ')+'</h2>'
+   +'<div class="mut">Твоя запись:</div><div id="myhost"></div>'
+   +'<button class="btn g" id="rf" type="button">▶ Диктор ещё раз</button>'
+   +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="ok2" type="button">Похоже</button><button class="btn g" style="flex:1" id="no2" type="button">Ещё раз</button></div>';
+  playMine(url,el('myhost'));
   el('rf').onclick=function(){say(cur.e.join(' '),'en-US')};
   el('ok2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();win()};
-  el('no2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();miss(false)};
+  el('no2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();render();if(limit>0)startTimer()};
  }
 
  function tour(done){
