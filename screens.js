@@ -38,9 +38,9 @@ const FoxScreens=(()=>{
   if(!n)return;
   var names=N[S.lang]||N.ru;
   var keys=['home','mat','trn','prof'];
+  var labels=[names[0],names[1],t('trn'),names[2]];
   n.innerHTML=keys.map(function(k,i){
-   var label=(i===3)?names[2]:names[i];
-   return '<button data-t="'+k+'" type="button" class="'+(tab===k?'on':'')+'">'+label+'</button>';
+   return '<button data-t="'+k+'" type="button" class="'+(tab===k?'on':'')+'">'+labels[i]+'</button>';
   }).join('');
   n.querySelectorAll('button').forEach(function(b){
    b.onclick=function(){setNav(b.getAttribute('data-t'))};
@@ -57,9 +57,8 @@ const FoxScreens=(()=>{
   var goalPct=Math.min(100,Math.round((S.today||0)/GOAL*100));
   var langOpts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   return '<div class="stage">'
-   +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng" aria-label="'+t('ulang')+'">'+langOpts+'</select></div>'
+   +'<div class="row sp stg-top" style="right:64px"><h1>FoxSpeak</h1><select id="lng" aria-label="'+t('ulang')+'">'+langOpts+'</select></div>'
    +'<div class="note stg-q" id="fq"></div>'
-   +'<div class="note tapme" id="tm">'+t('tapme')+'</div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox"></div>'
    +'<div class="hbar">'
    +'<div class="glass hprog"><div class="bar" style="flex:1"><i style="width:'+goalPct+'%"></i></div><b>'+(S.today||0)+' / '+GOAL+'</b></div>'
@@ -74,9 +73,9 @@ const FoxScreens=(()=>{
   var body='';
   if(mtab==='k1'){
    var rows=PR.map(function(p){return CO.map(function(c){return '<button class="pill" data-say="'+esc(cf(p,c))+'" type="button">'+esc(cf(p,c))+'</button>'}).join('')}).join('');
-   body='<h2>'+t('k1')+'</h2><div class="pills">'+rows+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
+   body='<h2>'+t('k1')+'</h2><p class="mut">Нажимай таблетку — услышишь фразу. Меняй местоимение и время.</p><div class="pills">'+rows+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
   }else if(mtab==='k2'){
-   body='<h2>'+t('k2')+'</h2><div class="kb">'+ALPHA.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+DIG.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
+   body='<h2>'+t('k2')+'</h2><p class="mut">Буква и её звук. Нажми — послушай.</p><div class="kb">'+ALPHA.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+DIG.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
    body='<h2>'+t('k3')+'</h2><p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var title=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
@@ -108,11 +107,17 @@ const FoxScreens=(()=>{
  }
 
  function trn(){
-  var cards=[['dub','n1','#E85D14'],['rhy','n2','#0E9F6E'],['sha','n3','#7C3AED'],['trl','n4','#B45309']];
-  var icons={dub:'🎬',rhy:'🎵',sha:'🔊',trl:'🐾'};
+  var cards=[
+   ['dub','n1','#E85D14','🎬','Слушай и повторяй вслух'],
+   ['rhy','n2','#0E9F6E','🎵','Читай по слогам в ритм'],
+   ['sha','n3','#7C3AED','🎤','Запиши себя и сравни'],
+   ['trl','n4','#B45309','🐾','Угадай перевод']
+  ];
   return '<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
-   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+icons[c[0]]+'</span><b>'+t(c[1])+'</b></button>';
-  }).join('')+'</div><h2>'+t('vk')+'</h2><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>';
+   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+c[3]+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+c[4]+'</span></button>';
+  }).join('')+'</div>'
+   +'<h2>'+t('vk')+'</h2><p class="mut">Свои слова: добавь, послушай, повтори.</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
+   +'<div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
  }
 
  function prof(){
@@ -138,7 +143,7 @@ const FoxScreens=(()=>{
     return '<details class="glass" style="padding:12px;margin-bottom:8px"><summary><b>'+m[0]+' '+mth(i,false)+'</b></summary><p class="mut">'+esc(sub)+'</p><p>'+mth(i,true)+'</p></details>';
    }).join('')
    +'<h2>'+t('bell')+'</h2><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
-   +'<h2>'+t('fbk')+'</h2><button class="sgt-s" id="fb" type="button">'+t('sgt')+'</button>';
+   +'<h2>'+t('fbk')+'</h2><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>';
  }
 
  function bind(){
@@ -155,6 +160,8 @@ const FoxScreens=(()=>{
   if(bdg)bdg.onclick=function(){tab='mat';mtab='lv';render()};
   var vo=el('vopen');
   if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};
+  var fbt=el('fbtop');
+  if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;render()}});
   document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){lvOpen=b.getAttribute('data-lv');render()}});
   var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
