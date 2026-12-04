@@ -1,4 +1,4 @@
-/* FoxSpeak 2.0 — fox.js: Лис говорит сам, без лишних надписей. */
+/* FoxSpeak — fox.js: Лис говорит сам, приветствие по ситуации. */
 'use strict';
 const FoxChar=(()=>{
  const R={
@@ -26,14 +26,14 @@ const FoxChar=(()=>{
      ky:['Салам! Жеңилден баштайлыбы?','Беш мүнөт — күн эсептелет.','Мен даярмын. Сен?'],
      tr:['Merhaba! Kolaydan başlayalım mı?','Beş dakika — gün sayılır.','Ben hazırım. Sen?'],
      tk:['Salam! Ýeňilden başlalyňmy?','Bäş minut — gün hasaplanýar.','Men taýýar. Sen?']},
-  D:{ru:['Давно не виделись. Я не сердюсь.','Вернулся? Отлично. Начнём заново.','Я тут ждал. Пойдём?'],
-     tt:['Күптән күрешмәдек. Мин ачуланмыйм.','Кайттыңмы? Бик яхшы.','Мин көттем. Киттекме?'],
-     uz:['Ko‘rishmaganimizga ancha bo‘ldi.','Qaytdingmi? Ajoyib.','Kutdim. Ketdikmi?'],
-     tg:['Дирӯз надида будем.','Баргаштӣ? Аъло.','Интизор будам. Рафтем?'],
-     kk:['Көріспегелі көп болды.','Қайттың ба? Тамаша.','Күттім. Кеттік пе?'],
-     ky:['Көрүшпөгөнүбүзгө көп болду.','Кайттыңбы? Сонун.','Күттүм. Кеттикпи?'],
-     tr:['Görüşmeyeli uzun zaman oldu.','Döndün mü? Harika.','Bekledim. Başlayalım mı?'],
-     tk:['Görüşmänimize köp boldy.','Gaýtdyňmy? Ajaýyp.','Garaşdym. Başlalyňmy?']},
+  D:{ru:['Давно не виделись. Я не сердюсь.','Рад снова тебя видеть. Начнём?','Я тут ждал. Пойдём?'],
+     tt:['Күптән күрешмәдек. Мин ачуланмыйм.','Сине яңадан күрүемә шат.','Мин көттем. Киттекме?'],
+     uz:['Ko‘rishmaganimizga ancha bo‘ldi.','Seni yana ko‘rganimdan xursandman.','Kutdim. Ketdikmi?'],
+     tg:['Дирӯз надида будем.','Аз дидани дубораат шодам.','Интизор будам. Рафтем?'],
+     kk:['Көріспегелі көп болды.','Сені қайта көргеніме қуаныштымын.','Күттім. Кеттік пе?'],
+     ky:['Көрүшпөгөнүбүзгө көп болду.','Сени кайра көргөнүмө кубанычтамын.','Күттүм. Кеттикпи?'],
+     tr:['Görüşmeyeli uzun zaman oldu.','Seni tekrar görmek güzel.','Bekledim. Başlayalım mı?'],
+     tk:['Görüşmänimize köp boldy.','Seni ýene görenime şat.','Garaşdym. Başlalyňmy?']},
   E:{ru:['{n} слов за спринт. Красиво!','Вот это темп! Ещё заход?','Ты растёшь. Я вижу.'],
      tt:['Спринтта {n} сүз. Матур!','Менә темп! Тагын бер?','Син үсәсең. Күрәм.'],
      uz:['Sprintda {n} ta so‘z. Zo‘r!','Ana tempo! Yana bir?','Sen o‘syapsan. Ko‘ryapman.'],
@@ -41,7 +41,15 @@ const FoxChar=(()=>{
      kk:['Спринтте {n} сөз. Керемет!','Міне қарқын! Тағы бір?','Сен өсіп келесің. Көремін.'],
      ky:['Спринтте {n} сөз. Сонун!','Мына ылдамдык! Дагы бир?','Сен өсүп жатасың. Көрөм.'],
      tr:['Sprintte {n} kelime. Harika!','İşte tempo! Bir daha?','Büyüyorsun. Görüyorum.'],
-     tk:['Sprintde {n} söz. Ajaýyp!','Ine temp! Ýene bir?','Sen ösýärsiň. Görýärin.']}
+     tk:['Sprintde {n} söz. Ajaýyp!','Ine temp! Ýene bir?','Sen ösýärsiň. Görýärin.']},
+  F:{ru:['Привет! Я твой лис. Научу говорить по-английски.','Первый раз здесь? Начнём с простого.','Здравствуй! Пять минут — и ты скажешь первую фразу.'],
+     tt:['Сәлам! Мин синең төлкең. Инглизчә сөйләргә өйрәтәм.','Беренче тапкырмы? Гади генәдән башлыйк.','Сәлам! Биш минут — һәм беренче фраза.'],
+     uz:['Salom! Men sening tulkiringman. Inglizcha gapirishni o‘rgataman.','Birinchimi? Osonidan boshlaymiz.','Salom! Besh daqiqa — va birinchi ibora.'],
+     tg:['Салом! Ман рӯбоҳи ту ҳастам. Англисӣ меомӯзам.','Бори аввал? Аз осон оғоз мекунем.','Салом! Панҷ дақиқа — ва ҷумлаи аввал.'],
+     kk:['Сәлем! Мен сенің түлкіңмін. Ағылшынша үйретемін.','Бірінші рет пе? Жеңілден бастайық.','Сәлем! Бес минут — және алғашқы сөйлем.'],
+     ky:['Салам! Мен сенин түлкүңмүн. Англисче үйрөтөм.','Биринчи жолубу? Жеңилден баштайлы.','Салам! Беш мүнөт — жана биринчи сүйлөм.'],
+     tr:['Merhaba! Ben senin tilkinim. İngilizce öğretirim.','İlk kez mi? Kolaydan başlayalım.','Merhaba! Beş dakika — ve ilk cümle.'],
+     tk:['Salam! Men seniň tilkiň. Iňlisçe öwrederin.','Ilkinji gezekmi? Ýeňilden başlalyň.','Salam! Bäş minut — we ilkinji sözlem.']}
  };
  let lastPick={},nudgeCount=0,typeTimer=null,spoke=false;
 
@@ -65,7 +73,15 @@ const FoxChar=(()=>{
   }
   return n;
  }
+ function everStudied(){
+  if((S.words||0)>0)return true;
+  if((S.secs||0)>0)return true;
+  var d=S.days||{};
+  for(var k in d){if(d[k])return true}
+  return false;
+ }
  function state(){
+  if(!everStudied())return {k:'F',n:0};
   var due=(window.FoxProgress)?FoxProgress.dueWords():0;
   if(due>0)return {k:'A',n:due};
   if(daysAway()>3)return {k:'D',n:0};
