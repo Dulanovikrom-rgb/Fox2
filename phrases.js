@@ -1,4 +1,4 @@
-/* FoxSpeak 2.0 — phrases.js: сборка базы + банк слов + проверка + уровни. */
+/* FoxSpeak — phrases.js: сборка базы + банк слов + проверка + уровни. */
 'use strict';
 var PHRASES=[].concat(
  typeof PH_BE!=='undefined'?PH_BE:[],
@@ -7,7 +7,9 @@ var PHRASES=[].concat(
  typeof PH_PAST!=='undefined'?PH_PAST:[],
  typeof PH_FUTURE!=='undefined'?PH_FUTURE:[],
  typeof PH_OTHER!=='undefined'?PH_OTHER:[],
- typeof PH_EXTRA!=='undefined'?PH_EXTRA:[]
+ typeof PH_EXTRA!=='undefined'?PH_EXTRA:[],
+ typeof PH_B1!=='undefined'?PH_B1:[],
+ typeof PH_B2!=='undefined'?PH_B2:[]
 );
 window.PHRASES=PHRASES;
 var LVL=['Pre-A1','A1','A2','B1','B2'];
@@ -88,4 +90,3 @@ function idxOf(id){
  for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].id===id)return i}
  return -1;
 }
-
