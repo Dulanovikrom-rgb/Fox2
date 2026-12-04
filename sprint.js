@@ -1,10 +1,11 @@
-/* FoxSpeak 2.0 — sprint.js: спринт, таймер, слова, микрофон с рабочим плеером, подсказка, тур. */
+/* FoxSpeak — sprint.js: спринт, таймер, слова, микрофон, подсказка Шепни Лис, тур. */
 'use strict';
 const FoxSprint=(()=>{
- let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false,lastURL=null;
+ let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false,lastURL=null,hintTimer=null;
 
  function el(id){return document.getElementById(id)}
  function show(on){var e=el('sp');if(e)e.classList.toggle('on',!!on)}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
  function mime(){
   var list=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'];
@@ -22,7 +23,7 @@ const FoxSprint=(()=>{
   a.style.width='100%';a.style.marginTop='8px';
   if(host)host.appendChild(a);
   var p=a.play();
-  if(p&&p.catch)p.catch(function(){FoxAudio.toast('Нажми ▶ чтобы послушать себя')});
+  if(p&&p.catch)p.catch(function(){FoxAudio.toast('Нажми play чтобы послушать себя')});
  }
 
  function open(){
@@ -32,7 +33,7 @@ const FoxSprint=(()=>{
   show(true);
   el('amw').textContent=t('amw');
   el('amm').textContent=t('amm');
-  el('hb').textContent=t('hint');
+  el('hb').textContent='Шепни, Лис';
   el('shx').textContent=t('ok');
   setMode(S.amode);
   el('spx').onclick=close;
@@ -40,12 +41,12 @@ const FoxSprint=(()=>{
   el('vb').onclick=function(){if(cur)say(cur.e.join(' '),'en-US')};
   el('amw').onclick=function(){setMode('w')};
   el('amm').onclick=function(){setMode('m')};
-  el('shx').onclick=function(){el('sh').classList.remove('on');next()};
+  el('shx').onclick=closeHint;
   next();
  }
 
  function close(){
-  stopTimer();stopRec();
+  stopTimer();stopRec();stopHint();
   if(window.FoxMusic)FoxMusic.resume();
   show(false);
   var secs=Math.round((Date.now()-started)/1000);
@@ -67,7 +68,7 @@ const FoxSprint=(()=>{
  }
 
  function next(){
-  stopTimer();stopRec();hintUsed=false;picked=[];
+  stopTimer();stopRec();stopHint();hintUsed=false;picked=[];
   var p=FoxProgress.pick(last,false);
   if(!p){FoxAudio.toast(t('udone'));confetti();close();return}
   last=p.i;cur=PHRASES[p.i];kind=p.k;
@@ -104,16 +105,16 @@ const FoxSprint=(()=>{
   var fr=el('fr'),bk=el('bk');
   el('cd').classList.remove('f');
   if(S.amode==='m'){
-   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+P(cur)+'</h2>'
-    +'<div class="ins">Скажи эту фразу по-английски вслух. Нажми запись, говори, нажми стоп — послушаешь себя.</div>'
-    +'<button class="btn g" id="rf0" type="button">▶ Послушать диктора</button>'
-    +'<button class="btn big abtn" id="rb" type="button">🎤 Записать себя</button>';
+   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+esc(P(cur))+'</h2>'
+    +'<div class="ins">Скажи это по-английски вслух. Запиши себя и послушай.</div>'
+    +'<button class="btn g" id="rf0" type="button">Послушать диктора</button>'
+    +'<button class="btn big abtn" id="rb" type="button">Записать себя</button>';
    el('rf0').onclick=function(){say(cur.e.join(' '),'en-US')};
    el('rb').onclick=toggleRec;
   }else{
-   var pills=bank.map(function(w,i){return '<button class="pill" data-i="'+i+'" type="button">'+w+'</button>'}).join('');
-   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+P(cur)+'</h2>'
-    +'<div class="ins">Собери эту фразу по-английски: нажимай слова в правильном порядке.</div>'
+   var pills=bank.map(function(w,i){return '<button class="pill" data-i="'+i+'" type="button">'+esc(w)+'</button>'}).join('');
+   fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+esc(P(cur))+'</h2>'
+    +'<div class="ins">Собери фразу по-английски: нажимай слова по порядку.</div>'
     +'<div class="pills" id="pk">'+pills+'</div><div class="note" id="ans"></div>'
     +'<button class="btn big abtn" id="ck" type="button">'+t('chk')+'</button>';
    var pk=el('pk');
@@ -149,7 +150,7 @@ const FoxSprint=(()=>{
   hap(30);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
   el('cd').classList.add('f');
-  el('bk').innerHTML='<div class="em">🎉</div><h2>'+cur.e.join(' ')+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="nx" type="button">'+t('unext')+'</button>';
+  el('bk').innerHTML='<div class="em">&#127881;</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="nx" type="button">'+t('unext')+'</button>';
   el('nx').onclick=next;
   say(cur.e.join(' '),'en-US');
   hud();
@@ -165,7 +166,7 @@ const FoxSprint=(()=>{
   hap([20,40,20]);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
   el('cd').classList.add('f');
-  el('bk').innerHTML='<div class="em">🦊</div><div class="mut">'+t('rt')+'</div><h2>'+cur.e.join(' ')+'</h2><div class="note">'+t('rp2')+'</div><button class="btn big" id="nx2" type="button">'+t('unext')+'</button>';
+  el('bk').innerHTML='<div class="em">&#129418;</div><div class="mut">'+t('rt')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('rp2')+'</div><button class="btn big" id="nx2" type="button">'+t('unext')+'</button>';
   el('nx2').onclick=next;
   say(cur.e.join(' '),'en-US');
   hud();
@@ -173,11 +174,12 @@ const FoxSprint=(()=>{
 
  function hint(){
   hintUsed=true;
-  var assoc=(typeof AS!=='undefined'&&AS[cur.id])?AS[cur.id]:t('uscene').replace('{фраза}',P(cur));
+  stopTimer();
+  var assoc=(typeof AS!=='undefined'&&AS[cur.id])?AS[cur.id]:fallbackAssoc();
   var slides=[
-   '<div class="em">'+EM(cur)+'</div><h3>'+P(cur)+'</h3>',
-   '<div class="note">'+assoc+'</div>',
-   '<h2>'+cur.e.join(' ')+'</h2><div class="mut">'+t('usay')+'</div>'
+   '<div class="em jump">'+EM(cur)+'</div><h3>'+esc(P(cur))+'</h3>',
+   '<div class="note">'+esc(assoc)+'</div>',
+   '<div class="pills" id="hw"></div><div class="mut">Нажми слово — услышишь его</div>'
   ];
   el('sl').innerHTML=slides.map(function(s){return '<div>'+s+'</div>'}).join('');
   el('dt').innerHTML=slides.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>'}).join('');
@@ -186,7 +188,52 @@ const FoxSprint=(()=>{
   el('sl').onscroll=function(){
    var i=Math.round(el('sl').scrollLeft/el('sl').clientWidth);
    el('dt').querySelectorAll('i').forEach(function(d,k){d.classList.toggle('on',k===i)});
+   if(i===2)flyWords();
   };
+  if(window.FoxChar&&FoxChar.speak)FoxChar.speak(assoc);
+  else if(window.FoxAudio)FoxAudio.toast(assoc);
+  setTimeout(function(){
+   var s=el('sl');
+   if(s)s.scrollTo({left:s.clientWidth,behavior:'smooth'});
+  },2600);
+ }
+
+ function fallbackAssoc(){
+  var w=cur.e.join(' ');
+  return 'Представь эту сцену живо: '+P(cur)+' Свяжи образ с фразой '+w+' и проговори её вслух.';
+ }
+
+ var flew=false;
+ function flyWords(){
+  if(flew)return;
+  flew=true;
+  var box=el('hw');
+  if(!box)return;
+  box.innerHTML='';
+  var i=0;
+  hintTimer=setInterval(function(){
+   if(!cur||i>=cur.e.length){clearInterval(hintTimer);hintTimer=null;return}
+   var w=cur.e[i];
+   var b=document.createElement('button');
+   b.className='pill pop';
+   b.type='button';
+   b.textContent=w;
+   b.onclick=function(){say(w,'en-US')};
+   box.appendChild(b);
+   i++;
+  },420);
+ }
+
+ function stopHint(){
+  if(hintTimer){clearInterval(hintTimer);hintTimer=null}
+  flew=false;
+  try{speechSynthesis.cancel()}catch(e){}
+ }
+
+ function closeHint(){
+  stopHint();
+  el('sh').classList.remove('on');
+  if(limit>0&&el('cd').className.indexOf('f')<0)startTimer();
  }
 
  function toggleRec(){
@@ -208,7 +255,7 @@ const FoxSprint=(()=>{
    };
    rec.start();recOn=true;
    var b=el('rb');
-   if(b){b.textContent='⏹ Стоп';b.classList.add('rec')}
+   if(b){b.textContent='Стоп';b.classList.add('rec')}
    el('cal').textContent=t('ainr');
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
@@ -221,15 +268,15 @@ const FoxSprint=(()=>{
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
   var b=el('rb');
-  if(b){b.textContent='🎤 Записать себя';b.classList.remove('rec')}
+  if(b){b.textContent='Записать себя';b.classList.remove('rec')}
  }
 
  function selfAssess(url){
   stopTimer();
   el('cd').classList.add('f');
-  el('bk').innerHTML='<h2>'+cur.e.join(' ')+'</h2>'
+  el('bk').innerHTML='<h2>'+esc(cur.e.join(' '))+'</h2>'
    +'<div class="mut">Твоя запись:</div><div id="myhost"></div>'
-   +'<button class="btn g" id="rf" type="button">▶ Диктор ещё раз</button>'
+   +'<button class="btn g" id="rf" type="button">Диктор ещё раз</button>'
    +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="ok2" type="button">Похоже</button><button class="btn g" style="flex:1" id="no2" type="button">Ещё раз</button></div>';
   playMine(url,el('myhost'));
   el('rf').onclick=function(){say(cur.e.join(' '),'en-US')};
