@@ -1,4 +1,4 @@
-/* FoxSpeak 2.0 — fox.js: Лис целиком. Вид, характер, поведение. Падение не убивает приложение. */
+/* FoxSpeak 2.0 — fox.js: Лис говорит сам, без лишних надписей. */
 'use strict';
 const FoxChar=(()=>{
  const R={
@@ -18,14 +18,14 @@ const FoxChar=(()=>{
      ky:['Бүгүн машыктың. Азаматсың.','Жакшы ылдамдык. Улантабызбы?','Бүгүнкү ишиңди көрдүм.'],
      tr:['Bugün çalıştın. Aferin.','İyi tempo. Devam edelim mi?','Bugünkü çalışmanı gördüm.'],
      tk:['Şu gün meşgullandyň. Berekella.','Gowy temp. Dowam edeliňmi?','Şu günki işiňi gördüm.']},
-  C:{ru:['Начнём с лёгкого? Одна фраза.','Пять минут — и день засчитан.','Я готов. Ты?'],
-     tt:['Җиңелдән башлыйкмы? Бер фраза.','Биш минут — көн исәпләнә.','Мин әзер. Син?'],
-     uz:['Osonidan boshlaymizmi? Bitta ibora.','Besh daqiqa — kun hisoblanadi.','Men tayyorman. Sen?'],
-     tg:['Аз осон оғоз мекунем? Як ибора.','Панҷ дақиқа — рӯз ҳисоб мешавад.','Ман тайёрам. Ту?'],
-     kk:['Жеңілден бастайық па? Бір фраза.','Бес минут — күн есептеледі.','Мен дайынмын. Сен?'],
-     ky:['Жеңилден баштайлыбы? Бир фраза.','Беш мүнөт — күн эсептелет.','Мен даярмын. Сен?'],
-     tr:['Kolaydan başlayalım mı? Tek cümle.','Beş dakika — gün sayılır.','Ben hazırım. Sen?'],
-     tk:['Ýeňilden başlalyňmy? Bir sözlem.','Bäş minut — gün hasaplanýar.','Men taýýar. Sen?']},
+  C:{ru:['Привет! Начнём с лёгкого?','Пять минут — и день засчитан.','Я готов. Ты?'],
+     tt:['Сәлам! Җиңелдән башлыйкмы?','Биш минут — көн исәпләнә.','Мин әзер. Син?'],
+     uz:['Salom! Osonidan boshlaymizmi?','Besh daqiqa — kun hisoblanadi.','Men tayyorman. Sen?'],
+     tg:['Салом! Аз осон оғоз мекунем?','Панҷ дақиқа — рӯз ҳисоб мешавад.','Ман тайёрам. Ту?'],
+     kk:['Сәлем! Жеңілден бастайық па?','Бес минут — күн есептеледі.','Мен дайынмын. Сен?'],
+     ky:['Салам! Жеңилден баштайлыбы?','Беш мүнөт — күн эсептелет.','Мен даярмын. Сен?'],
+     tr:['Merhaba! Kolaydan başlayalım mı?','Beş dakika — gün sayılır.','Ben hazırım. Sen?'],
+     tk:['Salam! Ýeňilden başlalyňmy?','Bäş minut — gün hasaplanýar.','Men taýýar. Sen?']},
   D:{ru:['Давно не виделись. Я не сердюсь.','Вернулся? Отлично. Начнём заново.','Я тут ждал. Пойдём?'],
      tt:['Күптән күрешмәдек. Мин ачуланмыйм.','Кайттыңмы? Бик яхшы.','Мин көттем. Киттекме?'],
      uz:['Ko‘rishmaganimizga ancha bo‘ldi.','Qaytdingmi? Ajoyib.','Kutdim. Ketdikmi?'],
@@ -43,7 +43,7 @@ const FoxChar=(()=>{
      tr:['Sprintte {n} kelime. Harika!','İşte tempo! Bir daha?','Büyüyorsun. Görüyorum.'],
      tk:['Sprintde {n} söz. Ajaýyp!','Ine temp! Ýene bir?','Sen ösýärsiň. Görýärin.']}
  };
- let lastPick={},nudgeCount=0,typeTimer=null;
+ let lastPick={},nudgeCount=0,typeTimer=null,spoke=false;
 
  function el(id){return document.getElementById(id)}
  function pick(state){
@@ -92,36 +92,39 @@ const FoxChar=(()=>{
  function speak(text){
   try{
    if(!window.speechSynthesis)return;
+   var map={ru:'ru-RU',tr:'tr-TR',uz:'uz-UZ',kk:'kk-KZ',ky:'ky-KG',tg:'ru-RU',tt:'ru-RU',tk:'tr-TR'};
    var u=new SpeechSynthesisUtterance(text);
-   u.lang=(S.lang==='ru')?'ru-RU':'en-US';
-   u.rate=S.rate||1;u.pitch=(S.pitch||1)*1.1;u.volume=S.vol||1;
+   u.lang=map[S.lang]||'ru-RU';
+   u.rate=S.rate||1;
+   u.pitch=(S.pitch||1)*1.15;
+   u.volume=S.vol||1;
    var f=el('fx');
    if(f){f.classList.add('talk');u.onend=u.onerror=function(){f.classList.remove('talk')}}
-   speechSynthesis.cancel();speechSynthesis.speak(u);
+   speechSynthesis.cancel();
+   speechSynthesis.speak(u);
   }catch(e){}
  }
  function greet(){
   try{
    var st=state();
    var txt=pick(st.k).replace('{n}',String(st.n));
-   var name=S.name?(''+S.name+', '):'';
-   txt=name+txt.charAt(0).toLowerCase()+txt.slice(1);
    type(txt);
-   var tm=el('tm');if(tm)tm.style.display='block';
    bindFox();
+   if(!spoke){
+    spoke=true;
+    setTimeout(function(){speak(txt)},400);
+   }
   }catch(e){}
  }
  function gift(){
   try{
    hop();
-   var tm=el('tm');if(tm)tm.style.display='none';
    if(typeof PHRASES==='undefined'||!PHRASES.length)return;
    var day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
    var p=PHRASES[day%PHRASES.length];
-   var label=t('pod')+': '+p.e.join(' ');
-   type(label);
+   type(p.e.join(' '));
    speak(p.e.join(' '));
-   setTimeout(function(){type(P(p))},2200);
+   setTimeout(function(){type(P(p))},2400);
   }catch(e){}
  }
  function react(kind,n){
@@ -130,19 +133,20 @@ const FoxChar=(()=>{
     hop();
     var txt=pick('E').replace('{n}',String(n||0));
     type(txt);
+    speak(txt);
     if(window.FoxAudio)FoxAudio.confetti();
    }
   }catch(e){}
  }
  function nudge(){
   try{
-   if(nudgeCount>=3)return;
+   if(nudgeCount>=2)return;
    var st=state();
    if(st.k!=='A'&&st.k!=='D')return;
    nudgeCount++;
    var txt=pick(st.k).replace('{n}',String(st.n));
-   if(window.FoxAudio)FoxAudio.drop(txt);
    type(txt);
+   speak(txt);
   }catch(e){}
  }
  function bindFox(){
@@ -156,10 +160,10 @@ const FoxChar=(()=>{
   try{
    if(window.FoxMusic)FoxMusic.init();
    bindFox();
-   setTimeout(nudge,45000);
-   setInterval(nudge,180000);
+   setTimeout(nudge,90000);
+   setInterval(nudge,240000);
   }catch(e){}
  }
- return{init:init,greet:greet,gift:gift,react:react,hop:hop,nudge:nudge};
+ return{init:init,greet:greet,gift:gift,react:react,hop:hop,speak:speak};
 })();
 window.FoxChar=FoxChar;
