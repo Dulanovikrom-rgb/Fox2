@@ -1,0 +1,176 @@
+/* FoxSpeak 2.0 — extras.js: словарь, CEFR, напоминание .ics, обратная связь, автоперевод. */
+'use strict';
+const FoxExtras=(()=>{
+ const SEED=[
+  {en:'fox',tr:'лиса',st:'base'},{en:'speak',tr:'говорить',st:'base'},
+  {en:'learn',tr:'учить',st:'base'},{en:'word',tr:'слово',st:'base'},
+  {en:'today',tr:'сегодня',st:'base'},{en:'friend',tr:'друг',st:'base'}
+ ];
+ let vtab='learn';
+
+ function el(id){return document.getElementById(id)}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+ function vinit(){
+  if(!S.vocab){
+   S.vocab={};
+   SEED.forEach(function(w,i){S.vocab['s'+i]={en:w.en,tr:w.tr,st:w.st,n:0,l:Date.now(),b:1}});
+   save();
+  }
+ }
+
+ function keys(st){
+  var out=[];
+  Object.keys(S.vocab||{}).forEach(function(k){if(S.vocab[k].st===st)out.push(k)});
+  return out;
+ }
+
+ function voc(){
+  vinit();
+  var m=el('vm'),box=el('vsh');
+  if(!m||!box)return;
+  paintVoc();
+  m.classList.add('on');
+  m.onclick=function(e){if(e.target===m)m.classList.remove('on')};
+ }
+
+ function paintVoc(){
+  var box=el('vsh');
+  var tabs=[['learn','v1'],['done','v2'],['base','v3']];
+  var list=keys(vtab);
+  var rows=list.map(function(k){
+   var w=S.vocab[k];
+   return '<tr><td data-vs="'+esc(w.en)+'"><b>'+esc(w.en)+'</b></td><td data-vk="'+k+'">'+esc(w.tr)+(w.own?' <span class="mut">*</span>':'')+'</td></tr>';
+  }).join('');
+  box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+t('vk')+'</h2><button class="btn g" id="vx" type="button">&#10005;</button></div>'
+   +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+keys(x[0]).length+')</button>'}).join('')+'</div>'
+   +'<table>'+(rows||'<tr><td class="mut">—</td><td></td></tr>')+'</table>'
+   +'<div class="row" style="gap:8px;margin-top:12px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
+   +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn g" style="flex:1" id="vauto" type="button">Auto</button><button class="btn" style="flex:1" id="vadd" type="button">'+t('vadd')+'</button></div>';
+  el('vx').onclick=function(){el('vm').classList.remove('on')};
+  box.querySelectorAll('[data-vt]').forEach(function(b){
+   b.onclick=function(){vtab=b.getAttribute('data-vt');paintVoc()};
+  });
+  box.querySelectorAll('[data-vs]').forEach(function(b){
+   b.onclick=function(){say(b.getAttribute('data-vs'),'en-US')};
+  });
+  box.querySelectorAll('[data-vk]').forEach(function(b){
+   b.onclick=function(){vsheet(b.getAttribute('data-vk'))};
+  });
+  el('vadd').onclick=addWord;
+  el('vauto').onclick=autoTr;
+ }
+
+ function valid(s){
+  var v=String(s||'').trim();
+  if(v.length<2||v.length>40)return null;
+  if(!/^[a-zA-Z][a-zA-Z '\-]*$/.test(v))return null;
+  return v;
+ }
+
+ function addWord(){
+  var en=valid(el('vi1').value);
+  var tr=String(el('vi2').value||'').trim().slice(0,60);
+  if(!en){FoxAudio.toast(t('ven'));return}
+  var k='u'+Date.now();
+  S.vocab[k]={en:en.toLowerCase(),tr:tr||'—',st:'learn',n:0,l:Date.now(),own:1};
+  save();
+  FoxAudio.sfx(FoxAudio.SND.ok);
+  paintVoc();
+ }
+
+ function autoTr(){
+  var en=valid(el('vi1').value);
+  if(!en){FoxAudio.toast(t('ven'));return}
+  var cacheKey='tr_'+S.lang+'_'+en.toLowerCase();
+  try{
+   var c=localStorage.getItem(cacheKey);
+   if(c){el('vi2').value=c;return}
+  }catch(e){}
+  var pair='en|'+(S.lang==='ru'?'ru':S.lang);
+  var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(en)+'&langpair='+encodeURIComponent(pair)+'&de=foxspeak@example.com';
+  FoxAudio.toast('...');
+  fetch(url).then(function(r){return r.json()}).then(function(j){
+   var v=j&&j.responseData&&j.responseData.translatedText;
+   if(v){
+    el('vi2').value=v;
+    try{localStorage.setItem(cacheKey,v)}catch(e){}
+    FoxAudio.toast('Auto — проверь перевод');
+   }else{FoxAudio.toast('—')}
+  }).catch(function(){FoxAudio.toast('Нет сети')});
+ }
+
+ function vsheet(k){
+  var w=S.vocab[k];
+  if(!w)return;
+  var box=el('vsh');
+  box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+esc(w.en)+'</h2><button class="btn g" id="vb2" type="button">'+t('uback')+'</button></div>'
+   +'<div class="note">'+esc(w.tr)+'</div>'
+   +(w.own?'<p class="mut">'+t('ownmk')+'</p>':'')
+   +'<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'
+   +'<button class="btn g" data-va="rep" type="button">'+t('a1')+'</button>'
+   +'<button class="btn g" data-va="done" type="button">'+t('a2')+'</button>'
+   +'<button class="btn g" data-va="base" type="button">'+t('a3')+'</button>'
+   +'<button class="btn g" data-va="del" type="button">'+t('a4')+'</button>'
+   +'</div>';
+  el('vb2').onclick=paintVoc;
+  box.querySelectorAll('[data-va]').forEach(function(b){
+   b.onclick=function(){
+    var a=b.getAttribute('data-va');
+    if(a==='del'){delete S.vocab[k]}
+    else if(a==='rep'){w.n=(w.n||0)+1;w.st='learn'}
+    else{w.st=a}
+    save();paintVoc();
+   };
+  });
+ }
+
+ function ics(){
+  var box=el('mb'),m=el('md');
+  if(!box||!m)return;
+  box.innerHTML='<h2>'+t('bell')+'</h2><p class="mut">Ежедневно</p><input type="time" id="icst" value="19:00">'
+   +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" id="icok" type="button">OK</button><button class="btn g" style="flex:1" id="icno" type="button">'+t('uback')+'</button></div>';
+  m.classList.add('on');
+  m.onclick=function(e){if(e.target===m)m.classList.remove('on')};
+  el('icno').onclick=function(){m.classList.remove('on')};
+  el('icok').onclick=function(){
+   var v=el('icst').value||'19:00';
+   var hh=v.split(':')[0],mm=v.split(':')[1];
+   var d=new Date();
+   var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+   var start=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+hh+mm+'00';
+   var lines=[
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FoxSpeak//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT','UID:foxspeak-'+Date.now()+'@fox','DTSTAMP:'+stamp,'DTSTART:'+start,
+    'RRULE:FREQ=DAILY','SUMMARY:FoxSpeak','DESCRIPTION:'+t('ucal'),
+    'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:FoxSpeak','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'
+   ];
+   var blob=new Blob([lines.join('\r\n')],{type:'text/calendar'});
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='foxspeak.ics';
+   document.body.appendChild(a);a.click();a.remove();
+   m.classList.remove('on');
+   FoxAudio.toast(t('usaved'));
+  };
+ }
+ function pad(n){return (n<10?'0':'')+n}
+
+ function feedback(){
+  var url='https://docs.google.com/forms/d/e/1FAIpQLSfFoxSpeakFeedback/viewform';
+  window.open(url,'_blank');
+ }
+
+ function lvList(){
+  var out={};
+  LVL.forEach(function(l){out[l]=[]});
+  for(var i=0;i<PHRASES.length;i++){
+   var p=PHRASES[i];
+   if(out[p.lvl])out[p.lvl].push(i);
+  }
+  return out;
+ }
+
+ return{voc:voc,vinit:vinit,ics:ics,feedback:feedback,lvList:lvList};
+})();
+window.FoxExtras=FoxExtras;
