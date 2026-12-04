@@ -1,4 +1,4 @@
-/* FoxSpeak — screens.js: 5 вкладок, Профиль отдельно от Настроек. */
+/* FoxSpeak — screens.js: 5 вкладок, разговор с Лисом, диалоги, сленг, рекорды. */
 'use strict';
 const FoxScreens=(()=>{
  let tab='home',mtab='k1',lvOpen=null;
@@ -33,7 +33,7 @@ const FoxScreens=(()=>{
   var pct=Math.min(100,Math.round((S.today||0)/GOAL*100));
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   return '<div class="stage">'
-   +'<div class="row sp stg-top" style="right:64px"><h1>FoxSpeak</h1><select id="lng">'+opts+'</select></div>'
+   +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng">'+opts+'</select></div>'
    +'<div class="note stg-q" id="fq"></div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox"></div>'
    +'<div class="hbar">'
@@ -43,8 +43,11 @@ const FoxScreens=(()=>{
    +'</div></div>';
  }
  function mat(){
-  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv']];
-  var head='<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>'}).join('')+'</div>';
+  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv'],['sl','Живая речь']];
+  var head='<div class="tabs">'+tabs.map(function(x){
+   var lbl=(x[0]==='sl')?x[1]:t(x[1]);
+   return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+lbl+'</button>';
+  }).join('')+'</div>';
   var body='';
   if(mtab==='k1'){
    var rows=PR.map(function(p){return CO.map(function(c){return '<button class="pill" data-say="'+esc(cf(p,c))+'" type="button">'+esc(cf(p,c))+'</button>'}).join('')}).join('');
@@ -60,6 +63,15 @@ const FoxScreens=(()=>{
     var qa='<div class="mut" style="margin-top:8px">'+esc(qz)+'</div><div class="pills">'+c.q[1].map(function(o,k){return '<button class="pill" data-q="'+i+'" data-k="'+k+'" type="button">'+esc(o)+'</button>'}).join('')+'</div>';
     return '<details class="glass" style="padding:12px;margin-bottom:8px"><summary><b>'+esc(ti)+'</b></summary><p>'+esc(ru)+'</p><table>'+ex+'</table>'+qa+'</details>';
    }).join('');
+  }else if(mtab==='sl'){
+   var sl=(typeof SLANG!=='undefined')?SLANG:[];
+   body='<h2>Как говорят носители</h2><p class="mut">В живой речи слова сливаются. Нажми пример — услышишь.</p>'
+    +sl.map(function(s){
+     return '<details class="glass" style="padding:14px;margin-bottom:8px"><summary><b>'+esc(s.short)+'</b> <span class="mut">= '+esc(s.full)+'</span></summary>'
+      +'<p class="mut">'+esc(s.ru)+'</p>'
+      +'<button class="pill" data-say="'+esc(s.ex)+'" type="button" style="width:100%;margin:6px 0">'+esc(s.ex)+'</button>'
+      +'<div class="note">'+esc(s.exru)+'</div></details>';
+    }).join('');
   }else{
    if(lvOpen===null){
     body='<h2>'+t('lv')+'</h2><div class="lvgrid">'+LVL.map(function(l){
@@ -75,9 +87,18 @@ const FoxScreens=(()=>{
  }
  function trn(){
   var cards=[['dub','n1','#E85D14','🎬','Слушай и повторяй вслух'],['rhy','n2','#0E9F6E','🎵','Читай в ритм'],['sha','n3','#7C3AED','🎤','Запиши себя и сравни'],['trl','n4','#B45309','🐾','Угадай перевод']];
-  return '<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
+  var dl=(typeof DLG!=='undefined')?DLG:[];
+  var dcards=dl.map(function(d){
+   return '<button class="glass lvc" data-dlg="'+d.id+'" type="button" style="font-size:15px"><span style="font-size:32px">'+d.em+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' реплик</span></button>';
+  }).join('');
+  return '<h2>Разговор с Лисом</h2><p class="mut">Лис спрашивает — ты отвечаешь голосом. Он поправит одну ошибку.</p>'
+   +'<button class="btn big" id="talkopen" type="button">Начать разговор</button>'
+   +'<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
    return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+c[3]+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+c[4]+'</span></button>';
-  }).join('')+'</div><h2>'+t('vk')+'</h2><p class="mut">Свои слова: добавь, послушай, повтори.</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button><div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
+  }).join('')+'</div>'
+   +'<h2>Диалоги по ситуациям</h2><p class="mut">Готовые беседы: слушай, потом читай свою роль вслух.</p><div class="lvgrid">'+dcards+'</div>'
+   +'<h2>'+t('vk')+'</h2><p class="mut">Свои слова: добавь, послушай, повтори.</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
+   +'<div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
  }
  function settings(){
   var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
@@ -90,9 +111,9 @@ const FoxScreens=(()=>{
    'Возьми фразу и объясни её вслух так, будто рассказываешь другу. Не помнишь слово — скажи по-другому. Мозг запоминает то, что ты сам проговорил.',
    'Послушай фразу три раза, не пытаясь повторить. Просто слушай ритм. Потом скажи вместе с диктором. Потом сам.',
    'Включи фразу и говори ровно вместе с диктором, не отставая. Сначала будет каша — это нормально. Потом рот начнёт успевать.',
-   'Не переводи слово на русский. Представь картинку: «It is raining» — капли на стекле. Образ держится крепче перевода.',
+   'Не переводи слово на русский. Представь картинку: It is raining — капли на стекле. Образ держится крепче перевода.',
    'Длинную фразу разбей на кусочки по два-три слова. Выучи каждый, потом склей. Память любит маленькие порции.',
-   'Меняй в фразе по одному слову: «I am ready» → «You are ready» → «He is ready». Одна схема даёт сотни фраз.'
+   'Меняй в фразе по одному слову: I am ready → You are ready → He is ready. Одна схема даёт сотни фраз.'
   ];
   var mh='';
   for(var i=0;i<titles.length;i++){
@@ -108,7 +129,7 @@ const FoxScreens=(()=>{
    +'<label class="mut">'+t('sp')+'</label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
    +'<label class="mut">'+t('pt')+'</label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
    +'<label class="mut">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol||1)+'">'
-   +'<button class="btn g" id="chkv" type="button">▶ Проверить голос</button>'
+   +'<button class="btn g" id="chkv" type="button">Проверить голос</button>'
    +'<h3 style="margin-top:18px">'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
    +'<h3 style="margin-top:18px">Как учить: приёмы Лиса</h3>'+mh
@@ -120,30 +141,29 @@ const FoxScreens=(()=>{
   var total=(typeof PHRASES!=='undefined')?PHRASES.length:0;
   var voc=Object.keys(S.vocab||{}).length;
   var mins=Math.round((S.secs||0)/60);
-  var streak=0,d=new Date();
-  for(var i=0;i<60;i++){
-   var x=new Date(d.getTime()-i*864e5),k=x.toISOString().slice(0,10);
-   if(S.days&&S.days[k])streak++;else if(i>0)break;
-  }
+  var rec=(window.FoxRecord)?FoxRecord.panel():'';
   return '<h2>'+rank()+'</h2>'
    +'<div class="glass" style="padding:16px;margin-bottom:12px"><div class="row sp"><span class="mut">Мой уровень</span><b style="font-size:22px">'+myLevel()+'</b></div><div class="bar" style="margin-top:8px"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut" style="margin-top:6px">Выучено '+done+' из '+total+' фраз</div></div>'
+   +rec
    +'<div class="grid" style="margin-bottom:12px">'
    +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.words||0)+'</b><div class="mut">слов всего</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+streak+'</b><div class="mut">дней подряд</div></div>'
    +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+mins+'</b><div class="mut">минут занятий</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+voc+'</b><div class="mut">слов в словаре</div></div></div>'
-   +'<div class="glass" style="padding:14px"><div class="mut" style="margin-bottom:8px">Последние 7 дней</div>'+week()+'<div class="mut" style="margin-top:8px">'+t('tdy')+' '+(S.today||0)+' '+t('wd')+'</div></div>'
-   +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">⚙ Настройки</button></div>';
+   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+voc+'</b><div class="mut">слов в словаре</div></div>'
+   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.today||0)+'</b><div class="mut">слов сегодня</div></div></div>'
+   +'<div class="glass" style="padding:14px"><div class="mut" style="margin-bottom:8px">Последние 7 дней</div>'+week()+'</div>'
+   +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">Настройки</button></div>';
  }
  function bind(){
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render()};
   var go=el('hgo');if(go)go.onclick=function(){if(!S.seen&&window.FoxSprint)FoxSprint.tour(function(){FoxSprint.open()});else if(window.FoxSprint)FoxSprint.open()};
   var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
+  var tk=el('talkopen');if(tk)tk.onclick=function(){if(window.FoxTalk)FoxTalk.open()};
   var vo=el('vopen');if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};
   var fbt=el('fbtop');if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;render()}});
   document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){lvOpen=b.getAttribute('data-lv');render()}});
+  document.querySelectorAll('[data-dlg]').forEach(function(b){b.onclick=function(){if(window.FoxDialog)FoxDialog.open(b.getAttribute('data-dlg'))}});
   var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
@@ -159,6 +179,7 @@ const FoxScreens=(()=>{
   var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
   var ic=el('icsb');if(ic)ic.onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
+  if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();
  }
  function render(){
   var a=el('app');if(!a)return;
