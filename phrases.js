@@ -9,8 +9,18 @@ var PHRASES=[].concat(
  typeof PH_OTHER!=='undefined'?PH_OTHER:[],
  typeof PH_EXTRA!=='undefined'?PH_EXTRA:[],
  typeof PH_B1!=='undefined'?PH_B1:[],
- typeof PH_B2!=='undefined'?PH_B2:[]
+ typeof PH_B2!=='undefined'?PH_B2:[],
+ typeof PH_TABLE!=='undefined'?PH_TABLE:[]
 );
+(function(){
+ var seen={},out=[];
+ for(var i=0;i<PHRASES.length;i++){
+  var id=PHRASES[i].id;
+  if(seen[id])continue;
+  seen[id]=1;out.push(PHRASES[i]);
+ }
+ PHRASES=out;
+})();
 window.PHRASES=PHRASES;
 var LVL=['Pre-A1','A1','A2','B1','B2'];
 var LVLT={
