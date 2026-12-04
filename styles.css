@@ -1,4 +1,4 @@
-/* FoxSpeak 2.0 — styles.css. Светлая/тёмная тема через light-dark(). */
+/* FoxSpeak — styles.css. Тема, окна, Лис, подсказка. */
 :root{
  color-scheme:light dark;
  --bg:light-dark(#FAF7F2,#16121F);
@@ -11,16 +11,11 @@
  --or-soft:light-dark(#FFF0E6,#3A2418);
  --on-or:light-dark(#FFFFFF,#1A1206);
  --ok:light-dark(#0E9F6E,#4ADE9B);
- --ok-soft:light-dark(#E6F7F0,#12301F);
  --err:light-dark(#DC2626,#F87171);
- --err-soft:light-dark(#FEECEC,#331717);
- --warn:light-dark(#B45309,#FBBF24);
  --shadow:light-dark(0 2px 8px rgba(30,27,38,.08),0 2px 12px rgba(0,0,0,.4));
  --glass:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06));
  --r-sm:12px;--r:18px;--r-lg:24px;--navh:64px;
 }
-:root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font:500 16px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--tx);background:var(--bg);padding:env(safe-area-inset-top) 0 0;overflow:hidden}
@@ -36,8 +31,8 @@ h2{font-size:20px;margin:18px 0 10px}
 .sp{justify-content:space-between}
 .note{font:700 21px Caveat,cursive;color:var(--ok)}
 .mut{color:var(--mut);font-size:13px}
-nav.glass{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;background:var(--surface)}
-nav button{flex:1;background:0;border:0;color:var(--mut);font:700 12px 'Plus Jakarta Sans';padding:8px;border-radius:var(--r)}
+nav.glass{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;background:var(--surface)}
+nav button{flex:1;background:0;border:0;color:var(--mut);font:700 11px 'Plus Jakarta Sans';padding:8px 2px;border-radius:var(--r)}
 nav button.on{color:var(--on-or);background:var(--or)}
 .pill{padding:12px 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--tx);font:700 16px 'Plus Jakarta Sans';transition:transform .1s}
 .pill:active{transform:scale(.95)}
@@ -49,23 +44,27 @@ nav button.on{color:var(--on-or);background:var(--or)}
 .scene{flex:1;perspective:900px;display:flex;align-items:center;margin:14px 0}
 .card{position:relative;width:100%;min-height:340px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
 .card.f{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px;overflow-y:auto}
 .back{transform:rotateY(180deg)}
 .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-radius:28px 28px 0 0;padding:20px 0 calc(20px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .4s cubic-bezier(.34,1.3,.64,1);box-shadow:var(--shadow)}
-.sheet.on{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:var(--surface);border-radius:28px 28px 0 0;padding:20px 0 calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow);animation:up .4s cubic-bezier(.34,1.3,.64,1)}
+.sheet.on{display:block}
+@keyframes up{from{transform:translateY(100%)}}
 .sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .sl::-webkit-scrollbar{display:none}
-.sl>div{flex:0 0 100%;scroll-snap-align:center;padding:4px 24px;text-align:center}
+.sl>div{flex:0 0 100%;scroll-snap-align:center;padding:4px 24px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .dots{display:flex;gap:8px;justify-content:center;margin:12px}
 .dots i{width:9px;height:9px;border-radius:9px;background:var(--border);transition:.2s}
 .dots i.on{background:var(--or);width:22px}
+.em.jump{animation:jump .7s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-16px) scale(1.08)}}
+.pill.pop{animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
 .drop{position:fixed;left:16px;right:16px;top:0;z-index:30;transform:translateY(-130%);transition:transform .6s cubic-bezier(.34,1.56,.64,1);padding:10px 14px;display:flex;gap:10px;align-items:center;margin-top:env(safe-area-inset-top)}
 .drop.on{transform:translateY(8px)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--tx);padding:10px 16px;border-radius:var(--r);z-index:40;font-size:14px;max-width:88vw;text-align:center;box-shadow:var(--shadow)}
 .cf{position:fixed;top:-20px;z-index:50;font-size:24px;animation:fall 2s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-left:2px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding:2px 56px 2px 2px}
 .tabs .pill{white-space:nowrap}
 table{width:100%;border-collapse:collapse}
 td{padding:10px;border-top:1px solid var(--border);width:50%}
@@ -97,20 +96,18 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-of
 .card:not(.f) #bk{pointer-events:none}
 .sy{transition:background .1s}
 .stage{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:var(--navh,64px);overflow:hidden;z-index:1}
-.stg-top{position:absolute;left:16px;right:16px;top:12px;z-index:3;gap:6px}
+.stg-top{position:absolute;left:16px;right:64px;top:12px;z-index:3;gap:6px}
 .stg-top h1{font-size:24px;white-space:nowrap}
 .stg-top select{font-size:14px;padding:9px 6px;max-width:132px}
-.stg-q{position:absolute;left:16px;top:64px;max-width:46%;max-height:38%;overflow:auto;z-index:2;font-size:18px;line-height:1.15;transition:opacity .8s}
+.stg-q{position:absolute;left:16px;top:64px;max-width:46%;max-height:38%;overflow:auto;z-index:2;font-size:18px;line-height:1.15}
 #fq:empty{display:none}
-.tapme{position:absolute;left:14px;top:46%;max-width:34%;z-index:2;font-size:22px;animation:tapb 1.6s ease-in-out infinite;pointer-events:none}
-@keyframes tapb{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 .hbar{position:absolute;left:12px;right:12px;bottom:10px;z-index:3;display:flex;flex-direction:column;gap:10px}
 .hrow{display:flex;gap:10px}
 .hrow .btn{flex:1 1 0;min-width:0}
 .hprog{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px}
 .hgo{width:100%;font-size:24px;font-weight:900;letter-spacing:.06em;padding:18px 12px;animation:gop 1.8s ease-in-out infinite}
 @keyframes gop{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.fox-full{position:absolute;right:-4px;bottom:0;height:85%;z-index:1;cursor:pointer}
+.fox-full{position:absolute;right:-4px;bottom:150px;height:62%;z-index:1;cursor:pointer}
 .fox-full img{height:100%;width:auto;display:block;transform-origin:50% 100%;animation:fbreath 4s ease-in-out infinite;pointer-events:none}
 @keyframes fbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
 .fox-full.talk{animation:glow .9s ease-in-out infinite}
@@ -129,5 +126,5 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-of
 .sgt-s{display:inline-block;background:0;border:0;color:var(--ok);font:600 13px 'Plus Jakarta Sans';padding:8px 0 4px;min-height:32px;text-decoration:underline;text-align:left}
 .boot-err{margin:40px auto;max-width:340px;padding:20px;text-align:center}
 .boot-err code{display:block;margin-top:10px;font-size:12px;color:var(--err);word-break:break-all;text-align:left}
-@media(max-height:640px){.scene{margin:6px 0}.card{min-height:236px}.face{padding:10px 14px;gap:8px}.em{font-size:38px}.ins{font-size:13px}.abtn{min-height:52px;padding:12px}}
+@media(max-height:700px){.fox-full{height:52%;bottom:140px}.scene{margin:6px 0}.card{min-height:250px}.face{padding:12px 14px;gap:8px}.em{font-size:40px}.ins{font-size:13px}.abtn{min-height:52px;padding:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
