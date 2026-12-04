@@ -1,1 +1,91 @@
+/* FoxSpeak 2.0 — phrases.js: сборка базы + банк слов + проверка + уровни. */
+'use strict';
+var PHRASES=[].concat(
+ typeof PH_BE!=='undefined'?PH_BE:[],
+ typeof PH_PRESENT!=='undefined'?PH_PRESENT:[],
+ typeof PH_MODAL!=='undefined'?PH_MODAL:[],
+ typeof PH_PAST!=='undefined'?PH_PAST:[],
+ typeof PH_FUTURE!=='undefined'?PH_FUTURE:[],
+ typeof PH_OTHER!=='undefined'?PH_OTHER:[],
+ typeof PH_EXTRA!=='undefined'?PH_EXTRA:[]
+);
+window.PHRASES=PHRASES;
+var LVL=['Pre-A1','A1','A2','B1','B2'];
+var LVLT={
+'Pre-A1':'Самые простые фразы: привет, спасибо, как дела.',
+'A1':'Базовые бытовые фразы: кто ты, где живёшь, что хочешь.',
+'A2':'Уверенный бытовой уровень: магазин, транспорт, работа, здоровье.',
+'B1':'Сложные конструкции: условия, предпочтения, причины.',
+'B2':'Свободная речь: оттенки смысла и длинные фразы.'
+};
+function P(p){
+ if(!p)return '';
+ var v=p[S.lang];
+ return v||p.ru||p.e.join(' ');
+}
+function EM(p){return p&&p.em?p.em:'💬'}
+function shuffle(a){
+ var r=a.slice();
+ for(var i=r.length-1;i>0;i--){
+  var j=Math.floor(Math.random()*(i+1));
+  var t=r[i];r[i]=r[j];r[j]=t;
+ }
+ return r;
+}
+function extraCount(){
+ var d=S.diff||'auto';
+ if(d==='low')return 2;
+ if(d==='mid')return 3;
+ if(d==='high')return 5;
+ var h=S.hist||[];
+ if(!h.length)return 3;
+ var ok=0;
+ for(var i=0;i<h.length;i++){ok+=h[i]}
+ var rate=ok/h.length;
+ if(rate>=0.8)return 5;
+ if(rate>=0.5)return 3;
+ return 2;
+}
+function bankFor(p){
+ var base=p.e.concat(p.d);
+ var n=extraCount();
+ var pool=[];
+ for(var i=0;i<PHRASES.length;i++){
+  var q=PHRASES[i];
+  if(q.id===p.id)continue;
+  for(var j=0;j<q.d.length;j++){pool.push(q.d[j])}
+ }
+ pool=shuffle(pool);
+ var add=[];
+ for(var k=0;k<pool.length&&add.length<n;k++){
+  var w=pool[k];
+  if(base.indexOf(w)<0&&add.indexOf(w)<0)add.push(w);
+ }
+ return shuffle(base.concat(add));
+}
+function norm(w){return String(w).toLowerCase().replace(/[^a-z0-9']/g,'')}
+function isCorrect(p,picked){
+ if(!p||!picked||picked.length!==p.e.length)return false;
+ for(var i=0;i<p.e.length;i++){
+  if(norm(picked[i])!==norm(p.e[i]))return false;
+ }
+ return true;
+}
+function topics(){
+ var m={};
+ for(var i=0;i<PHRASES.length;i++){
+  var t=PHRASES[i].topic||'other';
+  m[t]=(m[t]||0)+1;
+ }
+ return Object.keys(m).sort().map(function(k){return{key:k,n:m[k]}});
+}
+function byTopic(t){
+ var r=[];
+ for(var i=0;i<PHRASES.length;i++){if((PHRASES[i].topic||'other')===t)r.push(i)}
+ return r;
+}
+function idxOf(id){
+ for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].id===id)return i}
+ return -1;
+}
 
