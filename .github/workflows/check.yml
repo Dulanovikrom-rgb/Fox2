@@ -1,0 +1,54 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Синтаксис всех js
+        run: |
+          fail=0
+          for f in $(find . -name '*.js' -not -path './node_modules/*' -not -path './.git/*' | sort); do
+            if node --check "$f" 2>/tmp/err; then
+              echo "OK   $f"
+            else
+              echo "FAIL $f"
+              cat /tmp/err
+              fail=1
+            fi
+          done
+          if [ "$fail" -ne 0 ]; then exit 1; fi
+          echo "Все js файлы целые."
+
+      - name: Файлы из index.html на месте
+        run: |
+          cat > /tmp/links.py <<'PYEOF'
+          import re, os, sys
+          html = open('index.html', encoding='utf-8').read()
+          srcs = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html)
+          links = re.findall(r'<link[^>]+href=["\']([^"\']+)["\']', html)
+          local = [s for s in srcs + links if not s.startswith(('http://','https://','//','data:'))]
+          missing = []
+          print('Подключено локальных файлов:', len(local))
+          for s in local:
+              p = s.split('?')[0]
+              ok = os.path.isfile(p)
+              print(('OK   ' if ok else 'NET  ') + s)
+              if not ok: missing.append(s)
+          if missing:
+              print('')
+              print('НЕ ХВАТАЕТ ФАЙЛОВ:')
+              for m in missing: print(' - ' + m)
+              sys.exit(1)
+          print('Все подключённые файлы на месте.')
+          PYEOF
+          python3 /tmp/links.py
