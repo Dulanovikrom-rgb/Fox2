@@ -247,3 +247,5 @@ function shK(key,ru){
  var v=e[S.lang];
  return v||ru;
 }
+
+window.CH2=CH2;
