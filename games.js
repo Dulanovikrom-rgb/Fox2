@@ -4,6 +4,7 @@ const FoxGames=(()=>{
  let mode=null,idx=0,score=0,total=5,trlOff=0,rec=null,chunks=[],recOn=false,rhyTimer=null,lastURL=null;
 
  function el(id){return document.getElementById(id)}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function open(){var e=el('tr');if(e)e.classList.add('on')}
  function close(){
   stopAll();
@@ -165,9 +166,22 @@ const FoxGames=(()=>{
   el('to').querySelectorAll('button').forEach(function(b){
    b.onclick=function(){
     var k=+b.getAttribute('data-k');
-    if(k===i){score++;b.classList.add('sel');if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok)}
-    else{if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no)}
-    setTimeout(function(){step(trl)},700);
+    var all=el('to').querySelectorAll('button');
+    all.forEach(function(x){x.disabled=true});
+    if(k===i){
+     score++;b.classList.add('sel');
+     if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
+     setTimeout(function(){step(trl)},900);
+    }else{
+     b.classList.add('wrong');
+     all.forEach(function(x){if(+x.getAttribute('data-k')===i)x.classList.add('right')});
+     if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
+     var fb=document.createElement('div');
+     fb.innerHTML='<div class="mut">'+t('rt')+'</div><div class="note">'+esc(P(p))+'</div>'
+      +'<button class="btn big" id="tnx" type="button">'+t('unext')+'</button>';
+     el('trb').appendChild(fb);
+     el('tnx').onclick=function(){step(trl)};
+    }
    };
   });
   say(p.e.join(' '),'en-US');
