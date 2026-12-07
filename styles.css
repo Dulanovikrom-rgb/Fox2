@@ -174,3 +174,13 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .ach .ic{width:30px;height:30px}
 .ach.on{opacity:1;filter:none;color:var(--tx)}
 .ach.on .ic{color:var(--or)}
+#tnb{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center;overflow-y:auto;padding:8px 0}
+.memgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.memcard{min-height:74px;padding:10px;font:700 14px/1.25 'Plus Jakarta Sans';color:var(--mut);display:flex;align-items:center;justify-content:center}
+.memcard span{visibility:hidden}
+.memcard.open span,.memcard.done span{visibility:visible}
+.memcard.open{color:var(--tx);border-color:var(--or)}
+.memcard.done{color:var(--ok);border-color:var(--ok);opacity:.7}
+.anbuild{min-height:46px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:var(--surface-2);border:1px dashed var(--border);border-radius:var(--r-sm);padding:8px 10px;font:700 18px 'Plus Jakarta Sans';color:var(--tx);letter-spacing:.06em}
+.anbuild.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
