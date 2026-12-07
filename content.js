@@ -1,13 +1,13 @@
-/* FoxSpeak — content.js: конструктор, произношение, методики Лиса, ассоциации. */
+/* FoxSpeak — content.js */
 'use strict';
-const PR=['I','you','he','she','we','they'];
-const CO=['am ready','are ready','is ready','is ready','are ready','are ready'];
+var PR=['I','you','he','she','we','they'];
+var CO=['am ready','are ready','is ready','is ready','are ready','are ready'];
 function cf(p,c){return p+' '+c}
-const QS=['How are you?','What is your name?','Where are you from?','What do you do?','Can you help me?','How much is it?','What time is it?','Do you speak English?'];
-const ALPHA=['A ei','B bi','C si','D di','E i','F ef','G dʒi','H eitʃ','I ai','J dʒei','K kei','L el','M em','N en','O ou','P pi','Q kju','R ar','S es','T ti','U ju','V vi','W dʌblju','X eks','Y wai','Z zi'];
-const DIG=[['th','θ/ð','think'],['sh','ʃ','she'],['ch','tʃ','chair'],['ng','ŋ','sing'],['ph','f','phone'],['ck','k','back'],['oo','uː','food'],['ee','iː','see'],['ea','iː','tea'],['ou','aʊ','out'],['ow','aʊ','now'],['oi','ɔɪ','boy'],['ay','eɪ','day'],['ai','eɪ','rain'],['oa','əʊ','boat'],['ow','əʊ','snow'],['ur','ɜː','turn'],['ir','ɜː','bird'],['er','ə','teacher'],['ar','ɑː','car'],['or','ɔː','for'],['au','ɔː','August'],['aw','ɔː','saw'],['ew','juː','new'],['igh','aɪ','night'],['tion','ʃən','station'],['sion','ʒən','vision'],['ture','tʃə','picture'],['ough','ʌf','enough'],['wh','w','what']];
+var QS=['How are you?','What is your name?','Where are you from?','What do you do?','Can you help me?','How much is it?','What time is it?','Do you speak English?'];
+var ALPHA=['A ei','B bi','C si','D di','E i','F ef','G dʒi','H eitʃ','I ai','J dʒei','K kei','L el','M em','N en','O ou','P pi','Q kju','R ar','S es','T ti','U ju','V vi','W dʌblju','X eks','Y wai','Z zi'];
+var DIG=[['th','θ/ð','think'],['sh','ʃ','she'],['ch','tʃ','chair'],['ng','ŋ','sing'],['ph','f','phone'],['ck','k','back'],['oo','uː','food'],['ee','iː','see'],['ea','iː','tea'],['ou','aʊ','out'],['ow','aʊ','now'],['oi','ɔɪ','boy'],['ay','eɪ','day'],['ai','eɪ','rain'],['oa','əʊ','boat'],['ow','əʊ','snow'],['ur','ɜː','turn'],['ir','ɜː','bird'],['er','ə','teacher'],['ar','ɑː','car'],['or','ɔː','for'],['au','ɔː','August'],['aw','ɔː','saw'],['ew','juː','new'],['igh','aɪ','night'],['tion','ʃən','station'],['sion','ʒən','vision'],['ture','tʃə','picture'],['ough','ʌf','enough'],['wh','w','what']];
 
-const METH=[
+var METH=[
  ['🗣','Объясни просто','Скажи своими словами',
   'Возьми фразу и объясни её вслух так, будто рассказываешь другу. Не помнишь слово — скажи по-другому. Мозг запоминает то, что ты сам проговорил, а не то, что прочитал глазами.',
   'Возьми фразу и объясни её вслух так, будто рассказываешь другу. Не помнишь слово — скажи по-другому.'],
@@ -35,7 +35,7 @@ function mth(i,full){
 function mthName(i){return METH[i]?METH[i][1]:''}
 function mthIcon(i){return METH[i]?METH[i][0]:'💡'}
 
-const AS={
+var AS={
  1:'Представь: ты стоишь у двери, чемодан собран, всё готово. I am ready.',
  5:'Утро, окно в изморози, ты обнимаешь себя за плечи. It is cold.',
  6:'Вечер, свет в окнах, тапки у порога. We are home.',
@@ -62,5 +62,5 @@ const AS={
  191:'Улыбка сама, рука тянется для объятия. I am happy to see you.'
 };
 
-window.PR=PR;window.CO=CO;window.QS=QS;window.ALPHA=ALPHA;window.DIG=DIG;
-window.METH=METH;window.AS=AS;
+window.PR=PR;window.CO=CO;window.cf=cf;window.QS=QS;window.ALPHA=ALPHA;window.DIG=DIG;
+window.METH=METH;window.mth=mth;window.mthName=mthName;window.mthIcon=mthIcon;window.AS=AS;
