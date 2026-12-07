@@ -104,6 +104,7 @@ const FoxChar=(()=>{
    u.rate=S.rate||1;
    u.pitch=(S.pitch||1)*1.15;
    u.volume=S.vol||1;
+   if(window.Fox3D)Fox3D.sync(u);
    var f=el('fx');
    if(f){f.classList.add('talk');u.onend=u.onerror=function(){f.classList.remove('talk')}}
    speechSynthesis.cancel();
@@ -117,7 +118,10 @@ const FoxChar=(()=>{
    bindFox();
    if(!spoke){
     spoke=true;
-    setTimeout(function(){speak(txt)},400);
+    setTimeout(function(){
+     if(window.Fox3D&&Fox3D.active())Fox3D.greet();
+     else speak(txt);
+    },400);
    }
   }catch(e){}
  }

@@ -34,7 +34,7 @@ const FoxScreens=(()=>{
   return '<div class="stage">'
    +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng">'+opts+'</select></div>'
    +'<button class="glass stg-note" id="hnote" type="button">'+(due?t('rep').replace('{n}',due):t('fresh'))+'</button>'
-   +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox"></div>'
+   +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
    +'<div class="hbar">'
    +'<div class="hrow"><button class="btn g" id="hrep" type="button">'+(due?t('rep').replace('{n}',due):t('repz'))+'</button></div>'
    +'<button class="btn hgo" id="hgo" type="button">'+((N[S.lang]||N.ru)[3])+'</button>'
@@ -48,9 +48,12 @@ const FoxScreens=(()=>{
   var body='';
   if(mtab==='k1'){
    var rows=PR.map(function(p){return CO.map(function(c){return '<button class="pill" data-say="'+esc(cf(p,c))+'" type="button">'+esc(cf(p,c))+'</button>'}).join('')}).join('');
-   body='<h2>'+t('k1')+'</h2><p class="mut">'+t('k1p')+'</p><div class="pills">'+rows+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
+   var rows2=(typeof PR2!=='undefined')?PR2.map(function(p){return CO2.map(function(c){var s=cf2(p,c);return '<button class="pill" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}).join('')}).join(''):'';
+   body='<h2>'+t('k1')+'</h2><p class="mut">'+t('k1p')+'</p><div class="pills">'+rows+rows2+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
   }else if(mtab==='k2'){
-   body='<h2>'+t('k2')+'</h2><p class="mut">'+t('k2p')+'</p><div class="kb">'+ALPHA.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+DIG.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
+   var alpha=(typeof ALPHA_IPA!=='undefined')?ALPHA_IPA:ALPHA;
+   var dig=(typeof DIG_IPA!=='undefined')?DIG_IPA:DIG;
+   body='<h2>'+t('k2')+'</h2><p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
    body='<h2>'+t('k3')+'</h2><p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var ti=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
@@ -178,6 +181,7 @@ const FoxScreens=(()=>{
   else if(tab==='set')html=settings();
   else html=prof();
   a.innerHTML=html;a.scrollTop=0;nav();bind();
+  if(tab==='home'&&window.Fox3D)Fox3D.mount();
   if(tab==='home'&&window.FoxChar&&FoxChar.greet)FoxChar.greet();
  }
  return{render:render,setNav:setNav,rank:rank};

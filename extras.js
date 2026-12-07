@@ -158,7 +158,7 @@ const FoxExtras=(()=>{
  function pad(n){return (n<10?'0':'')+n}
 
  function feedback(){
-  var url='https://docs.google.com/forms/d/e/1FAIpQLSfFoxSpeakFeedback/viewform';
+  var url=(typeof SUGGEST!=='undefined'&&SUGGEST.form)?suggestUrl({lang:S.lang}):'https://docs.google.com/forms/d/e/1FAIpQLSfFoxSpeakFeedback/viewform';
   window.open(url,'_blank');
  }
 

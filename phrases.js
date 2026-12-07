@@ -10,7 +10,8 @@ var PHRASES=[].concat(
  typeof PH_EXTRA!=='undefined'?PH_EXTRA:[],
  typeof PH_B1!=='undefined'?PH_B1:[],
  typeof PH_B2!=='undefined'?PH_B2:[],
- typeof PH_TABLE!=='undefined'?PH_TABLE:[]
+ typeof PH_TABLE!=='undefined'?PH_TABLE:[],
+ typeof PH_OLD!=='undefined'?PH_OLD:[]
 );
 (function(){
  var seen={},out=[];

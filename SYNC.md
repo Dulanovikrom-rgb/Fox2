@@ -212,3 +212,14 @@ boot.js	заменить
 
 Осталось проверить на реальном iPhone (Safari): спринт, микрофон, распознавание в «Разговоре с Лисом», запись в дублёре.
 Не подключены к базе: phrases-life.js, phrases-work.js (не входят в сборку PHRASES) — решить отдельно.
+
+## Финальная задача 2026-12-07: объединение со старым Foxspeak + 3D-лис — ✅ ВЫПОЛНЕНО
+Подробный отчёт: PROGRESS.md (раздел «Финальная задача»).
+- Старый проект: C:\Users\User\Downloads\OldFox\Foxspeak-main (data.js/app.js/games.js/fox.js изучены).
+- phrases-old.js: +204 фразы (дедуп по EN, id 1000+, без флагов, вопросы с «?»). База = 359 фраз.
+- data-extra.js: SUGGEST (настоящая Google-форма), ALPHA_IPA/DIG_IPA, конструктор PR2/CO2/cf2, syl(), IDIOMS (47).
+- CSV: phrases.csv (359), cheatsheets.csv (27), vocabulary.csv (53) — UTF-8 BOM.
+- fox3d.js + Three.js r128 (cdnjs): лис из примитивов, дыхание/моргание/хвост/челюсть; липсинк Web Audio API (analyser читает огибающую, синхронную с onstart/onboundary/onend речи); приветствие «Привет! Как дела? Готов учиться?» с поворотом; fallback — fox_full.webp.
+- Ритм-караоке: слоги + BPM 60–120 (логика старого проекта).
+- Баги спринта/дублёра из списка — уже исправлены ранее, проверены.
+- Коммит: "Merge old project, add 3D Fox with lip-sync, fix bugs".

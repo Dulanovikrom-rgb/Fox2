@@ -6,6 +6,7 @@ function say(txt,lang){
  if(!window.speechSynthesis)return;
  const u=new SpeechSynthesisUtterance(txt);
  u.lang=lang||S.acc;u.rate=S.rate;u.pitch=S.pitch;u.volume=S.vol;
+ if(window.Fox3D)Fox3D.sync(u);
  const fx=$('#fx');
  if(fx){fx.classList.add('talk');u.onend=u.onerror=()=>fx.classList.remove('talk')}
  speechSynthesis.cancel();speechSynthesis.speak(u);
