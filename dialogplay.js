@@ -71,7 +71,8 @@ const FoxDialog=(()=>{
    var l=cur.lines[i];
    hist+='<div class="mut" style="text-align:'+(l.who==='you'?'right':'left')+';margin:4px 0">'+esc(l.en)+'</div>';
   }
-  var body='<div class="glass" style="padding:12px;max-height:120px;overflow-y:auto;margin-bottom:12px">'+(hist||'<div class="mut">'+t('dlgstart')+'</div>')+'</div>'
+  var body=(cur.goal?'<div class="ins">'+esc(cur.goal)+'</div>':'')
+   +'<div class="glass" style="padding:12px;max-height:120px;overflow-y:auto;margin-bottom:12px">'+(hist||'<div class="mut">'+t('dlgstart')+'</div>')+'</div>'
    +'<div class="em">'+(window.FoxIcons?(mine?FoxIcons.icon('person','em-ic'):FoxIcons.emoji(cur.em)):(mine?'&#129489;':cur.em))+'</div>'
    +'<div class="mut">'+esc(who)+'</div>'
    +'<h2>'+esc(line.en)+'</h2>'
@@ -100,8 +101,35 @@ const FoxDialog=(()=>{
  function next(){
   stopRec();
   idx++;
-  if(idx>=cur.lines.length){finish();return}
+  if(idx>=cur.lines.length){quiz();return}
   paint();
+ }
+ let qidx=0,qscore=0;
+ function quiz(){
+  qidx=0;qscore=0;
+  head(cur.name,t('quiz'));
+  quizStep();
+ }
+ function quizStep(){
+  if(qidx>=3){finish();return}
+  var line=cur.lines[qidx%cur.lines.length];
+  var correct=line.ru;
+  var set=[correct];
+  while(set.length<3){var c=cur.lines[Math.random()*cur.lines.length|0].ru;if(set.indexOf(c)<0)set.push(c)}
+  for(var i=set.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=set[i];set[i]=set[j];set[j]=t}
+  el('dgs').textContent=(qidx+1)+' / 3';
+  el('dgb').innerHTML='<div class="ins">'+t('quiz_ins')+'</div><h2>'+esc(line.en)+'</h2><div class="pills" id="qzo">'+set.map(function(x,i){return '<button class="pill" data-i="'+i+'" type="button" style="width:100%;margin:5px 0">'+esc(x)+'</button>'}).join('')+'</div>';
+  say(line.en,'en-US');
+  el('qzo').querySelectorAll('button').forEach(function(b){
+   b.onclick=function(){
+    var ok=b.textContent===correct;
+    el('qzo').querySelectorAll('button').forEach(function(x){x.disabled=true});
+    b.classList.add(ok?'sel':'wrong');
+    if(ok){qscore++;FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no);el('qzo').querySelectorAll('button').forEach(function(x){if(x.textContent===correct)x.classList.add('right')})}
+    qidx++;
+    setTimeout(quizStep,800);
+   };
+  });
  }
 
  function toggleAuto(){
@@ -175,6 +203,7 @@ const FoxDialog=(()=>{
   el('dgs').textContent='';
   el('dgb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('film','em-ic'):'')+'</div><h2>'+t('dlgdone')+'</h2>'
    +'<div class="note">'+t('saidn').replace('{a}',score).replace('{b}',mineCount)+'</div>'
+   +'<div class="mut">'+t('quizres').replace('{a}',qscore).replace('{b}',3)+'</div>'
    +'<button class="btn big" id="dgagain" type="button">'+t('aretry')+'</button>'
    +'<button class="btn g" id="dgout" type="button">'+t('exit')+'</button>';
   el('dgagain').onclick=function(){open(cur.id)};

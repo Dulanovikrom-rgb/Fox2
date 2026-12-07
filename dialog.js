@@ -80,6 +80,54 @@ const DLG=[
  {who:'you',en:"Sounds good. I ain't been there yet.",ru:'Звучит хорошо. Я там ещё не был.'},
  {who:'friend',en:'You are gonna love it.',ru:'Тебе понравится.'},
  {who:'you',en:'Alright. See you at five.',ru:'Ладно. До пяти.'}
+]},
+{id:'airport',name:'В аэропорту',em:'✈️',lvl:'A2',goal:'Пройти регистрацию и найти выход на посадку.',lines:[
+ {who:'desk',en:'Good morning. Your passport and ticket, please.',ru:'Доброе утро. Паспорт и билет, пожалуйста.'},
+ {who:'you',en:'Here you are. I have one suitcase.',ru:'Вот. У меня один чемодан.'},
+ {who:'desk',en:'Window or aisle seat?',ru:'Место у окна или у прохода?'},
+ {who:'you',en:'Window, please. Where is the gate?',ru:'У окна, пожалуйста. Где выход на посадку?'},
+ {who:'desk',en:'Gate twelve. Boarding at nine forty.',ru:'Выход двенадцать. Посадка в девять сорок.'},
+ {who:'you',en:'Thank you. Have a nice day.',ru:'Спасибо. Хорошего дня.'}
+]},
+{id:'doctor',name:'У врача',em:'🩺',lvl:'A2',goal:'Описать симптомы и понять назначения.',lines:[
+ {who:'doctor',en:'What seems to be the problem?',ru:'Что беспокоит?'},
+ {who:'you',en:'I have a headache and a fever.',ru:'У меня болит голова и температура.'},
+ {who:'doctor',en:'How long have you felt like this?',ru:'Как давно это началось?'},
+ {who:'you',en:'Since yesterday evening.',ru:'Со вчерашнего вечера.'},
+ {who:'doctor',en:'Take this medicine twice a day and rest.',ru:'Принимайте это лекарство дважды в день и отдыхайте.'},
+ {who:'you',en:'Thank you, doctor. Should I drink more water?',ru:'Спасибо, доктор. Пить больше воды?'}
+]},
+{id:'interview',name:'Собеседование',em:'💼',lvl:'B1',goal:'Рассказать об опыте и задать вопрос о работе.',lines:[
+ {who:'boss',en:'Tell me about your experience.',ru:'Расскажите о вашем опыте.'},
+ {who:'you',en:'I have five years of experience in sales.',ru:'У меня пять лет опыта в продажах.'},
+ {who:'boss',en:'Why do you want this job?',ru:'Почему вы хотите эту работу?'},
+ {who:'you',en:'I like your products and I want to grow.',ru:'Мне нравятся ваши продукты, и я хочу расти.'},
+ {who:'boss',en:'Can you start on Monday?',ru:'Можете начать в понедельник?'},
+ {who:'you',en:'Yes. What are the working hours?',ru:'Да. Какие рабочие часы?'}
+]},
+{id:'restaurant',name:'В ресторане',em:'🍽️',lvl:'A2',goal:'Заказать столик и еду, попросить счёт.',lines:[
+ {who:'waiter',en:'Good evening. A table for how many?',ru:'Добрый вечер. Столик на сколько человек?'},
+ {who:'you',en:'For two, please. Can I see the menu?',ru:'На двоих, пожалуйста. Можно меню?'},
+ {who:'waiter',en:'Of course. Are you ready to order?',ru:'Конечно. Готовы заказать?'},
+ {who:'you',en:'Yes. I would like the soup and a salad.',ru:'Да. Я бы хотел суп и салат.'},
+ {who:'waiter',en:'Anything to drink?',ru:'Что-нибудь пить?'},
+ {who:'you',en:'Water, please. And the bill later.',ru:'Воду, пожалуйста. И счёт позже.'}
+]},
+{id:'hotel',name:'Заселение в отель',em:'🏨',lvl:'A2',goal:'Заселиться по брони и уточнить детали.',lines:[
+ {who:'desk',en:'Welcome. Do you have a reservation?',ru:'Добро пожаловать. У вас есть бронь?'},
+ {who:'you',en:'Yes, under the name Ikrom. Two nights.',ru:'Да, на имя Икром. Две ночи.'},
+ {who:'desk',en:'Your room is on the third floor. Breakfast is from seven.',ru:'Ваш номер на третьем этаже. Завтрак с семи.'},
+ {who:'you',en:'Is the Wi-Fi free? What is the password?',ru:'Вай-фай бесплатный? Какой пароль?'},
+ {who:'desk',en:'Yes, it is free. The password is on your key card.',ru:'Да, бесплатный. Пароль на ключ-карте.'},
+ {who:'you',en:'Great. What time is checkout?',ru:'Отлично. Во сколько выезд?'}
+]},
+{id:'return',name:'Возврат товара',em:'📦',lvl:'A2',goal:'Вернуть товар и получить возврат средств.',lines:[
+ {who:'seller',en:'Hello. How can I help you?',ru:'Здравствуйте. Чем помочь?'},
+ {who:'you',en:'I would like to return this shirt. It is too small.',ru:'Я хочу вернуть эту рубашку. Она мала.'},
+ {who:'seller',en:'Do you have the receipt?',ru:'У вас есть чек?'},
+ {who:'you',en:'Yes, here it is. Can I get a refund?',ru:'Да, вот. Могу я получить возврат?'},
+ {who:'seller',en:'Of course. The refund goes to your card.',ru:'Конечно. Возврат придёт на карту.'},
+ {who:'you',en:'Thank you. How long will it take?',ru:'Спасибо. Сколько это займёт?'}
 ]}
 ];
 
