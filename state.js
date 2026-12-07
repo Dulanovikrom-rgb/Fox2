@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const GOAL=60;
-let S={lang:'ru',acc:'en-US',rate:1,pitch:1,vol:1,learned:{},cyc:{},today:0,day:'',days:{},words:0,secs:0,seen:0,lofi:false,amode:'w',sr:{},timer:12,diff:'auto',tele:[],hist:[],sw:0};
+let S={lang:'ru',acc:'en-US',rate:1,pitch:1,vol:1,learned:{},cyc:{},today:0,day:'',days:{},words:0,secs:0,seen:0,lofi:false,amode:'w',sr:{},timer:12,diff:'auto',tele:[],hist:[],sw:0,curLvl:'Pre-A1'};
 const DB={db:null,
  open(){return new Promise(r=>{try{const q=indexedDB.open('foxspeak',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{this.db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})},
  get(k){return new Promise(r=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})},

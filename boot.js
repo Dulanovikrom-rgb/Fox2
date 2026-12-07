@@ -60,9 +60,11 @@
     try { FoxProgress.init(); } catch (e) { box('Ошибка запуска','progress.js',String(e&&e.message||e)); return; }
     try { FoxGames.init(); }    catch (e) { box('Ошибка запуска','games.js',String(e&&e.message||e)); return; }
     try { if (window.FoxRecord) FoxRecord.init(); } catch (e) {}
+    try { if (window.FoxIcons) FoxIcons.inject(); } catch (e) {}
+    try { if (window.FoxScenes) FoxScenes.inject(); } catch (e) {}
     try { FoxScreens.render(); } catch (e) { box('Ошибка запуска','screens.js',String(e&&e.message||e)); return; }
     try { if (window.FoxChar) FoxChar.init(); } catch (e) {}
-    try { if (window.Fox3D) Fox3D.init(); } catch (e) {}
+    try { if (window.Fox2D) Fox2D.init(); } catch (e) {}
     try { if (window.FoxNotify) FoxNotify.init(); } catch (e) {}
   }
 

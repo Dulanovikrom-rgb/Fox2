@@ -23,7 +23,12 @@ const FoxSprint=(()=>{
   a.style.width='100%';a.style.marginTop='8px';
   if(host)host.appendChild(a);
   var p=a.play();
-  if(p&&p.catch)p.catch(function(){FoxAudio.toast(t('playself'))});
+  if(p&&p.catch)p.catch(function(){FoxAudio.toast(t('playself'));if(window.FoxMusic)FoxMusic.resume()});
+  if(window.FoxMusic)FoxMusic.pause();
+  try{speechSynthesis.cancel()}catch(e){}
+  var res=function(){if(window.FoxMusic)FoxMusic.resume()};
+  a.addEventListener('pause',res);
+  a.addEventListener('ended',res);
  }
 
  function open(){
@@ -34,6 +39,7 @@ const FoxSprint=(()=>{
   el('amw').textContent=t('amw');
   el('amm').textContent=t('amm');
   el('hb').textContent=t('hb');
+  el('vb').innerHTML=(window.FoxIcons?FoxIcons.icon('speaker'):'');
   el('shx').textContent=t('ok');
   setMode(S.amode);
   el('spx').onclick=close;
@@ -98,6 +104,11 @@ const FoxSprint=(()=>{
   el('hud').textContent=words+' '+t('wd')+' · '+wpm+' wpm';
   var c=S.cyc&&S.cyc[last];
   el('cal').textContent=(c!==undefined)?t('rcnt').replace('%n',String(c+1)):'';
+  var lb=el('lvbadge');
+  if(lb&&window.FoxProgress&&FoxProgress.levelInfo){
+   var li=FoxProgress.levelInfo();
+   lb.textContent=li.lvl+' · '+t('lvlphrase')+' '+li.done+'/'+li.total;
+  }
  }
 
  function render(){
@@ -150,7 +161,7 @@ const FoxSprint=(()=>{
   hap(30);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
   el('cd').classList.add('f');
-  el('bk').innerHTML='<div class="em">&#127881;</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="nx" type="button">'+t('unext')+'</button>';
+  el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('party','em-ic'):'')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="nx" type="button">'+t('unext')+'</button>';
   el('nx').onclick=next;
   say(cur.e.join(' '),'en-US');
   hud();
@@ -166,7 +177,7 @@ const FoxSprint=(()=>{
   hap([20,40,20]);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
   el('cd').classList.add('f');
-  el('bk').innerHTML='<div class="em">&#129418;</div><div class="mut">'+t('rt')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('rp2')+'</div><button class="btn big" id="nx2" type="button">'+t('unext')+'</button>';
+  el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><div class="mut">'+t('rt')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('rp2')+'</div><button class="btn big" id="nx2" type="button">'+t('unext')+'</button>';
   el('nx2').onclick=next;
   say(cur.e.join(' '),'en-US');
   hud();
@@ -177,7 +188,7 @@ const FoxSprint=(()=>{
   stopTimer();
   var assoc=(typeof AS!=='undefined'&&AS[cur.id])?AS[cur.id]:fallbackAssoc();
   var slides=[
-   '<div class="em jump">'+EM(cur)+'</div><h3>'+esc(P(cur))+'</h3>',
+   '<div class="scene-art">'+(window.FoxScenes?FoxScenes.forPhrase(cur):EM(cur))+'</div><h3>'+esc(P(cur))+'</h3>',
    '<div class="note">'+esc(assoc)+'</div>',
    '<div class="pills" id="hw"></div><div class="mut">'+t('hintword')+'</div>'
   ];

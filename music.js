@@ -11,7 +11,7 @@ const FoxMusic=(()=>{
   const p=au.play();if(p&&p.catch)p.catch(function(){});
  }
  function stop(){if(au)au.pause()}
- function syncBtn(){if(!btn)return;btn.textContent=S.lofi?'\u{1F50A}':'\u{1F507}';btn.setAttribute('aria-pressed',S.lofi?'true':'false')}
+ function syncBtn(){if(!btn)return;btn.innerHTML=window.FoxIcons?FoxIcons.icon(S.lofi?'speaker':'mute'):(S.lofi?'\u{1F50A}':'\u{1F507}');btn.setAttribute('aria-pressed',S.lofi?'true':'false')}
  function toggle(){S.lofi=!S.lofi;if(S.lofi)play();else stop();save();syncBtn()}
  function pause(){stop()}
  function resume(){if(S.lofi&&(!au||au.paused))play()}

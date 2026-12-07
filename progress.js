@@ -6,14 +6,52 @@ const FoxProgress=(()=>{
  const ks=o=>Object.keys(o).map(Number);
  const get=i=>S.sr[i]||{s:0,d:0};
  function init(){S.sr=S.sr||{};ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
+ function lvlDone(l){
+  var total=0,done=0;
+  for(var i=0;i<PHRASES.length;i++){
+   if(PHRASES[i].lvl!==l)continue;
+   total++;
+   if(S.learned[i]||(S.sr[i]&&S.sr[i].s>=1))done++;
+  }
+  return {total:total,done:done};
+ }
+ function curLvl(){
+  if(!S.curLvl||LVL.indexOf(S.curLvl)<0)S.curLvl=LVL[0];
+  for(;;){
+   var idx=LVL.indexOf(S.curLvl),d=lvlDone(S.curLvl);
+   if(d.total&&d.done/d.total>=0.75&&idx<LVL.length-1){S.curLvl=LVL[idx+1];continue;}
+   break;
+  }
+  return S.curLvl;
+ }
+ function levelInfo(){var l=curLvl(),d=lvlDone(l);return {lvl:l,done:d.done,total:d.total};}
+ function newQueue(last){
+  var l=curLvl(),nw=[],i;
+  for(i=0;i<PHRASES.length;i++){
+   if(i===last||(i in S.sr)||S.learned[i])continue;
+   if(PHRASES[i].lvl===l)nw.push(i);
+  }
+  nw.sort(function(a,b){return PHRASES[a].id-PHRASES[b].id});
+  if(nw.length)return nw;
+  var idx=LVL.indexOf(l);
+  for(var k=idx+1;k<LVL.length;k++){
+   var q=[];
+   for(i=0;i<PHRASES.length;i++){
+    if(i===last||(i in S.sr)||S.learned[i])continue;
+    if(PHRASES[i].lvl===LVL[k])q.push(i);
+   }
+   if(q.length){q.sort(function(a,b){return PHRASES[a].id-PHRASES[b].id});S.curLvl=LVL[k];return q;}
+  }
+  return [];
+ }
  function pick(last,dueOnly){
   const n=now(),cy=ks(S.cyc).filter(i=>i!==last);
   if(cy.length)return{i:cy[Math.random()*cy.length|0],k:'rep'};
   const du=ks(S.sr).filter(i=>i!==last&&!(i in S.cyc)&&S.sr[i].d<=n&&PHRASES[i]).sort((a,b)=>S.sr[a].d-S.sr[b].d);
   if(du.length)return{i:du[0],k:'due'};
   if(dueOnly)return null;
-  const nw=PHRASES.map((_,i)=>i).filter(i=>i!==last&&!(i in S.sr)&&!S.learned[i]);
-  return nw.length?{i:nw[Math.random()*nw.length|0],k:'new'}:null;
+  const nw=newQueue(last);
+  return nw.length?{i:nw[0],k:'new'}:null;
  }
  function ok(i,k,h){
   const n=now(),e=get(i);
@@ -29,6 +67,6 @@ const FoxProgress=(()=>{
   ks(S.cyc||{}).forEach(i=>{if(PHRASES[i])ids.add(i)});
   let w=0;ids.forEach(i=>w+=PHRASES[i].e.length);return w;
  }
- return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,dueWords:dueWords};
+ return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl};
 })();
 window.FoxProgress=FoxProgress;

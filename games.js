@@ -41,8 +41,13 @@ const FoxGames=(()=>{
   a.style.width='100%';a.style.marginTop='10px';
   if(!host)host=el('sres')||el('trb');
   if(host)host.appendChild(a);
+  if(window.FoxMusic)FoxMusic.pause();
+  try{speechSynthesis.cancel()}catch(e){}
+  var res=function(){if(window.FoxMusic)FoxMusic.resume()};
+  a.addEventListener('pause',res);
+  a.addEventListener('ended',res);
   var p=a.play();
-  if(p&&p.catch)p.catch(function(){FoxAudio.toast(t('playself'))});
+  if(p&&p.catch)p.catch(function(){FoxAudio.toast(t('playself'));res()});
  }
 
  function start(m){
@@ -63,8 +68,8 @@ const FoxGames=(()=>{
    +'<div class="em">'+EM(p)+'</div>'
    +'<h2>'+esc(p.e.join(' '))+'</h2>'
    +'<div class="note">'+esc(P(p))+'</div>'
-   +'<button class="btn g" id="pa" type="button">▶ '+t('listen')+'</button>'
-   +'<button class="btn big abtn" id="drec" type="button">🎤 '+t('recme')+'</button>'
+   +'<button class="btn g" id="pa" type="button">'+(window.FoxIcons?FoxIcons.icon('play'):'')+' '+t('listen')+'</button>'
+   +'<button class="btn big abtn" id="drec" type="button">'+(window.FoxIcons?FoxIcons.icon('mic'):'')+' '+t('recme')+'</button>'
    +'<div id="dres"></div>'
    +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="dok" type="button">'+t('didok')+'</button><button class="btn g" style="flex:1" id="dno" type="button">'+t('aretry')+'</button></div>';
   el('pa').onclick=function(){say(p.e.join(' '),'en-US')};
@@ -83,8 +88,8 @@ const FoxGames=(()=>{
   var words=sy.map(function(w,i){return '<span class="sy pill" data-k="'+i+'" style="margin:4px">'+esc(w)+'</span>'}).join('');
   el('trb').innerHTML='<div class="ins">'+t('rhyins')+'</div>'
    +'<div class="pills" id="rw">'+words+'</div><div class="note">'+esc(P(p))+'</div>'
-   +'<label class="mut">🥁 <input type="range" id="bp" min="60" max="120" value="'+(S.bpm||80)+'" style="width:140px;vertical-align:middle"></label>'
-   +'<button class="btn big" id="rgo" type="button">▶ '+t('start')+'</button>';
+   +'<label class="mut">'+(window.FoxIcons?FoxIcons.icon('drum','td-ic'):'')+' <input type="range" id="bp" min="60" max="120" value="'+(S.bpm||80)+'" style="width:140px;vertical-align:middle"></label>'
+   +'<button class="btn big" id="rgo" type="button">'+(window.FoxIcons?FoxIcons.icon('play'):'')+' '+t('start')+'</button>';
   var k=0;
   function run(){
    if(rhyTimer){clearInterval(rhyTimer);rhyTimer=null}
@@ -115,8 +120,8 @@ const FoxGames=(()=>{
   var p=PHRASES[pickIdx(PHRASES.length)];
   el('trb').innerHTML='<div class="ins">'+t('shains')+'</div>'
    +'<div class="em">'+EM(p)+'</div><h2>'+esc(p.e.join(' '))+'</h2><div class="note">'+esc(P(p))+'</div>'
-   +'<button class="btn g" id="sref" type="button">▶ '+t('listen')+'</button>'
-   +'<button class="btn big abtn" id="srec" type="button">🎤 '+t('recme')+'</button>'
+   +'<button class="btn g" id="sref" type="button">'+(window.FoxIcons?FoxIcons.icon('play'):'')+' '+t('listen')+'</button>'
+   +'<button class="btn big abtn" id="srec" type="button">'+(window.FoxIcons?FoxIcons.icon('mic'):'')+' '+t('recme')+'</button>'
    +'<div id="sres"></div>';
   el('sref').onclick=function(){say(p.e.join(' '),'en-US')};
   el('srec').onclick=function(){recToggle(p,'srec','sres',function(){score++;step(sha)})};
@@ -142,17 +147,16 @@ const FoxGames=(()=>{
      playMine(lastURL,res);
      var row=document.createElement('div');
      row.className='row';row.style.gap='8px';row.style.marginTop='10px';
-     row.innerHTML='<button class="btn g" style="flex:1" id="rref2" type="button">▶ '+t('dict')+'</button><button class="btn" style="flex:1" id="rok" type="button">'+t('similar')+'</button><button class="btn g" style="flex:1" id="rno" type="button">'+t('aretry')+'</button>';
+     row.innerHTML='<button class="btn g" style="flex:1" id="rref2" type="button">'+(window.FoxIcons?FoxIcons.icon('speaker'):'')+' '+t('dict')+'</button><button class="btn" style="flex:1" id="rok" type="button">'+t('similar')+'</button><button class="btn g" style="flex:1" id="rno" type="button">'+t('aretry')+'</button>';
      res.appendChild(row);
      el('rref2').onclick=function(){say(p.e.join(' '),'en-US')};
      el('rok').onclick=function(){if(window.FoxMusic)FoxMusic.resume();onOk()};
-     el('rno').onclick=function(){if(window.FoxMusic)FoxMusic.resume();res.innerHTML='';stopRecBtn(btnId)};
+     el('rno').onclick=function(){res.innerHTML='';stopRecBtn(btnId)};
     }
-    if(window.FoxMusic)FoxMusic.resume();
    };
    rec.start();recOn=true;
    var b=el(btnId);
-   if(b){b.textContent='⏹ '+t('abs');b.classList.add('rec')}
+   if(b){b.innerHTML=(window.FoxIcons?FoxIcons.icon('stop'):'')+' '+t('abs');b.classList.add('rec')}
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
    FoxAudio.toast(t('anomic'));
@@ -163,7 +167,7 @@ const FoxGames=(()=>{
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
   var b=el(btnId);
-  if(b){b.textContent='🎤 '+t('recme');b.classList.remove('rec')}
+  if(b){b.innerHTML=(window.FoxIcons?FoxIcons.icon('mic'):'')+' '+t('recme');b.classList.remove('rec')}
  }
 
  function trl(){
@@ -212,7 +216,7 @@ const FoxGames=(()=>{
   stopAll();
   var names={dub:1,rhy:2,sha:3,trl:4};
   head(t('n'+(names[mode]||1)),'');
-  el('trb').innerHTML='<div class="em">🏆</div><h2>'+score+' / '+total+'</h2>'
+  el('trb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('trophy','em-ic'):'')+'</div><h2>'+score+' / '+total+'</h2>'
    +'<button class="btn big" id="tag" type="button">'+t('aretry')+'</button>'
    +'<button class="btn g" id="tex2" type="button">'+t('exit')+'</button>';
   el('tag').onclick=function(){start(mode)};

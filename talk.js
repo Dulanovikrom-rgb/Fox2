@@ -60,7 +60,7 @@ const FoxTalk=(()=>{
   el('tks').textContent='';
   var warn=supported()?'':'<p class="mut">'+t('talkwarn')+'</p>';
   var cards=Object.keys(SC).map(function(k){
-   return '<button class="trc" data-sc="'+k+'" type="button" style="background:var(--or)"><span class="tre">'+SC[k].em+'</span><b>'+t('sc'+k)+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+t('q4')+'</span></button>';
+   return '<button class="trc" data-sc="'+k+'" type="button" style="background:var(--or)"><span class="tre">'+(window.FoxIcons?FoxIcons.emoji(SC[k].em):SC[k].em)+'</span><b>'+t('sc'+k)+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+t('q4')+'</span></button>';
   }).join('');
   el('tkb').innerHTML='<div class="ins">'+t('talkins')+'</div>'+warn+'<div class="trgrid">'+cards+'</div>';
   el('tkb').querySelectorAll('[data-sc]').forEach(function(b){
@@ -77,7 +77,7 @@ const FoxTalk=(()=>{
   var sc=SC[key],st=sc.steps[idx];
   el('tkt').textContent=t('sc'+key);
   el('tks').textContent=(idx+1)+' / '+sc.steps.length;
-  el('tkb').innerHTML='<div class="em">'+sc.em+'</div>'
+  el('tkb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.emoji(sc.em):sc.em)+'</div>'
    +'<h2>'+esc(st.q)+'</h2>'
    +'<div class="note">'+esc(st.ru)+'</div>'
    +'<div id="tkh" class="mut"></div>'
@@ -223,7 +223,7 @@ const FoxTalk=(()=>{
   var total=SC[key].steps.length;
   el('tkt').textContent=t('sc'+key);
   el('tks').textContent='';
-  el('tkb').innerHTML='<div class="em">&#127942;</div><h2>'+done+' / '+total+'</h2>'
+  el('tkb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('trophy','em-ic'):'')+'</div><h2>'+done+' / '+total+'</h2>'
    +'<div class="note">'+t('talkdone')+'</div>'
    +'<button class="btn big" id="tkagain" type="button">'+t('aretry')+'</button>'
    +'<button class="btn g" id="tkmenu" type="button">'+t('othertheme')+'</button>';

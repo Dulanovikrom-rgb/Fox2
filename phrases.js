@@ -65,7 +65,7 @@ function P(p){
  var v=p[S.lang];
  return v||p.ru||p.e.join(' ');
 }
-function EM(p){return p&&p.em?p.em:'💬'}
+function EM(p){return window.FoxIcons?FoxIcons.emoji(p&&p.em):(p&&p.em?p.em:'💬')}
 function shuffle(a){
  var r=a.slice();
  for(var i=r.length-1;i>0;i--){

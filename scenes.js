@@ -1,0 +1,125 @@
+/* FoxSpeak — scenes.js: акварельные SVG-сцены-ассоциации к фразам (Вариант B).
+   Сцена = бумажная подложка + акварельные пятна (feTurbulence/feDisplacementMap)
+   + крупный глиф из единого спрайта иконок. Детерминирована по id фразы.
+   Использование: FoxScenes.forPhrase(p) → строка SVG для innerHTML. */
+'use strict';
+const FoxScenes=(()=>{
+ const PAL={
+  warm:['#E85D14','#F2A65A','#C2410C'],
+  cool:['#2F7FD9','#7FB6E8','#1E5AA8'],
+  green:['#0E9F6E','#7BD4B0','#0B7A55'],
+  plum:['#7C3AED','#B79CF0','#5B21B6'],
+  gold:['#B45309','#E8B04B','#8A3E06'],
+  rose:['#DC2626','#F0908D','#991B1B']
+ };
+ const TOPIC={
+  'restaurant':['food','warm'],'emergency':['warn','rose'],'transport':['bus','cool'],
+  'interview':['briefcase','plum'],'shopping':['cart','gold'],'tech':['gear','cool'],
+  'bank':['coin','gold'],'everyday':['chat','warm'],'housing':['home','green'],
+  'to-be':['fox','warm'],'present-simple':['sun','gold'],'negation':['cross','rose'],
+  'modal':['question','plum'],'past-simple':['clock','cool'],'past-continuous':['clock','cool'],
+  'future':['rocket','plum'],'future-continuous':['rocket','plum'],'present-perfect':['check','green'],
+  'present-perfect-continuous':['hourglass','green'],'passive':['scales','cool'],
+  'conditional':['think','plum'],'reported-speech':['chat','cool'],'gerund':['repeat','green'],
+  'phrasal-verb':['puzzle','plum'],'comparative':['scales','gold'],'superlative':['trophy','gold'],
+  'question':['question','cool'],'idiom':['party','warm'],'migrant-arrival':['passport','cool'],
+  'navigation':['map','green'],'work':['briefcase','plum'],'health':['doctor','rose'],
+  'admin':['form','cool'],'needs':['heart','rose'],'now':['clock','warm'],'plans':['rocket','plum'],
+  'past':['clock','cool'],'perfect':['check','green'],'place':['pin','green'],
+  'conditions':['think','plum'],'compare':['scales','gold'],'basics':['fox','warm'],
+  'routine':['sun','gold'],'extra':['star','plum'],'greeting':['wave','warm'],
+  'cafe':['coffee','warm'],'food':['food','warm'],'home':['home','green'],
+  'people':['people','plum'],'feelings':['heart','rose'],'weather':['rain','cool'],
+  'time':['clock','gold'],'science':['bulb','cool'],'travel':['plane','cool'],
+  'care':['heart','rose'],'help':['handshake','green'],'study':['book','plum'],
+  'questions':['question','cool'],'directions':['map','green'],'tech2':['gear','cool']
+ };
+ const KW=[
+  [/rain|дожд/i,'rain','cool'],[/snow|снег/i,'snow','cool'],[/sun|солн|sunny/i,'sun','gold'],
+  [/night|ноч|moon/i,'moon','plum'],[/coffee|кофе/i,'coffee','warm'],[/tea|чай/i,'cup','warm'],
+  [/cake|торт|пирог/i,'cake','rose'],[/apple|яблок/i,'apple','green'],[/bread|хлеб/i,'bread','gold'],
+  [/milk|молок/i,'cup','cool'],[/eat|food|еда|голод|hungry|lunch|обед|ужин|dinner/i,'food','warm'],
+  [/sleep|спать|устал|tired|bed/i,'sleep','plum'],[/home|дом|room|комнат|квартир/i,'home','green'],
+  [/door|двер|войти|come in/i,'home','green'],[/key|ключ/i,'key','gold'],
+  [/work|работ|job|office/i,'briefcase','plum'],[/interview|собесед/i,'handshake','plum'],
+  [/book|книг|read|чита/i,'book','plum'],[/study|учи|school|школ|exam|экзамен/i,'book','plum'],
+  [/music|музык|guitar|гитар|song|песн/i,'music','plum'],[/film|movie|кино|фильм|cinema/i,'film','rose'],
+  [/speak|say|говор|скаж|tell/i,'mic','warm'],[/phone|телефон|call|звон/i,'phone','cool'],
+  [/wi-?fi|вай/i,'wifi','cool'],[/battery|батаре|заряд/i,'battery','green'],
+  [/money|деньг|cost|стоит|price|цен|pay|плат|much/i,'coin','gold'],
+  [/card|карт(?!ин)|bank|банк|atm|банкомат/i,'card','gold'],
+  [/shop|магазин|buy|куп|size|размер|discount|скидк/i,'cart','gold'],
+  [/shirt|dress|плать|одежд|size/i,'shirt','rose'],[/bus|автобус/i,'bus','cool'],
+  [/train|поезд|metro|метро|subway|platform/i,'train','cool'],[/taxi|такси/i,'taxi','gold'],
+  [/plane|fly|лет|аэропорт|airport/i,'plane','cool'],[/map|карт(?!а)|center|центр/i,'map','green'],
+  [/where|где|far|далек|near|близ/i,'pin','green'],[/doctor|врач|больн|hospital|ambulance|скорая/i,'doctor','rose'],
+  [/pill|аптек|pharmacy|лекарств/i,'pill','rose'],[/police|полици/i,'police','cool'],
+  [/fire|пожар|огонь/i,'flame','rose'],[/passport|паспорт/i,'passport','cool'],
+  [/luggage|suitcase|чемодан|багаж/i,'luggage','gold'],[/ticket|билет/i,'ticket','gold'],
+  [/hotel|отел|гостиниц/i,'hotel','plum'],[/menu|меню/i,'menu','warm'],[/bill|счёт|счет|receipt|квитанц/i,'bill','gold'],
+  [/spicy|остр|pepper/i,'pepper','rose'],[/nut|орех|allergic|аллерг/i,'nut','gold'],
+  [/love|like|люб|нрав/i,'heart','rose'],[/friend|друг|people|люди|family|семь/i,'people','plum'],
+  [/dog|собак|пёс|пес/i,'dog','gold'],[/cat|кот|кошк|котёнок/i,'cat','warm'],
+  [/bird|птиц|fly|летат/i,'bird','cool'],[/tree|дерев|парк|park|forest/i,'tree','green'],
+  [/flower|цвет/i,'flower','rose'],[/beach|пляж|море|sea|отпуск|vacation/i,'beach','cool'],
+  [/city|город|building|здани|мост|bridge/i,'building','cool'],
+  [/time|час|врем|clock|wait|жду|late|опозд/i,'clock','gold'],
+  [/tomorrow|завтра|later|позже|will|буду/i,'rocket','plum'],
+  [/yesterday|вчера|was|был|did/i,'clock','cool'],
+  [/gift|подар|сюрприз/i,'gift','rose'],[/ring|жен|married|кольц/i,'ring','rose'],
+  [/ball|мяч|football|футбол|tennis|теннис|sport|спорт|gym|зал/i,'ball','green'],
+  [/game|игр|play|игра/i,'game','plum'],[/computer|комп|tv|телевизор/i,'tv','cool'],
+  [/password|пароль|lock|замок/i,'lock','cool'],[/form|форм|document|документ|contract|контракт|договор/i,'form','cool'],
+  [/lawyer|юрист|law|закон/i,'scales','plum'],[/help|помощ|помог|help me/i,'handshake','green'],
+  [/think|дума|понима|understand|know|знаю/i,'think','plum'],
+  [/happy|счастлив|рад|glad|smile|улыб/i,'smile','gold'],[/sad|груст|жаль|sorry/i,'sad','cool'],
+  [/cold|холод|замёрз|мерзн/i,'cold','cool'],[/hot|жарк|горяч/i,'hot','rose'],
+  [/run|беж|бег|walk|идти|гуля|ход/i,'run','green'],[/swim|плава/i,'swim','cool'],
+  [/drive|водит|машин|car|park|парков/i,'drive','cool'],
+  [/write|писа|pen|ручк/i,'write','plum'],[/search|ищу|looking for|най/i,'search','green'],
+  [/idea|идея|bulb|лампоч/i,'bulb','gold'],[/goal|цель|target|рекорд/i,'target','rose'],
+  [/thank|спасибо|please|пожалуйста/i,'wave','warm'],[/english|английск/i,'globe','cool'],
+  [/russia|росси|from|откуда/i,'globe','green'],[/restroom|туалет|wc/i,'home','cool'],
+  [/slowly|медлен|slow/i,'wait','green'],[/safe|безопас|danger|опасн/i,'police','rose'],
+  [/reservation|бронь/i,'calendar','plum'],[/condition|если|if/i,'think','plum'],
+  [/wind|ветер|cloud|облак|облач/i,'rain','cool'],[/water|вод|drink|пить|thirst|жажд/i,'cup','cool']
+ ];
+ let injected=false;
+ function inject(){
+  if(injected)return;injected=true;
+  var d=document.createElement('div');
+  d.style.display='none';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg"><defs><filter id="wc-edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter><filter id="wc-grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer><feComposite operator="over" in2="SourceGraphic"/></filter></defs></svg>';
+  document.body.appendChild(d);
+ }
+ function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
+ function pick(p){
+  var en=p.e.join(' '),ru=p.ru||'';
+  for(var i=0;i<KW.length;i++){if(KW[i][0].test(en)||KW[i][0].test(ru))return [KW[i][1],KW[i][2]]}
+  var t=TOPIC[p.topic];
+  return t||['fox','warm'];
+ }
+ function forPhrase(p){
+  if(!p)return '';
+  var sel=pick(p),motif=sel[0],pal=PAL[sel[1]]||PAL.warm;
+  var r=rnd((p.id||1)*7919+13);
+  var blobs='';
+  for(var i=0;i<3;i++){
+   var cx=40+r()*160,cy=35+r()*90,rx=34+r()*40,ry=24+r()*30;
+   blobs+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="'+pal[i]+'" opacity="'+(0.30-i*0.07).toFixed(2)+'" filter="url(#wc-edge)"/>';
+  }
+  var drops='';
+  for(var k=0;k<5;k++){
+   drops+='<circle cx="'+(10+r()*220).toFixed(1)+'" cy="'+(8+r()*144).toFixed(1)+'" r="'+(1+r()*2.4).toFixed(1)+'" fill="'+pal[k%3]+'" opacity=".35"/>';
+  }
+  return '<svg class="scene-svg" viewBox="0 0 240 160" role="img" aria-label="scene">'
+   +'<rect width="240" height="160" rx="14" fill="var(--surface)"/>'
+   +'<rect width="240" height="160" rx="14" fill="var(--surface)" filter="url(#wc-grain)" opacity=".5"/>'
+   +blobs+drops
+   +'<g color="'+pal[0]+'"><use href="#i-'+(window.FoxIcons&&FoxIcons.has(motif)?motif:'chat')+'" x="76" y="36" width="88" height="88"/></g>'
+   +'<path d="M14 146c30-6 60 6 90 0s60 6 122 0" stroke="'+pal[1]+'" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>'
+   +'</svg>';
+ }
+ return{inject:inject,forPhrase:forPhrase};
+})();
+window.FoxScenes=FoxScenes;

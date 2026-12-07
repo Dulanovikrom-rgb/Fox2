@@ -234,3 +234,14 @@ boot.js	заменить
 - +48 фраз (id 3000+, 2 дубля пропущено) в 9 новых модулях: phrases-restaurant/emergency/transport/interview/shopping/tech/bank/everyday/housing.js. База = 500 фраз.
 - Подключены в index.html и phrases.js. Отчёт: PROGRESS.md.
 - Коммит: "Add 50 daily life phrases".
+
+## 2026-12-07: ФИНАЛЬНАЯ СБОРКА V2 — ✅ ВЫПОЛНЕНО
+- 3D-лис заменён на 2D (fox_full.webp) + SVG-рот с липсинком через Web Audio AnalyserNode (fox2d.js); приветствие при загрузке.
+- Премиум-дизайн: двухслойные тени, стекло с бликом, бумага/акварель, глянец, tabular-nums.
+- Все эмодзи → единый SVG-спрайт (icons.js); акварельные сцены-ассоциации в подсказке (scenes.js).
+- Спринт: CEFR-очередь S.curLvl (≥75% → следующий уровень), бейдж уровня; повторы сохранены.
+- Багфиксы: CEFR-список (звук только по EN), запись в тишине, Лисий след (подсветка правильного).
+- Лис: бабл-уведомления только по событиям/клику, навязчивые интервалы убраны.
+- gh-bridge: путь qwen через where.exe, setInterval 60 с, перезапущен.
+- Аудит SYNC (реализовано/заменено/не выполнено): PROGRESS.md, раздел «ФИНАЛЬНАЯ СБОРКА V2».
+- База фраз не менялась: 500. Коммит: "V2: Final fixes, premium design, SVGs, CEFR logic, fox behavior, SYNC audit".

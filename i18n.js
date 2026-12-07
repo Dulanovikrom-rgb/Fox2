@@ -262,5 +262,6 @@ ntfgo:"Начать спринт|Спринтны башларга|Sprintni bosh
 ntflater:"Позже|Соңрак|Keyinroq|Баъдтар|Кейінірек|Кийинчерээк|Sonra|Soňra",
 ntfwords:"{n} слов ждут повтора|{n} сүз кабатлау көтә|{n} ta so‘z takror kutmoqda|{n} калима такрорро интизор аст|{n} сөз қайталауды күтіп тұр|{n} сөз кайталоону күтүп жатат|{n} kelime tekrar bekliyor|{n} söz gaýtalamaga garaşýar",
 emptybase:"База пуста|База буш|Baza bo‘sh|Захира холӣ|Қор бос|База бош|Havuz boş|Gazna boş",
+lvlphrase:"фраза|фраза|ibora|ибора|фраза|фраза|cümle|sözlem",
 nodlg:"Диалоги не загружены|Диалоглар йөкләнмәде|Dialoglar yuklanmadi|Диалогҳо бор нашуданд|Диалогтар жүктелмеді|Диалогдор жүктөлгөн жок|Diyaloglar yüklenmedi|Dialoglar ýüklenmedi"
 });

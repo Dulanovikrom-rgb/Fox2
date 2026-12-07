@@ -51,7 +51,7 @@ const FoxChar=(()=>{
      tr:['Merhaba! Ben senin tilkinim. İngilizce öğretirim.','İlk kez mi? Kolaydan başlayalım.','Merhaba! Beş dakika — ve ilk cümle.'],
      tk:['Salam! Men seniň tilkiň. Iňlisçe öwrederin.','Ilkinji gezekmi? Ýeňilden başlalyň.','Salam! Bäş minut — we ilkinji sözlem.']}
  };
- let lastPick={},nudgeCount=0,spoke=false;
+ let lastPick={},spoke=false,bubTimer=null;
 
  function el(id){return document.getElementById(id)}
  function pick(state){
@@ -104,23 +104,35 @@ const FoxChar=(()=>{
    u.rate=S.rate||1;
    u.pitch=(S.pitch||1)*1.15;
    u.volume=S.vol||1;
-   if(window.Fox3D)Fox3D.sync(u);
+   if(window.Fox2D)Fox2D.sync(u);
    var f=el('fx');
    if(f){f.classList.add('talk');u.onend=u.onerror=function(){f.classList.remove('talk')}}
    speechSynthesis.cancel();
    speechSynthesis.speak(u);
   }catch(e){}
  }
+ function bubble(text,ms){
+  var b=el('fxb');if(!b)return;
+  if(bubTimer){clearTimeout(bubTimer);bubTimer=null}
+  b.innerHTML=(window.FoxIcons?FoxIcons.icon('fox','bub-fox'):'')+'<span>'+String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>';
+  b.classList.add('on');
+  bubTimer=setTimeout(function(){b.classList.remove('on');bubTimer=null},ms||6000);
+ }
  function greet(){
   try{
-   var st=state();
-   var txt=pick(st.k).replace('{n}',String(st.n));
    bindFox();
    if(!spoke){
     spoke=true;
     setTimeout(function(){
-     if(window.Fox3D&&Fox3D.active())Fox3D.greet();
-     else speak(txt);
+     if(window.Fox2D&&Fox2D.active()){
+      Fox2D.greet();
+      bubble(Fox2D.GREETING,5000);
+     }else{
+      var st=state();
+      speak(pick(st.k).replace('{n}',String(st.n)));
+     }
+     var due=(window.FoxProgress)?FoxProgress.dueWords():0;
+     if(due>0)setTimeout(function(){bubble(t('rep').replace('{n}',due),7000)},5200);
     },400);
    }
   }catch(e){}
@@ -131,8 +143,8 @@ const FoxChar=(()=>{
    if(typeof PHRASES==='undefined'||!PHRASES.length)return;
    var day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
    var p=PHRASES[day%PHRASES.length];
-   speak(p.e.join(' '));
-   if(window.FoxAudio)FoxAudio.toast(p.e.join(' ')+' — '+P(p),3800);
+   say(p.e.join(' '),'en-US');
+   bubble(p.e.join(' ')+' — '+P(p),6500);
   }catch(e){}
  }
  function react(kind,n){
@@ -141,18 +153,9 @@ const FoxChar=(()=>{
     hop();
     var txt=pick('E').replace('{n}',String(n||0));
     speak(txt);
+    bubble(txt,5000);
     if(window.FoxAudio)FoxAudio.confetti();
    }
-  }catch(e){}
- }
- function nudge(){
-  try{
-   if(nudgeCount>=2)return;
-   var st=state();
-   if(st.k!=='A'&&st.k!=='D')return;
-   nudgeCount++;
-   var txt=pick(st.k).replace('{n}',String(st.n));
-   speak(txt);
   }catch(e){}
  }
  function bindFox(){
@@ -166,10 +169,8 @@ const FoxChar=(()=>{
   try{
    if(window.FoxMusic)FoxMusic.init();
    bindFox();
-   setTimeout(nudge,90000);
-   setInterval(nudge,240000);
   }catch(e){}
  }
- return{init:init,greet:greet,gift:gift,react:react,hop:hop,speak:speak};
+ return{init:init,greet:greet,gift:gift,react:react,hop:hop,speak:speak,bubble:bubble};
 })();
 window.FoxChar=FoxChar;

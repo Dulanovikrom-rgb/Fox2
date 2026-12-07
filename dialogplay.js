@@ -46,8 +46,13 @@ const FoxDialog=(()=>{
   a.id='dgaudio';a.src=url;a.controls=true;a.setAttribute('playsinline','');
   a.style.width='100%';a.style.marginTop='8px';
   if(host)host.appendChild(a);
+  if(window.FoxMusic)FoxMusic.pause();
+  try{speechSynthesis.cancel()}catch(e){}
+  var res=function(){if(window.FoxMusic)FoxMusic.resume()};
+  a.addEventListener('pause',res);
+  a.addEventListener('ended',res);
   var p=a.play();
-  if(p&&p.catch)p.catch(function(){if(window.FoxAudio)FoxAudio.toast(t('playself'))});
+  if(p&&p.catch)p.catch(function(){if(window.FoxAudio)FoxAudio.toast(t('playself'));res()});
  }
 
  function roleName(w){
@@ -67,7 +72,7 @@ const FoxDialog=(()=>{
    hist+='<div class="mut" style="text-align:'+(l.who==='you'?'right':'left')+';margin:4px 0">'+esc(l.en)+'</div>';
   }
   var body='<div class="glass" style="padding:12px;max-height:120px;overflow-y:auto;margin-bottom:12px">'+(hist||'<div class="mut">'+t('dlgstart')+'</div>')+'</div>'
-   +'<div class="em">'+(mine?'&#129489;':cur.em)+'</div>'
+   +'<div class="em">'+(window.FoxIcons?(mine?FoxIcons.icon('person','em-ic'):FoxIcons.emoji(cur.em)):(mine?'&#129489;':cur.em))+'</div>'
    +'<div class="mut">'+esc(who)+'</div>'
    +'<h2>'+esc(line.en)+'</h2>'
    +'<div class="note">'+esc(line.ru)+'</div>';
@@ -168,7 +173,7 @@ const FoxDialog=(()=>{
   for(var i=0;i<cur.lines.length;i++){if(cur.lines[i].who==='you')mineCount++}
   el('dgt').textContent=cur.name;
   el('dgs').textContent='';
-  el('dgb').innerHTML='<div class="em">&#127916;</div><h2>'+t('dlgdone')+'</h2>'
+  el('dgb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('film','em-ic'):'')+'</div><h2>'+t('dlgdone')+'</h2>'
    +'<div class="note">'+t('saidn').replace('{a}',score).replace('{b}',mineCount)+'</div>'
    +'<button class="btn big" id="dgagain" type="button">'+t('aretry')+'</button>'
    +'<button class="btn g" id="dgout" type="button">'+t('exit')+'</button>';

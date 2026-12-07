@@ -38,7 +38,7 @@ const FoxNotify=(()=>{
   }
   var dw=(window.FoxProgress)?FoxProgress.dueWords():0;
   var body=dw>0?t('ntfwords').replace('{n}',dw):t('ntfbody');
-  el('ntfb').innerHTML='<div class="em">&#129418;</div><h2>'+t('ntftitle')+'</h2>'
+  el('ntfb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><h2>'+t('ntftitle')+'</h2>'
    +'<div class="note">'+body+'</div>'
    +'<button class="btn big" id="ntfgo" type="button" style="margin-top:14px">'+t('ntfgo')+'</button>'
    +'<button class="btn g" id="ntfl" type="button" style="margin-top:10px;width:100%">'+t('ntflater')+'</button>';
