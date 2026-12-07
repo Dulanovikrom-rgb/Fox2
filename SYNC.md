@@ -223,3 +223,9 @@ boot.js	заменить
 - Ритм-караоке: слоги + BPM 60–120 (логика старого проекта).
 - Баги спринта/дублёра из списка — уже исправлены ранее, проверены.
 - Коммит: "Merge old project, add 3D Fox with lip-sync, fix bugs".
+
+## 2026-12-07: модульная база migrant/travel/грамматика — ✅ ВЫПОЛНЕНО
+- +93 фразы (id 2000+) в 20 новых JS-модулях: phrases-grammar-*.js (12) и phrases-migrant-*.js (8). База = 452 фразы.
+- id 101–230 из присланного списка уже были в базе (сверено по EN) — не дублировались. CSV не создавались.
+- Модули подключены в index.html и phrases.js. Отчёт: PROGRESS.md.
+- Коммит: "Add migrant and travel phrases in JS modules".

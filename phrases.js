@@ -11,7 +11,27 @@ var PHRASES=[].concat(
  typeof PH_B1!=='undefined'?PH_B1:[],
  typeof PH_B2!=='undefined'?PH_B2:[],
  typeof PH_TABLE!=='undefined'?PH_TABLE:[],
- typeof PH_OLD!=='undefined'?PH_OLD:[]
+ typeof PH_OLD!=='undefined'?PH_OLD:[],
+ typeof PH_GR_BE!=='undefined'?PH_GR_BE:[],
+ typeof PH_GR_PRESENT!=='undefined'?PH_GR_PRESENT:[],
+ typeof PH_GR_NEGATION!=='undefined'?PH_GR_NEGATION:[],
+ typeof PH_GR_MODAL!=='undefined'?PH_GR_MODAL:[],
+ typeof PH_GR_PAST!=='undefined'?PH_GR_PAST:[],
+ typeof PH_GR_FUTURE!=='undefined'?PH_GR_FUTURE:[],
+ typeof PH_GR_PERFECT!=='undefined'?PH_GR_PERFECT:[],
+ typeof PH_GR_PASSIVE!=='undefined'?PH_GR_PASSIVE:[],
+ typeof PH_GR_CONDITIONAL!=='undefined'?PH_GR_CONDITIONAL:[],
+ typeof PH_GR_REPORTED!=='undefined'?PH_GR_REPORTED:[],
+ typeof PH_GR_GERUND!=='undefined'?PH_GR_GERUND:[],
+ typeof PH_GR_PHRASAL!=='undefined'?PH_GR_PHRASAL:[],
+ typeof PH_MIG_ARRIVAL!=='undefined'?PH_MIG_ARRIVAL:[],
+ typeof PH_MIG_TRANSPORT!=='undefined'?PH_MIG_TRANSPORT:[],
+ typeof PH_MIG_HOUSING!=='undefined'?PH_MIG_HOUSING:[],
+ typeof PH_MIG_SHOPPING!=='undefined'?PH_MIG_SHOPPING:[],
+ typeof PH_MIG_WORK!=='undefined'?PH_MIG_WORK:[],
+ typeof PH_MIG_HEALTH!=='undefined'?PH_MIG_HEALTH:[],
+ typeof PH_MIG_ADMIN!=='undefined'?PH_MIG_ADMIN:[],
+ typeof PH_MIG_EVERYDAY!=='undefined'?PH_MIG_EVERYDAY:[]
 );
 (function(){
  var seen={},out=[];

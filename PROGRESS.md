@@ -135,3 +135,15 @@
 - Проверено: `node --check` — ОК; dry-проход (`--once --dry`) — доступ к API есть, открытых [Task] нет; `git check-ignore` — gh-bridge.js и gh-bridge-state.json игнорируются.
 - Бот запущен в фоне (эквивалент Start-Process node gh-bridge.js -WindowStyle Hidden).
 - Примечания: бот наблюдает за Foxspeak (как указано в задаче), а qwen выполняет в каталоге Fox2; сменить репозиторий — константа REPO в gh-bridge.js. Токен засветился в переписке — рекомендуется ротация. При ошибке выполнения Issue остаётся открытым с комментарием ❌ и не ретраится в текущей сессии.
+
+## 2026-12-07: новая база фраз по модульной системе (migrant + travel + грамматика)
+- Вход: список id 101–328 (CSV-подобные строки, 15 колонок). CSV-файлы НЕ создавались — только JS-модули.
+- id 101–230 (130 фраз) сверены со старым Foxspeak data.js: все уже в базе (phrases-old.js / основные модули) — пропущены как дубли по нормализованному EN.
+- id 231–328 (98 строк): 5 дублей против текущей базы пропущено (235, 242, 272, 314, 319), **93 фразы добавлены** с id 2000+.
+- Создано **20 JS-модулей** по темам (формат проекта: e, d, lvl, topic, h, em, 8 переводов):
+  - Грамматика (12): phrases-grammar-be.js (6), -present.js (8), -negation.js (6), -modal.js (4), -past.js (6), -future.js (7), -perfect.js (7), -passive.js (7), -conditional.js (6), -reported.js (5), -gerund.js (4), -phrasal.js (1).
+  - Переезд/путешествия (8): phrases-migrant-arrival.js (3), -transport.js (3, transport+navigation), -housing.js (11), -shopping.js (2), -work.js (3), -health.js (1), -admin.js (2), -everyday.js (1).
+- Все 20 модулей подключены в index.html (перед phrases.js) и в агрегатор phrases.js (concat PHRASES). База: 359 → **452 фразы**.
+- Английские вопросы получили «?» (Where is the passport control? и т.д.); флаг 🇫🇷 заменён на 🌍 (правило SYNC: флаги не используем).
+- Проверки: `node --check` всех 20 модулей + phrases.js — ОК; smoke-тест: 452 фразы, уникальные id/EN, 8 переводов у каждой, lvl/topic/em/d на месте, isCorrect/bankFor работают с новыми фразами, все скрипты index.html существуют — ALL OK.
+- Коммит: "Add migrant and travel phrases in JS modules".
