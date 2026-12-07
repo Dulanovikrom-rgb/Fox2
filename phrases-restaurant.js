@@ -1,0 +1,11 @@
+/* FoxSpeak — phrases-restaurant.js: ресторан и кафе. Новые фразы (ids 3000+), дедуп по EN против всей базы.
+   Формат проекта: e/d/lvl/topic/h/em + 8 переводов. Вопросы получили «?». */
+'use strict';
+var PH_RESTAURANT=[
+{"id":3000,"e":["I","would","like","a","table","for","two"],"d":["is","are","want"],"lvl":"A1","topic":"restaurant","h":"Я хотел бы столик на двоих.","em":"🍽️","ru":"Я хотел бы столик на двоих.","tt":"Мин ике кешелек өстәл телим.","uz":"Men ikki kishilik stol xohlayman.","tg":"Ман миз барои ду нафар мехоҳам.","kk":"Маған екі адамдық үстел керек.","ky":"Мага эки кишилик стол керек.","tr":"İki kişilik bir masa istiyorum.","tk":"Men iki adamlyk stol isleýärin."},
+{"id":3001,"e":["Can","I","see","the","menu","please?"],"d":["looks","look","do"],"lvl":"A1","topic":"restaurant","h":"Можно мне меню пожалуйста.","em":"📜","ru":"Можно мне меню пожалуйста.","tt":"Миңа меню бирегез әле.","uz":"Menyuni ko'rsam maylimi.","tg":"Метавонам менюро бинам?","kk":"Маған мәзірді көрсетіңізші.","ky":"Мага менюну көрсөтүңүзчү.","tr":"Menüyü görebilir miyim lütfen.","tk":"Menýuny görüp bilerinmi haýyş."},
+{"id":3002,"e":["I","am","allergic","to","nuts"],"d":["is","are","allergy"],"lvl":"A1","topic":"restaurant","h":"У меня аллергия на орехи.","em":"🥜","ru":"У меня аллергия на орехи.","tt":"Минем чикләвекләргә аллергиям.","uz":"Mening yong'oqlarga allergiyam bor.","tg":"Ман ба чормағзҳо ҳассос ҳастам.","kk":"Менің жаңғаққа аллергиям бар.","ky":"Менин жаңгакка аллергиям бар.","tr":"Kuruyemişe alerjim var.","tk":"Meniň hozlara allergiýam bar."},
+{"id":3003,"e":["This","food","is","too","spicy"],"d":["are","very","hot"],"lvl":"A1","topic":"restaurant","h":"Эта еда слишком острая.","em":"🌶️","ru":"Эта еда слишком острая.","tt":"Бу ризык бик ачы.","uz":"Bu ovqat juda achchiq.","tg":"Ин хӯрок хеле тез аст.","kk":"Бұл тағам тым ащы.","ky":"Бул тамак өтө ачуу.","tr":"Bu yemek çok acı.","tk":"Bu iýmit örän ajy."},
+{"id":3043,"e":["I","have","a","reservation"],"d":["has","are","do"],"lvl":"B1","topic":"restaurant","h":"У меня есть бронь.","em":"📅","ru":"У меня есть бронь.","tt":"Минем бронем бар.","uz":"Mening bronim bor.","tg":"Ман фармоиш дорам.","kk":"Менің брондауым бар.","ky":"Менин брон кылуум бар.","tr":"Rezervasyonum var.","tk":"Meniň bronum bar."}
+];
+window.PH_RESTAURANT=PH_RESTAURANT;

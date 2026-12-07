@@ -31,7 +31,16 @@ var PHRASES=[].concat(
  typeof PH_MIG_WORK!=='undefined'?PH_MIG_WORK:[],
  typeof PH_MIG_HEALTH!=='undefined'?PH_MIG_HEALTH:[],
  typeof PH_MIG_ADMIN!=='undefined'?PH_MIG_ADMIN:[],
- typeof PH_MIG_EVERYDAY!=='undefined'?PH_MIG_EVERYDAY:[]
+ typeof PH_MIG_EVERYDAY!=='undefined'?PH_MIG_EVERYDAY:[],
+ typeof PH_RESTAURANT!=='undefined'?PH_RESTAURANT:[],
+ typeof PH_EMERGENCY!=='undefined'?PH_EMERGENCY:[],
+ typeof PH_TRANSPORT!=='undefined'?PH_TRANSPORT:[],
+ typeof PH_INTERVIEW!=='undefined'?PH_INTERVIEW:[],
+ typeof PH_SHOPPING!=='undefined'?PH_SHOPPING:[],
+ typeof PH_TECH!=='undefined'?PH_TECH:[],
+ typeof PH_BANK!=='undefined'?PH_BANK:[],
+ typeof PH_EVERYDAY!=='undefined'?PH_EVERYDAY:[],
+ typeof PH_HOUSING!=='undefined'?PH_HOUSING:[]
 );
 (function(){
  var seen={},out=[];

@@ -229,3 +229,8 @@ boot.js	заменить
 - id 101–230 из присланного списка уже были в базе (сверено по EN) — не дублировались. CSV не создавались.
 - Модули подключены в index.html и phrases.js. Отчёт: PROGRESS.md.
 - Коммит: "Add migrant and travel phrases in JS modules".
+
+## 2026-12-07: блок daily life (id 401–450) — ✅ ВЫПОЛНЕНО
+- +48 фраз (id 3000+, 2 дубля пропущено) в 9 новых модулях: phrases-restaurant/emergency/transport/interview/shopping/tech/bank/everyday/housing.js. База = 500 фраз.
+- Подключены в index.html и phrases.js. Отчёт: PROGRESS.md.
+- Коммит: "Add 50 daily life phrases".

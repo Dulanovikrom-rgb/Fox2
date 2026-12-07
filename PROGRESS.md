@@ -147,3 +147,12 @@
 - Английские вопросы получили «?» (Where is the passport control? и т.д.); флаг 🇫🇷 заменён на 🌍 (правило SYNC: флаги не используем).
 - Проверки: `node --check` всех 20 модулей + phrases.js — ОК; smoke-тест: 452 фразы, уникальные id/EN, 8 переводов у каждой, lvl/topic/em/d на месте, isCorrect/bankFor работают с новыми фразами, все скрипты index.html существуют — ALL OK.
 - Коммит: "Add migrant and travel phrases in JS modules".
+
+## 2026-12-07: блок «50 daily life phrases» (id 401–450)
+- Вход: 50 строк (15 колонок). Дедуп по нормализованному EN против базы 452: 2 дубля пропущено (404 «The bill please», 426 «The Wi-Fi is not working» — уже в базе), **48 фраз добавлено** с id 3000+. База: 452 → **500 фраз**.
+- Создано **9 JS-модулей** по topic (формат проекта: e, d, lvl, topic, h, em, 8 переводов):
+  - phrases-restaurant.js (5), phrases-emergency.js (6), phrases-transport.js (5), phrases-interview.js (5), phrases-shopping.js (6), phrases-tech.js (4), phrases-bank.js (5), phrases-everyday.js (11), phrases-housing.js (1).
+- Подключены в index.html (перед phrases.js) и в агрегатор phrases.js (PH_RESTAURANT, PH_EMERGENCY, PH_TRANSPORT, PH_INTERVIEW, PH_SHOPPING, PH_TECH, PH_BANK, PH_EVERYDAY, PH_HOUSING).
+- Английские вопросы получили «?»; флаги 🇬🇧/🇷🇺 заменены на 🌍 (правило SYNC). CSV не создавались.
+- Проверки: `node --check` 9 модулей + phrases.js — ОК; smoke-тест: 500 фраз, уникальные id/EN, 8 переводов, isCorrect/bankFor (включая токены с апострофом «don't») — ALL OK.
+- Коммит: "Add 50 daily life phrases".

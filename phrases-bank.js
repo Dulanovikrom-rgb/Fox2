@@ -1,0 +1,11 @@
+/* FoxSpeak — phrases-bank.js: банк и деньги. Новые фразы (ids 3000+), дедуп по EN против всей базы.
+   Формат проекта: e/d/lvl/topic/h/em + 8 переводов. Вопросы получили «?». */
+'use strict';
+var PH_BANK=[
+{"id":3028,"e":["I","need","to","exchange","currency"],"d":["needs","are","to"],"lvl":"A2","topic":"bank","h":"Мне нужно обменять валюту.","em":"💱","ru":"Мне нужно обменять валюту.","tt":"Миңа валюта алышырга кирәк.","uz":"Menga valyuta almashtirish kerak.","tg":"Ба ман иваз кардани асъор лозим аст.","kk":"Маған валюта айырбастау керек.","ky":"Мага валюта алмаштыруу керек.","tr":"Döviz bozdurmam lazım.","tk":"Maňa walýuta çalyşmak gerek."},
+{"id":3029,"e":["Where","is","the","ATM?"],"d":["when","are","do"],"lvl":"A1","topic":"bank","h":"Где банкомат?","em":"🏧","ru":"Где банкомат?","tt":"Банкомат кайда?","uz":"Bankomat qayerda?","tg":"Банкомат дар куҷост?","kk":"Банкомат қайда?","ky":"Банкомат кайда?","tr":"ATM nerede?","tk":"Bankomat nirede?"},
+{"id":3030,"e":["I","lost","my","bank","card"],"d":["am","lose","are"],"lvl":"A1","topic":"bank","h":"Я потерял банковскую карту.","em":"💳","ru":"Я потерял банковскую карту.","tt":"Мин банк картамны югалттым.","uz":"Men bank kartamni yo'qotdim.","tg":"Ман корти бонкиамро гум кардам.","kk":"Мен банк картамды жоғалтып алдым.","ky":"Мен банк картамды жоготуп алдым.","tr":"Banka kartımı kaybettim.","tk":"Men bank kartymy ýitirdim."},
+{"id":3031,"e":["Can","I","pay","online?"],"d":["to","paying","are"],"lvl":"A2","topic":"bank","h":"Можно оплатить онлайн?","em":"🌐","ru":"Можно оплатить онлайн?","tt":"Онлайн түләргә мөмкинме?","uz":"Onlayn to'lasam bo'ladimi?","tg":"Метавонам онлайн пардохт кунам?","kk":"Онлайн төлей аламын ба?","ky":"Онлайн төлөсөм болобу?","tr":"Online ödeyebilir miyim?","tk":"Onlaýn töläp bilerinmi?"},
+{"id":3032,"e":["I","need","to","fill","out","this","form"],"d":["needs","are","to"],"lvl":"B1","topic":"bank","h":"Мне нужно заполнить эту форму.","em":"📝","ru":"Мне нужно заполнить эту форму.","tt":"Миңа бу форманы тутырырга кирәк.","uz":"Men bu shaklni to'ldirishim kerak.","tg":"Ба ман пур кардани ин варақа лозим аст.","kk":"Маған бұл форманы толтыру керек.","ky":"Мага бул форманы толтуруу керек.","tr":"Bu formu doldurmam lazım.","tk":"Men bu formany doldurmaly."}
+];
+window.PH_BANK=PH_BANK;
