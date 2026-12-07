@@ -106,7 +106,7 @@ const FoxSprint=(()=>{
   el('cd').classList.remove('f');
   if(S.amode==='m'){
    fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+esc(P(cur))+'</h2>'
-    +'<div class="ins">Скажи это по-английски вслух. Запиши себя и послушай.</div>'
+    +'<div class="ins">'+t('ainm')+'</div>'
     +'<button class="btn g" id="rf0" type="button">Послушать диктора</button>'
     +'<button class="btn big abtn" id="rb" type="button">Записать себя</button>';
    el('rf0').onclick=function(){say(cur.e.join(' '),'en-US')};
@@ -114,8 +114,8 @@ const FoxSprint=(()=>{
   }else{
    var pills=bank.map(function(w,i){return '<button class="pill" data-i="'+i+'" type="button">'+esc(w)+'</button>'}).join('');
    fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+esc(P(cur))+'</h2>'
-    +'<div class="ins">Собери фразу по-английски: нажимай слова по порядку.</div>'
-    +'<div class="pills" id="pk">'+pills+'</div><div class="note" id="ans"></div>'
+    +'<div class="ins">'+t('ainw')+'</div>'
+    +'<div class="pills" id="pk">'+pills+'</div><div id="ans" data-ph="'+t('abw')+'"></div>'
     +'<button class="btn big abtn" id="ck" type="button">'+t('chk')+'</button>';
    var pk=el('pk');
    pk.querySelectorAll('button').forEach(function(b){

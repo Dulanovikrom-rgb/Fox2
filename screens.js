@@ -153,7 +153,7 @@ const FoxScreens=(()=>{
  }
  function bind(){
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render()};
-  var go=el('hgo');if(go)go.onclick=function(){if(!S.seen&&window.FoxSprint)FoxSprint.tour(function(){FoxSprint.open()});else if(window.FoxSprint)FoxSprint.open()};
+  var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var hn=el('hnote');if(hn)hn.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
