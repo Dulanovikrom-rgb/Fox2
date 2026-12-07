@@ -102,7 +102,7 @@ const FoxScreens=(()=>{
   }).join('')+'</div>'
    +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
    +'<h2>'+t('newtr')+'</h2><div class="trgrid">'+[['listen','speaker','#2F7FD9'],['memory','puzzle','#0E9F6E'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309']].map(function(c){
-    return '<button class="trc" data-t="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[1]):'')+'</span><b>'+t('tr_'+c[0])+'</b></button>';
+    return '<button class="trc" data-train="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[1]):'')+'</span><b>'+t('tr_'+c[0])+'</b></button>';
    }).join('')+'</div>'
    +'<h2>'+t('vk')+'</h2><p class="mut">'+t('vkp')+'</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
    +'<div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
@@ -170,7 +170,7 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-dlg]').forEach(function(b){b.onclick=function(){if(window.FoxDialog)FoxDialog.open(b.getAttribute('data-dlg'))}});
   var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
-  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-t'))}});
+  document.querySelectorAll('[data-train]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-train'))}});
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no)}}});
   document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();render()}});
