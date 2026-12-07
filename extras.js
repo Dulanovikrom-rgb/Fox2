@@ -128,13 +128,14 @@ const FoxExtras=(()=>{
  function ics(){
   var box=el('mb'),m=el('md');
   if(!box||!m)return;
-  box.innerHTML='<h2>'+t('bell')+'</h2><p class="mut">'+t('daily')+'</p><input type="time" id="icst" value="19:00">'
+  box.innerHTML='<h2>'+t('bell')+'</h2><p class="mut">'+t('daily')+'</p><input type="time" id="icst" value="'+(S.remindAt||'19:00')+'">'
    +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" id="icok" type="button">OK</button><button class="btn g" style="flex:1" id="icno" type="button">'+t('uback')+'</button></div>';
   m.classList.add('on');
   m.onclick=function(e){if(e.target===m)m.classList.remove('on')};
   el('icno').onclick=function(){m.classList.remove('on')};
   el('icok').onclick=function(){
    var v=el('icst').value||'19:00';
+   S.remindAt=v;S.ntfDay='';save();
    var hh=v.split(':')[0],mm=v.split(':')[1];
    var d=new Date();
    var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';

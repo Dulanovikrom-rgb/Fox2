@@ -62,6 +62,7 @@
     try { if (window.FoxRecord) FoxRecord.init(); } catch (e) {}
     try { FoxScreens.render(); } catch (e) { box('Ошибка запуска','screens.js',String(e&&e.message||e)); return; }
     try { if (window.FoxChar) FoxChar.init(); } catch (e) {}
+    try { if (window.FoxNotify) FoxNotify.init(); } catch (e) {}
   }
 
   window.FoxBoot = { box: box, start: start };
