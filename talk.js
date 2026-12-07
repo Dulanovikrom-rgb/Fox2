@@ -229,7 +229,8 @@ const FoxTalk=(()=>{
    +'<button class="btn g" id="tkmenu" type="button">'+t('othertheme')+'</button>';
   el('tkagain').onclick=function(){start(key)};
   el('tkmenu').onclick=menu;
-  S.today=(S.today||0)+done*3;save();
+  S.today=(S.today||0)+done*3;S.talkDone=(S.talkDone||0)+1;save();
+  if(window.FoxRetention)FoxRetention.check();
   if(done>=total&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',done*3);
  }

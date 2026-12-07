@@ -160,3 +160,17 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .scene-art{display:flex;justify-content:center}
 .scene-svg{width:min(100%,240px);height:auto;border-radius:14px;box-shadow:var(--shadow)}
 .lvlbadge{align-self:center;margin-top:6px;padding:4px 12px;border-radius:99px;background:var(--or-soft);color:var(--or);font:800 12px 'Plus Jakarta Sans';letter-spacing:.04em}
+.home-stats{align-items:center}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip .ic{width:18px;height:18px;color:var(--or)}
+.chip b{font-size:16px}
+.chip .mut{font-size:11px}
+.goalwrap{gap:8px}
+.goalwrap span{font-size:13px;color:var(--mut)}
+.goalwrap b{color:var(--tx);font-size:15px}
+.ring{display:block}
+.achgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ach{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;text-align:center;font:700 10px/1.2 'Plus Jakarta Sans';color:var(--mut);opacity:.55;filter:grayscale(1)}
+.ach .ic{width:30px;height:30px}
+.ach.on{opacity:1;filter:none;color:var(--tx)}
+.ach.on .ic{color:var(--or)}

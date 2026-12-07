@@ -265,3 +265,26 @@ emptybase:"База пуста|База буш|Baza bo‘sh|Захира хол�
 lvlphrase:"фраза|фраза|ibora|ибора|фраза|фраза|cümle|sözlem",
 nodlg:"Диалоги не загружены|Диалоглар йөкләнмәде|Dialoglar yuklanmadi|Диалогҳо бор нашуданд|Диалогтар жүктелмеді|Диалогдор жүктөлгөн жок|Diyaloglar yüklenmedi|Dialoglar ýüklenmedi"
 });
+Object.assign(D,{
+streak:"дней подряд|көн рәттән|kun ketma-ket|рӯз пай дар пай|күн қатарынан|күн удаалаш|gün üst üste|gün yzly-yzyna",
+beststreak:"Лучшая серия|Иң яхшы серия|Eng yaxshi seriya|Беҳтарин силсила|Үздік серия|Эң мыкты серия|En iyi seri|Iň gowy seriýa",
+ach:"Достижения|Казанышлар|Yutuqlar|Дастовардҳо|Жетістіктер|Жетишкендиктер|Başarılar|Üstünlikler",
+goal:"Дневная цель (слов)|Көн максаты (сүз)|Kun maqsadi (so‘z)|Ҳадафи рӯз (калима)|Күн мақсаты (сөз)|Күн максаты (сөз)|Günlük hedef (kelime)|Günlük maksat (söz)",
+newach:"Новое достижение:|Яңа казаныш:|Yangi yutuq:|Дастоварди нав:|Жаңа жетістік:|Жаңы жетишкендик:|Yeni başarı:|Täze üstünlik:",
+ach_first:"Первое слово|Беренче сүз|Birinchi so‘z|Калимаи аввал|Бірінші сөз|Биринчи сөз|İlk kelime|Ilkinji söz",
+ach_ten:"10 слов|10 сүз|10 so‘z|10 калима|10 сөз|10 сөз|10 kelime|10 söz",
+ach_hundred:"100 слов|100 сүз|100 so‘z|100 калима|100 сөз|100 сөз|100 kelime|100 söz",
+ach_fivehundred:"500 слов|500 сүз|500 so‘z|500 калима|500 сөз|500 сөз|500 kelime|500 söz",
+ach_streak3:"Серия 3 дня|3 көн серия|3 kunlik seriya|Силсилаи 3 рӯз|3 күндік серия|3 күндүк серия|3 günlük seri|3 günlük seriýa",
+ach_streak7:"Серия 7 дней|7 көн серия|7 kunlik seriya|Силсилаи 7 рӯз|7 күндік серия|7 күндүк серия|7 günlük seri|7 günlük seriýa",
+ach_streak30:"Серия 30 дней|30 көн серия|30 kunlik seriya|Силсилаи 30 рӯз|30 күндік серия|30 күндүк серия|30 günlük seri|30 günlük seriýa",
+ach_lvlA1:"Уровень A1|A1 дәрәҗә|A1 daraja|Сатҳи A1|A1 деңгейі|A1 деңгээли|A1 seviye|A1 dereje",
+ach_lvlB1:"Уровень B1|B1 дәрәҗә|B1 daraja|Сатҳи B1|B1 деңгейі|B1 деңгээли|B1 seviye|B1 dereje",
+ach_perfect:"Идеальный спринт|Идеал спринт|Mukammal sprint|Спринти беҳтарин|Мінсіз спринт|Мыкты спринт|Mükemmel sprint|Kämil sprint",
+ach_night:"Ночная сова|Төнге ябалак|Tungi boyqush|Буми шабона|Түнгі жапалақ|Түнкү жапалак|Gece kuşu|Gije guşy",
+ach_early:"Ранняя пташка|Иртә кош|Erta qush|Паррандаи субҳ|Ерте құс|Эрте куш|Erken kuş|Ir guş",
+ach_trainer:"Мастер тренажёров|Тренажёр остасы|Trenajyor ustasi|Устоди машқҳо|Жаттығу шебері|Көнүгүү устаты|Egzersiz ustası|Maşk ussady",
+ach_talker:"Собеседник|Әңгәмәдәш|Suhbatdosh|Ҳамсӯҳбат|Әңгімелесуші|Маектеш|Konuşan|Gürleşýän",
+ach_collector:"Коллекционер|Коллекционер|Kolleksioner|Коллексионер|Коллекционер|Коллекционер|Koleksiyoncu|Kolleksioner",
+ach_goalday:"Цель дня закрыта|Көн максаты ябылды|Kun maqsadi bajarildi|Ҳадафи рӯз иҷро шуд|Күн мақсаты орындалды|Күн максаты аткарылды|Günlük hedef tamam|Günlük maksat ýerine ýetdi"
+});

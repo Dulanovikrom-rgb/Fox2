@@ -4,7 +4,12 @@ const FoxProgress=(()=>{
  const GAP=[0,6e5,864e5,2592e5,6048e5],MAXS=4;
  const now=()=>Date.now();
  const ks=o=>Object.keys(o).map(Number);
- const get=i=>S.sr[i]||{s:0,d:0};
+ const get=i=>S.sr[i]||{s:0,d:0,e:2.5};
+ function ivl(e,s){
+  var base=GAP[Math.min(s,MAXS)];
+  if(s>=2)base=Math.round(base*((e.e==null?2.5:e.e)/2.5));
+  return Math.min(base,60*864e5);
+ }
  function init(){S.sr=S.sr||{};ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
  function lvlDone(l){
   var total=0,done=0;
@@ -55,12 +60,16 @@ const FoxProgress=(()=>{
  }
  function ok(i,k,h){
   const n=now(),e=get(i);
-  if(h){e.d=n+GAP[Math.max(e.s,1)];S.sr[i]=e;return}
-  if(k==='rep'){delete S.cyc[i];e.d=n+GAP[Math.max(e.s,1)];S.sr[i]=e;return}
+  if(e.e==null)e.e=2.5;
+  if(h){e.e=Math.max(1.3,e.e-0.15);e.d=n+ivl(e,Math.max(e.s,1));S.sr[i]=e;return}
+  if(k==='rep'){delete S.cyc[i];e.d=n+ivl(e,Math.max(e.s,1));S.sr[i]=e;return}
   if(k==='due')S.learned[i]=1;
-  e.s=Math.min(MAXS,e.s+1);e.d=n+GAP[e.s];delete S.cyc[i];S.sr[i]=e;
+  e.e=Math.min(3,e.e+0.1);
+  e.s=Math.min(MAXS,e.s+1);
+  e.iv=ivl(e,e.s);
+  e.d=n+e.iv;delete S.cyc[i];S.sr[i]=e;
  }
- function bad(i){const e=get(i);e.s=Math.max(0,e.s-1);e.d=now()+GAP[Math.max(e.s,1)];S.sr[i]=e;if(!(i in S.cyc))S.cyc[i]=0}
+ function bad(i){const e=get(i);if(e.e==null)e.e=2.5;e.e=Math.max(1.3,e.e-0.2);e.s=Math.max(0,e.s-1);e.d=now()+GAP[Math.max(e.s,1)];S.sr[i]=e;if(!(i in S.cyc))S.cyc[i]=0}
  function dueWords(){
   if(typeof PHRASES==='undefined')return 0;
   const n=now(),ids=new Set(ks(S.sr||{}).filter(i=>S.sr[i].d<=n&&PHRASES[i]));

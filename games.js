@@ -222,7 +222,8 @@ const FoxGames=(()=>{
   el('tag').onclick=function(){start(mode)};
   el('tex2').onclick=close;
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
-  S.today=(S.today||0)+score*3;save();
+  S.today=(S.today||0)+score*3;S.trDone=(S.trDone||0)+1;save();
+  if(window.FoxRetention)FoxRetention.check();
  }
 
  function init(){

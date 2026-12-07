@@ -60,6 +60,7 @@ const FoxSprint=(()=>{
   S.today=(S.today||0)+words;
   S.days=S.days||{};S.days[today()]=S.today;
   save();
+  if(window.FoxRetention)FoxRetention.check();
   if(window.FoxScreens)FoxScreens.render();
   if(words>0&&window.FoxChar&&FoxChar.react)FoxChar.react('win',words);
  }

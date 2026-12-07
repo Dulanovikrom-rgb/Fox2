@@ -36,6 +36,10 @@ const FoxScreens=(()=>{
    +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
    +'<div class="hbar">'
+   +'<div class="hrow sp home-stats">'
+   +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+t('streak')+'</span></div>'
+   +'<div class="chip goalwrap">'+((window.FoxRetention)?FoxRetention.ring(FoxRetention.goalPct(),40):'')+'<span><b>'+(S.today||0)+'</b>/'+((window.FoxRetention)?FoxRetention.goal():60)+'</span></div>'
+   +'</div>'
    +'<div class="hrow"><button class="btn g" id="hrep" type="button">'+(due?t('rep').replace('{n}',due):t('repz'))+'</button></div>'
    +'<button class="btn hgo" id="hgo" type="button">'+((N[S.lang]||N.ru)[3])+'</button>'
    +'</div></div>';
@@ -112,6 +116,8 @@ const FoxScreens=(()=>{
   return '<h2>'+t('set')+'</h2>'
    +'<h3 style="margin-top:14px">'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
    +'<div class="pills">'+timers.map(function(x){return '<button class="pill'+(S.timer===x?' sel':'')+'" data-tm="'+x+'" type="button">'+(x?x+'s':'∞')+'</button>'}).join('')+'</div>'
+   +'<p class="mut" style="margin-top:12px">'+t('goal')+'</p>'
+   +'<div class="pills">'+[30,60,90,120].map(function(x){return '<button class="pill'+(((S.goal||60)===x)?' sel':'')+'" data-goal="'+x+'" type="button">'+x+'</button>'}).join('')+'</div>'
    +'<p class="mut" style="margin-top:12px">'+t('dtx')+'</p>'
    +'<div class="g2">'+diffs.map(function(d){return '<button class="pill'+(S.diff===d[0]?' sel':'')+'" data-diff="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
    +'<h3 style="margin-top:18px">'+t('voice')+'</h3>'
@@ -141,6 +147,9 @@ const FoxScreens=(()=>{
    +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+voc+'</b><div class="mut">'+t('wvoc')+'</div></div>'
    +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.today||0)+'</b><div class="mut">'+t('wtoday')+'</div></div></div>'
    +'<div class="glass" style="padding:14px"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()+'</div>'
+   +'<div class="glass" style="padding:14px;margin-top:12px"><div class="row sp"><span class="mut">'+t('streak')+'</span><b style="font-size:22px">'+((window.FoxRetention)?FoxRetention.streak():0)+'</b></div><div class="row sp" style="margin-top:6px"><span class="mut">'+t('beststreak')+'</span><b>'+((window.FoxRetention)?FoxRetention.best():0)+'</b></div></div>'
+   +'<h2>'+t('ach')+' <span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></h2>'
+   +((window.FoxRetention)?FoxRetention.grid():'')
    +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">'+t('set')+'</button></div>';
  }
  function bind(){
@@ -161,6 +170,7 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();render()}});
   document.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){S.diff=b.getAttribute('data-diff');save();render()}});
   document.querySelectorAll('[data-tm]').forEach(function(b){b.onclick=function(){S.timer=+b.getAttribute('data-tm');save();render()}});
+  document.querySelectorAll('[data-goal]').forEach(function(b){b.onclick=function(){S.goal=+b.getAttribute('data-goal');save();render()}});
   document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));render()}});
   var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();render()};
   var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;save()};
