@@ -40,7 +40,9 @@ var PHRASES=[].concat(
  typeof PH_TECH!=='undefined'?PH_TECH:[],
  typeof PH_BANK!=='undefined'?PH_BANK:[],
  typeof PH_EVERYDAY!=='undefined'?PH_EVERYDAY:[],
- typeof PH_HOUSING!=='undefined'?PH_HOUSING:[]
+ typeof PH_HOUSING!=='undefined'?PH_HOUSING:[],
+ typeof PH_PACK1!=='undefined'?PH_PACK1:[],
+ typeof PH_PACK2!=='undefined'?PH_PACK2:[]
 );
 (function(){
  var seen={},out=[];

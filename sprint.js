@@ -77,7 +77,10 @@ const FoxSprint=(()=>{
  function next(){
   stopTimer();stopRec();stopHint();hintUsed=false;picked=[];
   var p=FoxProgress.pick(last,false);
-  if(!p){FoxAudio.toast(t('udone'));confetti();close();return}
+  if(!p){
+   if(window.FoxPacks&&FoxPacks.pending()){FoxPacks.ensureNext().then(function(){next()});return}
+   FoxAudio.toast(t('udone'));confetti();close();return
+  }
   last=p.i;cur=PHRASES[p.i];kind=p.k;
   bank=bankFor(cur);
   limit=S.timer||12;

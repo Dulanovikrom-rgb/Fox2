@@ -286,5 +286,10 @@ ach_early:"Ранняя пташка|Иртә кош|Erta qush|Парранда�
 ach_trainer:"Мастер тренажёров|Тренажёр остасы|Trenajyor ustasi|Устоди машқҳо|Жаттығу шебері|Көнүгүү устаты|Egzersiz ustası|Maşk ussady",
 ach_talker:"Собеседник|Әңгәмәдәш|Suhbatdosh|Ҳамсӯҳбат|Әңгімелесуші|Маектеш|Konuşan|Gürleşýän",
 ach_collector:"Коллекционер|Коллекционер|Kolleksioner|Коллексионер|Коллекционер|Коллекционер|Koleksiyoncu|Kolleksioner",
-ach_goalday:"Цель дня закрыта|Көн максаты ябылды|Kun maqsadi bajarildi|Ҳадафи рӯз иҷро шуд|Күн мақсаты орындалды|Күн максаты аткарылды|Günlük hedef tamam|Günlük maksat ýerine ýetdi"
+ach_goalday:"Цель дня закрыта|Көн максаты ябылды|Kun maqsadi bajarildi|Ҳадафи рӯз иҷро шуд|Күн мақсаты орындалды|Күн максаты аткарылды|Günlük hedef tamam|Günlük maksat ýerine ýetdi",
+export:"Экспорт|Экспорт|Eksport|Экспорт|Экспорт|Экспорт|Dışa aktar|Eksport",
+exportbase:"База фраз (CSV)|Фразалар базасы (CSV)|Iboralar bazasi (CSV)|Захираи ибораҳо (CSV)|Фразалар қоры (CSV)|Фразалар базасы (CSV)|Cümle veritabanı (CSV)|Sözlem gaznasy (CSV)",
+exportvoc:"Словарь (CSV)|Сүзлек (CSV)|Lug‘at (CSV)|Луғат (CSV)|Сөздік (CSV)|Сөздүк (CSV)|Sözlük (CSV)|Sözlük (CSV)",
+exportjson:"База фраз (JSON)|Фразалар базасы (JSON)|Iboralar bazasi (JSON)|Захираи ибораҳо (JSON)|Фразалар қоры (JSON)|Фразалар базасы (JSON)|Cümle veritabanı (JSON)|Sözlem gaznasy (JSON)",
+exported:"Файл скачан|Файл йөкләнде|Fayl yuklandi|Файл боргирӣ шуд|Файл жүктелді|Файл жүктөлдү|Dosya indirildi|Faýl ýüklendi"
 });

@@ -171,7 +171,36 @@ const FoxExtras=(()=>{
   }
   return out;
  }
+ function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+ function download(name,text,mime){
+  var blob=new Blob(['\uFEFF'+text],{type:mime||'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+ }
+ function exportBase(){
+  var rows=[['id','lvl','en','words','distractors','ru','tt','uz','tg','kk','ky','tr','tk','em','topic','h'].map(csvCell).join(',')];
+  for(var i=0;i<PHRASES.length;i++){
+   var p=PHRASES[i];
+   rows.push([p.id,p.lvl,p.e.join(' '),p.e.join('|'),(p.d||[]).join('|'),p.ru,p.tt,p.uz,p.tg,p.kk,p.ky,p.tr,p.tk,p.em,p.topic,p.h].map(csvCell).join(','));
+  }
+  download('foxspeak-phrases.csv',rows.join('\r\n'));
+  FoxAudio.toast(t('exported'));
+ }
+ function exportVocab(){
+  var rows=[['en','ru','status'].map(csvCell).join(',')];
+  Object.keys(S.vocab||{}).forEach(function(k){
+   var w=S.vocab[k];
+   rows.push([w.en,w.tr,w.st].map(csvCell).join(','));
+  });
+  download('foxspeak-vocab.csv',rows.join('\r\n'));
+  FoxAudio.toast(t('exported'));
+ }
+ function exportJson(){
+  download('foxspeak-phrases.json',JSON.stringify(PHRASES,null,1),'application/json');
+  FoxAudio.toast(t('exported'));
+ }
 
- return{voc:voc,vinit:vinit,ics:ics,feedback:feedback,lvList:lvList};
+ return{voc:voc,vinit:vinit,ics:ics,feedback:feedback,lvList:lvList,exportBase:exportBase,exportVocab:exportVocab,exportJson:exportJson};
 })();
 window.FoxExtras=FoxExtras;
