@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><filter id="w"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<rect width="512" height="512" rx="96" fill="#FAF7F2"/>
+<g filter="url(#w)">
+<ellipse cx="256" cy="300" rx="150" ry="120" fill="#E85D14" opacity=".25"/>
+<path d="M120 120l70 50h132l70-50-16 150-120 110-120-110z" fill="#E85D14"/>
+<path d="M120 120l50 40-30 60zM392 120l-50 40 30 60z" fill="#6B2A0C"/>
+<path d="M150 260q106 90 212 0q-60 60-106 56q-46 4-106-56z" fill="#FFF4E6"/>
+<circle cx="212" cy="230" r="14" fill="#2A1200"/>
+<circle cx="300" cy="230" r="14" fill="#2A1200"/>
+<path d="M256 280l-16 22h32z" fill="#2A1200"/>
+</g>
+</svg>

@@ -312,5 +312,11 @@ mp_ins:"Посмотри на сцену и вспомни фразу.|Сәхн�
 mb_ins:"Измени одно слово и собери новую фразу.|Бер сүзне алыштыр һәм яңа фраза җый.|Bitta so‘zni almashtir va yangi ibora yig‘.|Як калимаро иваз кун ва ибораи нав ҷамъ кун.|Бір сөзді ауыстыр да, жаңа фраза құра.|Бир сөздү алмаштыр да, жаңы фраза түз.|Bir kelimeyi değiştir ve yeni cümle kur.|Bir sözi çalyş we täze sözlem düz.",
 quiz:"Проверка понимания|Аңлауны тикшерү|Tushunishni tekshirish|Санҷиши фаҳмиш|Түсінуін тексеру|Түшүнүүнү текшерүү|Anlama kontrolü|Düşüniji barlamak",
 quiz_ins:"Что значит эта реплика?|Бу реплика нәрсәне аңлата?|Bu replika nimani anglatadi?|Ин реплика чӣ маъно дорад?|Бұл реплика нені білдіреді?|Бул реплика эмнени билдирет?|Bu replik ne demek?|Bu replika näme diýmek?",
-quizres:"Понимание: {a} из {b}|Аңлау: {b}дан {a}|Tushunish: {b} dan {a}|Фаҳмиш: аз {b} {a}|Түсіну: {b} ішінен {a}|Түшүнүү: {b} ичинен {a}|Anlama: {b} üzerinden {a}|Düşünüş: {b} içinden {a}"
+quizres:"Понимание: {a} из {b}|Аңлау: {b}дан {a}|Tushunish: {b} dan {a}|Фаҳмиш: аз {b} {a}|Түсіну: {b} ішінен {a}|Түшүнүү: {b} ичинен {a}|Anlama: {b} üzerinden {a}|Düşünüş: {b} içinden {a}",
+app:"Приложение|Кушымта|Ilova|Барнома|Қолданба|Колдонмо|Uygulama|Goşma",
+install:"Установить|Урнаштыру|O‘rnatish|Насб кардан|Орнату|Орнотуу|Yükle|Gurnamak",
+pwa_hint:"Открой меню браузера → «На экран домой»|Браузер менюсын ач → «Баш экранга»|Brauzer menyusini och → «Bosh ekranga»|Менюи браузерро кушо → «Ба экрани асосӣ»|Браузер мәзірін аш → «Басты экранға»|Браузер менюсун ач → «Башкы экранга»|Tarayıcı menüsünü aç → «Ana ekrana»|Brauzer menyusyny aç → «Baş ekrana»",
+notif:"Уведомления|Хәбәрләр|Bildirishnomalar|Огоҳиномаҳо|Хабарландырулар|Билдирүүлөр|Bildirimler|Bildirişler",
+notif_on:"Уведомления вкл|Хәбәрләр кушык|Bildirishnomalar yoniq|Огоҳиномаҳо фаъол|Хабарландырулар қосулы|Билдирүүлөр күйүк|Bildirimler açık|Bildirişler açyk",
+nonotif:"Браузер не поддерживает уведомления|Браузер хәбәрләрне тотмый|Brauzer bildirishnomalarni qo‘llamaydi|Браузер огоҳиномаҳоро дастгирӣ намекунад|Браузер хабарландыруларды қолдамайды|Браузер билдирүүлөрдү колдобойт|Tarayıcı bildirimleri desteklemiyor|Brauzer bildirişleri goldamaýar"
 });

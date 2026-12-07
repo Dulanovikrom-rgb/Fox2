@@ -184,3 +184,8 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .anbuild{min-height:46px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:var(--surface-2);border:1px dashed var(--border);border-radius:var(--r-sm);padding:8px 10px;font:700 18px 'Plus Jakarta Sans';color:var(--tx);letter-spacing:.06em}
 .anbuild.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+::view-transition-old(root){animation:vt-out .18s ease both}
+::view-transition-new(root){animation:vt-in .22s ease both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
+#fox2d,.fox-full{view-transition-name:fox}

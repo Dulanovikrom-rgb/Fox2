@@ -1,0 +1,16 @@
+{
+  "name": "FoxSpeak — голосовые спринты английского",
+  "short_name": "FoxSpeak",
+  "description": "Премиальное приложение для разговорного английского: спринты, тренажёры, акварельные ассоциации, 8 языков интерфейса.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#16121F",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "fox_full.webp", "sizes": "667x1421", "type": "image/webp", "purpose": "any" }
+  ]
+}

@@ -134,7 +134,8 @@ const FoxScreens=(()=>{
    +'<h3 style="margin-top:18px">'+t('howto')+'</h3>'+mh
    +'<h3 style="margin-top:18px">'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
    +'<h3 style="margin-top:18px">'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
-   +'<h3 style="margin-top:18px">'+t('export')+'</h3><div class="g2"><button class="btn g" id="expb" type="button">'+t('exportbase')+'</button><button class="btn g" id="expv" type="button">'+t('exportvoc')+'</button></div><button class="btn g" id="expj" type="button" style="width:100%;margin-top:8px">'+t('exportjson')+'</button>';
+   +'<h3 style="margin-top:18px">'+t('export')+'</h3><div class="g2"><button class="btn g" id="expb" type="button">'+t('exportbase')+'</button><button class="btn g" id="expv" type="button">'+t('exportvoc')+'</button></div><button class="btn g" id="expj" type="button" style="width:100%;margin-top:8px">'+t('exportjson')+'</button>'
+   +'<h3 style="margin-top:18px">'+t('app')+'</h3><div class="g2"><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button><button class="btn g" id="notifb" type="button">'+(S.notif?t('notif_on'):t('notif'))+'</button></div>';
  }
  function prof(){
   var done=Object.keys(S.learned||{}).length;
@@ -187,19 +188,25 @@ const FoxScreens=(()=>{
   var eb=el('expb');if(eb)eb.onclick=function(){if(window.FoxExtras)FoxExtras.exportBase()};
   var ev=el('expv');if(ev)ev.onclick=function(){if(window.FoxExtras)FoxExtras.exportVocab()};
   var ej=el('expj');if(ej)ej.onclick=function(){if(window.FoxExtras)FoxExtras.exportJson()};
+  var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};
+  var nb=el('notifb');if(nb)nb.onclick=function(){if(window.FoxPWA)FoxPWA.askNotif()};
   if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();
  }
  function render(){
   var a=el('app');if(!a)return;
-  var html='';
-  if(tab==='home')html=home();
-  else if(tab==='mat')html=mat();
-  else if(tab==='trn')html=trn();
-  else if(tab==='set')html=settings();
-  else html=prof();
-  a.innerHTML=html;a.scrollTop=0;nav();bind();
-  if(tab==='home'&&window.Fox2D)Fox2D.mount();
-  if(tab==='home'&&window.FoxChar&&FoxChar.greet)FoxChar.greet();
+  var paint=function(){
+   var html='';
+   if(tab==='home')html=home();
+   else if(tab==='mat')html=mat();
+   else if(tab==='trn')html=trn();
+   else if(tab==='set')html=settings();
+   else html=prof();
+   a.innerHTML=html;a.scrollTop=0;nav();bind();
+   if(tab==='home'&&window.Fox2D)Fox2D.mount();
+   if(tab==='home'&&window.FoxChar&&FoxChar.greet)FoxChar.greet();
+  };
+  if(document.startViewTransition){try{document.startViewTransition(paint);return}catch(e){}}
+  paint();
  }
  return{render:render,setNav:setNav,rank:rank};
 })();

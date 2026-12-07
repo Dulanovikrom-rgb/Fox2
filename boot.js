@@ -67,6 +67,7 @@
     try { if (window.Fox2D) Fox2D.init(); } catch (e) {}
     try { if (window.FoxNotify) FoxNotify.init(); } catch (e) {}
     try { if (window.FoxPacks) FoxPacks.loadAll(); } catch (e) {}
+    try { if (window.FoxPWA) FoxPWA.init(); } catch (e) {}
   }
 
   window.FoxBoot = { box: box, start: start };
