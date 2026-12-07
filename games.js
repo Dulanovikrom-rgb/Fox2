@@ -33,13 +33,13 @@ const FoxGames=(()=>{
   }
   return '';
  }
- function playMine(url){
+ function playMine(url,host){
   var old=document.getElementById('myaudio');
   if(old)old.remove();
   var a=document.createElement('audio');
   a.id='myaudio';a.src=url;a.controls=true;a.setAttribute('playsinline','');
   a.style.width='100%';a.style.marginTop='10px';
-  var host=el('sres')||el('trb');
+  if(!host)host=el('sres')||el('trb');
   if(host)host.appendChild(a);
   var p=a.play();
   if(p&&p.catch)p.catch(function(){FoxAudio.toast('Нажми ▶ чтобы послушать себя')});
@@ -59,14 +59,17 @@ const FoxGames=(()=>{
  function dub(){
   head(t('n1'),(idx+1)+' / '+total);
   var p=PHRASES[pickIdx(PHRASES.length)];
-  el('trb').innerHTML='<div class="ins">Диктор скажет фразу. Повтори её вслух сразу за ним, как актёр дублирует фильм. Потом отметь честно.</div>'
+  el('trb').innerHTML='<div class="ins">Диктор скажет фразу. Повтори её вслух сразу за ним, как актёр дублирует фильм. Запиши себя и сравни — или отметь честно.</div>'
    +'<div class="em">'+EM(p)+'</div>'
-   +'<h2>'+p.e.join(' ')+'</h2>'
-   +'<div class="note">'+P(p)+'</div>'
+   +'<h2>'+esc(p.e.join(' '))+'</h2>'
+   +'<div class="note">'+esc(P(p))+'</div>'
    +'<button class="btn g" id="pa" type="button">▶ Послушать диктора</button>'
+   +'<button class="btn big abtn" id="drec" type="button">🎤 Записать себя</button>'
+   +'<div id="dres"></div>'
    +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="dok" type="button">Повторил чётко</button><button class="btn g" style="flex:1" id="dno" type="button">Ещё раз</button></div>';
   el('pa').onclick=function(){say(p.e.join(' '),'en-US')};
   say(p.e.join(' '),'en-US');
+  el('drec').onclick=function(){recToggle(p,'drec','dres',function(){score++;step(dub)})};
   el('dok').onclick=function(){score++;step(dub)};
   el('dno').onclick=function(){say(p.e.join(' '),'en-US')};
  }
@@ -106,10 +109,10 @@ const FoxGames=(()=>{
    +'<button class="btn big abtn" id="srec" type="button">🎤 Записать себя</button>'
    +'<div id="sres"></div>';
   el('sref').onclick=function(){say(p.e.join(' '),'en-US')};
-  el('srec').onclick=function(){shaToggle(p)};
+  el('srec').onclick=function(){recToggle(p,'srec','sres',function(){score++;step(sha)})};
  }
- function shaToggle(p){
-  if(recOn){stopSha();return}
+ function recToggle(p,btnId,resId,onOk){
+  if(recOn){stopRecBtn(btnId);return}
   if(!navigator.mediaDevices||!window.MediaRecorder){FoxAudio.toast(t('anomic'));return}
   if(window.FoxMusic)FoxMusic.pause();
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -123,19 +126,22 @@ const FoxGames=(()=>{
     var blob=new Blob(chunks,{type:type});
     if(lastURL){try{URL.revokeObjectURL(lastURL)}catch(e){}}
     lastURL=URL.createObjectURL(blob);
-    el('sres').innerHTML='<div class="mut" style="margin-top:10px">Твоя запись:</div>';
-    playMine(lastURL);
-    var row=document.createElement('div');
-    row.className='row';row.style.gap='8px';row.style.marginTop='10px';
-    row.innerHTML='<button class="btn g" style="flex:1" id="sref2" type="button">▶ Диктор</button><button class="btn" style="flex:1" id="sok" type="button">Похоже</button><button class="btn g" style="flex:1" id="sno" type="button">Ещё раз</button>';
-    el('sres').appendChild(row);
-    el('sref2').onclick=function(){say(p.e.join(' '),'en-US')};
-    el('sok').onclick=function(){if(window.FoxMusic)FoxMusic.resume();score++;step(sha)};
-    el('sno').onclick=function(){sha()};
+    var res=el(resId);
+    if(res){
+     res.innerHTML='<div class="mut" style="margin-top:10px">Твоя запись:</div>';
+     playMine(lastURL,res);
+     var row=document.createElement('div');
+     row.className='row';row.style.gap='8px';row.style.marginTop='10px';
+     row.innerHTML='<button class="btn g" style="flex:1" id="rref2" type="button">▶ Диктор</button><button class="btn" style="flex:1" id="rok" type="button">Похоже</button><button class="btn g" style="flex:1" id="rno" type="button">Ещё раз</button>';
+     res.appendChild(row);
+     el('rref2').onclick=function(){say(p.e.join(' '),'en-US')};
+     el('rok').onclick=function(){if(window.FoxMusic)FoxMusic.resume();onOk()};
+     el('rno').onclick=function(){if(window.FoxMusic)FoxMusic.resume();res.innerHTML='';stopRecBtn(btnId)};
+    }
     if(window.FoxMusic)FoxMusic.resume();
    };
    rec.start();recOn=true;
-   var b=el('srec');
+   var b=el(btnId);
    if(b){b.textContent='⏹ Стоп';b.classList.add('rec')}
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
@@ -143,10 +149,10 @@ const FoxGames=(()=>{
    if(window.FoxMusic)FoxMusic.resume();
   });
  }
- function stopSha(){
+ function stopRecBtn(btnId){
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
-  var b=el('srec');
+  var b=el(btnId);
   if(b){b.textContent='🎤 Записать себя';b.classList.remove('rec')}
  }
 
