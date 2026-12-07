@@ -1,4 +1,4 @@
-/* FoxSpeak 2.0 — content.js: конструктор, произношение, методики Лиса простым языком. */
+/* FoxSpeak — content.js: конструктор, произношение, методики Лиса, ассоциации. */
 'use strict';
 const PR=['I','you','he','she','we','they'];
 const CO=['am ready','are ready','is ready','is ready','are ready','are ready'];
@@ -50,5 +50,17 @@ const AS={
  121:'Официант с блокнотом, чашка на блюдце. I would like a coffee.',
  125:'Ценник болтается на нитке, ты его поворачиваешь. How much does it cost?',
  133:'Виски стучит изнутри, ладонь на лбу. My head hurts.',
- 139:'Кладёшь руку на сердце и чуть кланяешься. Thank you very much.'
+ 139:'Кладёшь руку на сердце и чуть кланяешься. Thank you very much.',
+ 151:'Будильник звонит, за окном ещё темно, ноги на холодном полу. I get up at seven.',
+ 153:'Автобус качает, за окном мелькают дома, ты держишься за поручень. I go to work by bus.',
+ 161:'Перекрёсток, палец показывает влево, шаги поворачивают. Turn left at the corner.',
+ 166:'Улица незнакомая, телефон разряжен, ты крутишь головой. I am lost.',
+ 168:'Зонт щёлкает, лужи под ногами, капюшон на голове. It is raining outside.',
+ 173:'Ценник переворачиваешь и присвистываешь, кладёшь обратно. It is too expensive.',
+ 177:'Резюме в руках, костюм поглажен, дверь офиса. I am looking for a job.',
+ 190:'Плечи тяжёлые, глаза трутся, хочется сесть. I feel tired today.',
+ 191:'Улыбка сама, рука тянется для объятия. I am happy to see you.'
 };
+
+window.PR=PR;window.CO=CO;window.QS=QS;window.ALPHA=ALPHA;window.DIG=DIG;
+window.METH=METH;window.AS=AS;
