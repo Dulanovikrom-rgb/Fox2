@@ -51,7 +51,7 @@ const FoxChar=(()=>{
      tr:['Merhaba! Ben senin tilkinim. İngilizce öğretirim.','İlk kez mi? Kolaydan başlayalım.','Merhaba! Beş dakika — ve ilk cümle.'],
      tk:['Salam! Men seniň tilkiň. Iňlisçe öwrederin.','Ilkinji gezekmi? Ýeňilden başlalyň.','Salam! Bäş minut — we ilkinji sözlem.']}
  };
- let lastPick={},nudgeCount=0,typeTimer=null,spoke=false;
+ let lastPick={},nudgeCount=0,spoke=false;
 
  function el(id){return document.getElementById(id)}
  function pick(state){
@@ -95,16 +95,6 @@ const FoxChar=(()=>{
   f.classList.add('hop');
   setTimeout(function(){f.classList.remove('hop')},900);
  }
- function type(text){
-  var q=el('fq');if(!q)return;
-  if(typeTimer){clearInterval(typeTimer);typeTimer=null}
-  q.textContent='';
-  var i=0;
-  typeTimer=setInterval(function(){
-   if(i>=text.length){clearInterval(typeTimer);typeTimer=null;return}
-   q.textContent+=text.charAt(i);i++;
-  },26);
- }
  function speak(text){
   try{
    if(!window.speechSynthesis)return;
@@ -124,7 +114,6 @@ const FoxChar=(()=>{
   try{
    var st=state();
    var txt=pick(st.k).replace('{n}',String(st.n));
-   type(txt);
    bindFox();
    if(!spoke){
     spoke=true;
@@ -138,9 +127,8 @@ const FoxChar=(()=>{
    if(typeof PHRASES==='undefined'||!PHRASES.length)return;
    var day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
    var p=PHRASES[day%PHRASES.length];
-   type(p.e.join(' '));
    speak(p.e.join(' '));
-   setTimeout(function(){type(P(p))},2400);
+   if(window.FoxAudio)FoxAudio.toast(p.e.join(' ')+' — '+P(p),3800);
   }catch(e){}
  }
  function react(kind,n){
@@ -148,7 +136,6 @@ const FoxChar=(()=>{
    if(kind==='win'){
     hop();
     var txt=pick('E').replace('{n}',String(n||0));
-    type(txt);
     speak(txt);
     if(window.FoxAudio)FoxAudio.confetti();
    }
@@ -161,7 +148,6 @@ const FoxChar=(()=>{
    if(st.k!=='A'&&st.k!=='D')return;
    nudgeCount++;
    var txt=pick(st.k).replace('{n}',String(st.n));
-   type(txt);
    speak(txt);
   }catch(e){}
  }

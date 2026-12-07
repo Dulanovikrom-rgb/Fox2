@@ -30,14 +30,12 @@ const FoxScreens=(()=>{
  function setNav(k){tab=k;lvOpen=null;render()}
  function home(){
   var due=(window.FoxProgress)?FoxProgress.dueWords():0;
-  var pct=Math.min(100,Math.round((S.today||0)/GOAL*100));
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   return '<div class="stage">'
    +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng">'+opts+'</select></div>'
-   +'<div class="note stg-q" id="fq"></div>'
+   +'<button class="glass stg-note" id="hnote" type="button">'+(due?t('rep').replace('{n}',due):t('fresh'))+'</button>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox"></div>'
    +'<div class="hbar">'
-   +'<div class="glass hprog"><div class="bar" style="flex:1"><i style="width:'+pct+'%"></i></div><b>'+(S.today||0)+' / '+GOAL+'</b></div>'
    +'<div class="hrow"><button class="btn g" id="hrep" type="button">'+(due?t('rep').replace('{n}',due):t('repz'))+'</button></div>'
    +'<button class="btn hgo" id="hgo" type="button">'+((N[S.lang]||N.ru)[3])+'</button>'
    +'</div></div>';
@@ -157,6 +155,7 @@ const FoxScreens=(()=>{
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render()};
   var go=el('hgo');if(go)go.onclick=function(){if(!S.seen&&window.FoxSprint)FoxSprint.tour(function(){FoxSprint.open()});else if(window.FoxSprint)FoxSprint.open()};
   var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
+  var hn=el('hnote');if(hn)hn.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
   var tk=el('talkopen');if(tk)tk.onclick=function(){if(window.FoxTalk)FoxTalk.open()};
   var vo=el('vopen');if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};

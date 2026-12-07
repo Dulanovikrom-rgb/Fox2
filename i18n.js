@@ -88,6 +88,7 @@ r3:"Хитрый лис|Хәйләкәр төлке|Ayyor tulki|Рӯбоҳи м�
 r4:"Альфа-Лис|Альфа-төлке|Alfa-tulki|Рӯбоҳи алфа|Альфа-түлкі|Альфа-түлкү|Alfa Tilki|Alfa tilki"
 });
 Object.assign(D,{
+fresh:"Всё свежо|Барысы да яңа|Hammasi yangi|Ҳама тару тоза|Бәрі жаңа|Баары жаңы|Hepsi taze|Hemmesi täze",
 ulang:"Язык|Тел|Til|Забон|Тіл|Тил|Dil|Dil",
 usaved:"Прогресс сохранён, продолжай когда удобно|Прогресс сакланды, уңайлы булганда дәвам ит|Jarayon saqlandi, qulay bo‘lganda davom ettir|Пешрафт захира шуд, ҳар вақт мехоҳӣ идома деҳ|Прогресс сақталды, ыңғайлы кезде жалғастыр|Прогресс сакталды, ыңгайлуу убакта улант|İlerleme kaydedildi, uygun olduğunda devam et|Ösüş saklandy, amatly wagtyňda dowam et",
 ucal:"Пора заниматься|Шөгыльләнергә вакыт|Shug‘ullanish vaqti keldi|Вақти машғулият шуд|Дайындалатын уақыт келді|Машыгууга убакыт келди|Çalışma zamanı|Meşgullanmagyň wagty geldi",

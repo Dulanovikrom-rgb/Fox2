@@ -99,12 +99,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-of
 .stg-top{position:absolute;left:16px;right:64px;top:12px;z-index:3;gap:6px}
 .stg-top h1{font-size:24px;white-space:nowrap}
 .stg-top select{font-size:14px;padding:9px 6px;max-width:132px}
-.stg-q{position:absolute;left:16px;top:64px;max-width:46%;max-height:38%;overflow:auto;z-index:2;font-size:18px;line-height:1.15}
-#fq:empty{display:none}
+.stg-note{position:absolute;left:16px;top:64px;z-index:3;max-width:62%;padding:8px 14px;border-radius:99px;font:700 13px 'Plus Jakarta Sans';color:var(--tx);text-align:left;cursor:pointer}
+.stg-note:active{transform:scale(.96)}
 .hbar{position:absolute;left:12px;right:12px;bottom:10px;z-index:3;display:flex;flex-direction:column;gap:10px}
 .hrow{display:flex;gap:10px}
 .hrow .btn{flex:1 1 0;min-width:0}
-.hprog{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px}
 .hgo{width:100%;font-size:24px;font-weight:900;letter-spacing:.06em;padding:18px 12px;animation:gop 1.8s ease-in-out infinite}
 @keyframes gop{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .fox-full{position:absolute;right:-4px;bottom:150px;height:62%;z-index:1;cursor:pointer}
