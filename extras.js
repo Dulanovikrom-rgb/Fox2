@@ -95,9 +95,9 @@ const FoxExtras=(()=>{
    if(v){
     el('vi2').value=v;
     try{localStorage.setItem(cacheKey,v)}catch(e){}
-    FoxAudio.toast('Auto — проверь перевод');
+    FoxAudio.toast(t('autochk'));
    }else{FoxAudio.toast('—')}
-  }).catch(function(){FoxAudio.toast('Нет сети')});
+  }).catch(function(){FoxAudio.toast(t('nonet'))});
  }
 
  function vsheet(k){
@@ -128,7 +128,7 @@ const FoxExtras=(()=>{
  function ics(){
   var box=el('mb'),m=el('md');
   if(!box||!m)return;
-  box.innerHTML='<h2>'+t('bell')+'</h2><p class="mut">Ежедневно</p><input type="time" id="icst" value="19:00">'
+  box.innerHTML='<h2>'+t('bell')+'</h2><p class="mut">'+t('daily')+'</p><input type="time" id="icst" value="19:00">'
    +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" id="icok" type="button">OK</button><button class="btn g" style="flex:1" id="icno" type="button">'+t('uback')+'</button></div>';
   m.classList.add('on');
   m.onclick=function(e){if(e.target===m)m.classList.remove('on')};

@@ -56,13 +56,13 @@ const FoxTalk=(()=>{
 
  function menu(){
   key=null;idx=0;done=0;
-  el('tkt').textContent='Разговор с Лисом';
+  el('tkt').textContent=t('talk');
   el('tks').textContent='';
-  var warn=supported()?'':'<p class="mut">Этот браузер не распознаёт речь. Открой сайт в Safari на iPhone. Пока можно отвечать кнопкой «Показать ответ».</p>';
+  var warn=supported()?'':'<p class="mut">'+t('talkwarn')+'</p>';
   var cards=Object.keys(SC).map(function(k){
-   return '<button class="trc" data-sc="'+k+'" type="button" style="background:var(--or)"><span class="tre">'+SC[k].em+'</span><b>'+SC[k].name+'</b><span style="font-size:12px;font-weight:600;opacity:.9">4 вопроса</span></button>';
+   return '<button class="trc" data-sc="'+k+'" type="button" style="background:var(--or)"><span class="tre">'+SC[k].em+'</span><b>'+t('sc'+k)+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+t('q4')+'</span></button>';
   }).join('');
-  el('tkb').innerHTML='<div class="ins">Лис задаёт вопрос по-английски. Ты отвечаешь голосом. Он поправит одну ошибку и попросит повторить.</div>'+warn+'<div class="trgrid">'+cards+'</div>';
+  el('tkb').innerHTML='<div class="ins">'+t('talkins')+'</div>'+warn+'<div class="trgrid">'+cards+'</div>';
   el('tkb').querySelectorAll('[data-sc]').forEach(function(b){
    b.onclick=function(){start(b.getAttribute('data-sc'))};
   });
@@ -75,15 +75,15 @@ const FoxTalk=(()=>{
 
  function ask(){
   var sc=SC[key],st=sc.steps[idx];
-  el('tkt').textContent=sc.name;
+  el('tkt').textContent=t('sc'+key);
   el('tks').textContent=(idx+1)+' / '+sc.steps.length;
   el('tkb').innerHTML='<div class="em">'+sc.em+'</div>'
    +'<h2>'+esc(st.q)+'</h2>'
    +'<div class="note">'+esc(st.ru)+'</div>'
    +'<div id="tkh" class="mut"></div>'
-   +'<button class="btn g" id="tkr" type="button">Повторить вопрос</button>'
-   +'<button class="btn big abtn" id="tkm" type="button">Ответить голосом</button>'
-   +'<button class="sgt-s" id="tka" type="button">Показать ответ</button>';
+   +'<button class="btn g" id="tkr" type="button">'+t('repeatq')+'</button>'
+   +'<button class="btn big abtn" id="tkm" type="button">'+t('answer')+'</button>'
+   +'<button class="sgt-s" id="tka" type="button">'+t('showans')+'</button>';
   el('tkr').onclick=function(){say(st.q,'en-US')};
   el('tkm').onclick=listen;
   el('tka').onclick=function(){hint(st)};
@@ -110,15 +110,15 @@ const FoxTalk=(()=>{
   rec.onstart=function(){
    listening=true;
    var b=el('tkm');
-   if(b){b.textContent='Слушаю... нажми чтобы остановить';b.classList.add('rec')}
+   if(b){b.textContent=t('listening');b.classList.add('rec')}
   };
   rec.onerror=function(ev){
    listening=false;
    resetBtn();
    var m=(ev&&ev.error)||'';
-   var msg='Не расслышал. Попробуй ещё раз.';
-   if(m==='not-allowed'||m==='service-not-allowed')msg='Микрофон запрещён. Разреши его в настройках Safari.';
-   if(m==='no-speech')msg='Тишина. Скажи ответ вслух.';
+   var msg=t('nospeech');
+   if(m==='not-allowed'||m==='service-not-allowed')msg=t('micblocked');
+   if(m==='no-speech')msg=t('silence');
    if(window.FoxAudio)FoxAudio.toast(msg);
    if(window.FoxMusic)FoxMusic.resume();
   };
@@ -140,7 +140,7 @@ const FoxTalk=(()=>{
   };
   try{rec.start()}catch(e){
    listening=false;resetBtn();
-   if(window.FoxAudio)FoxAudio.toast('Микрофон занят. Попробуй ещё раз.');
+   if(window.FoxAudio)FoxAudio.toast(t('micbusy'));
   }
  }
 
@@ -151,7 +151,7 @@ const FoxTalk=(()=>{
  }
  function resetBtn(){
   var b=el('tkm');
-  if(b){b.textContent='Ответить голосом';b.classList.remove('rec')}
+  if(b){b.textContent=t('answer');b.classList.remove('rec')}
  }
 
  function judge(text,alts){
@@ -165,7 +165,7 @@ const FoxTalk=(()=>{
     if(match(words(alts[i]),st)){ok=true;got=words(alts[i]);break}
    }
   }
-  if(h)h.innerHTML='<div class="mut">Ты сказал:</div><div class="ins">'+esc(text)+'</div>';
+  if(h)h.innerHTML='<div class="mut">'+t('yousaid')+'</div><div class="ins">'+esc(text)+'</div>';
   if(ok){pass()}else{fix(got,st,text)}
  }
 
@@ -185,7 +185,7 @@ const FoxTalk=(()=>{
   var praise=['Good!','Nice.','Well done.','Exactly.'][idx%4];
   var box=el('tkb');
   var extra=document.createElement('div');
-  extra.innerHTML='<div class="note">'+praise+'</div><button class="btn big" id="tkn" type="button">'+(idx+1<SC[key].steps.length?'Дальше':'Итог')+'</button>';
+  extra.innerHTML='<div class="note">'+praise+'</div><button class="btn big" id="tkn" type="button">'+(idx+1<SC[key].steps.length?t('unext'):t('result'))+'</button>';
   box.appendChild(extra);
   el('tkm').disabled=true;
   el('tka').disabled=true;
@@ -206,14 +206,14 @@ const FoxTalk=(()=>{
   }
   var one=missing.length?missing[0]:null;
   var msg;
-  if(!one){msg='Почти. Скажи чуть длиннее, целой фразой.'}
-  else if(one==='i'){msg='Начни с I — это «я». По-английски подлежащее не пропускают.'}
-  else if(one==='am'||one==='is'||one==='are'){msg='Не хватает глагола '+one+'. Без него фраза не звучит.'}
-  else if(one==='to'){msg='После want нужен to: want to go.'}
-  else if(one==='the'||one==='a'){msg='Добавь артикль '+one+' перед существительным.'}
-  else{msg='Добавь слово '+one+' — оно тут главное.'}
+  if(!one){msg=t('almost')}
+  else if(one==='i'){msg=t('fixi')}
+  else if(one==='am'||one==='is'||one==='are'){msg=t('fixbe').replace('{w}',one)}
+  else if(one==='to'){msg=t('fixto')}
+  else if(one==='the'||one==='a'){msg=t('fixart').replace('{w}',one)}
+  else{msg=t('fixword').replace('{w}',one)}
   var h=el('tkh');
-  if(h)h.innerHTML='<div class="mut">Ты сказал: '+esc(text)+'</div><div class="ins">'+esc(msg)+'</div>';
+  if(h)h.innerHTML='<div class="mut">'+t('yousaid')+' '+esc(text)+'</div><div class="ins">'+esc(msg)+'</div>';
   if(window.FoxChar&&FoxChar.speak)FoxChar.speak(msg);
   if(tries>=2){setTimeout(function(){hint(st)},1800)}
  }
@@ -221,12 +221,12 @@ const FoxTalk=(()=>{
  function finish(){
   stopListen();
   var total=SC[key].steps.length;
-  el('tkt').textContent=SC[key].name;
+  el('tkt').textContent=t('sc'+key);
   el('tks').textContent='';
   el('tkb').innerHTML='<div class="em">&#127942;</div><h2>'+done+' / '+total+'</h2>'
-   +'<div class="note">Разговор состоялся.</div>'
-   +'<button class="btn big" id="tkagain" type="button">Ещё раз</button>'
-   +'<button class="btn g" id="tkmenu" type="button">Другая тема</button>';
+   +'<div class="note">'+t('talkdone')+'</div>'
+   +'<button class="btn big" id="tkagain" type="button">'+t('aretry')+'</button>'
+   +'<button class="btn g" id="tkmenu" type="button">'+t('othertheme')+'</button>';
   el('tkagain').onclick=function(){start(key)};
   el('tkmenu').onclick=menu;
   S.today=(S.today||0)+done*3;save();

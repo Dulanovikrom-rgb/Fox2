@@ -44,8 +44,8 @@ const FoxRecord=(()=>{
 
  function shareText(){
   var b=best('sprint');
-  if(b>0)return 'Мой рекорд в FoxSpeak: '+b+' слов за спринт. Побьёшь?';
-  return 'Учу английский с лисёнком в FoxSpeak. Попробуй тоже.';
+  if(b>0)return t('sharetext').replace('{n}',b);
+  return t('sharedefault');
  }
 
  function invite(){
@@ -57,7 +57,7 @@ const FoxRecord=(()=>{
   var full=txt+' '+url;
   if(navigator.clipboard&&navigator.clipboard.writeText){
    navigator.clipboard.writeText(full).then(function(){
-    if(window.FoxAudio)FoxAudio.toast('Ссылка скопирована. Отправь знакомым.');
+    if(window.FoxAudio)FoxAudio.toast(t('linkcopied'));
    }).catch(function(){fallback(full)});
    return;
   }
@@ -66,9 +66,9 @@ const FoxRecord=(()=>{
  function fallback(full){
   var box=el('mb'),m=el('md');
   if(!box||!m){if(window.FoxAudio)FoxAudio.toast(full);return}
-  box.innerHTML='<h2>Отправь знакомым</h2><p class="mut">Скопируй текст вручную:</p>'
+  box.innerHTML='<h2>'+t('invite')+'</h2><p class="mut">'+t('copymanual')+'</p>'
    +'<input type="text" id="shr" readonly value="'+esc(full)+'">'
-   +'<button class="btn big" id="shclose" type="button" style="margin-top:12px">Готово</button>';
+   +'<button class="btn big" id="shclose" type="button" style="margin-top:12px">'+t('donebtn')+'</button>';
   m.classList.add('on');
   var inp=el('shr');
   if(inp){inp.focus();inp.select()}
@@ -82,21 +82,21 @@ const FoxRecord=(()=>{
   var bs=best('sprint'),bw=best('wpm'),st=best('streak');
   var box=el('mb'),m=el('md');
   if(!box||!m)return;
-  var head=newSprint?'Новый рекорд!':'Твой результат';
-  var note=newSprint?'Ты превзошёл себя. Лис гордится.':(bs>words?('До рекорда не хватило '+(bs-words)+' слов. Ещё заход?'):'Ровно на уровне рекорда.');
+  var head=newSprint?t('newrecord'):t('yourresult');
+  var note=newSprint?t('proud'):(bs>words?t('torecord').replace('{n}',bs-words):t('atrecord'));
   box.innerHTML='<div class="em">'+(newSprint?'&#127942;':'&#129418;')+'</div>'
    +'<h2>'+head+'</h2>'
    +'<div class="note">'+note+'</div>'
    +'<div class="grid" style="margin:14px 0">'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+words+'</b><div class="mut">слов сейчас</div></div>'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+bs+'</b><div class="mut">рекорд слов</div></div>'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+wpm+'</b><div class="mut">wpm сейчас</div></div>'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+bw+'</b><div class="mut">рекорд wpm</div></div>'
+   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+words+'</b><div class="mut">'+t('wnow')+'</div></div>'
+   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+bs+'</b><div class="mut">'+t('recwords')+'</div></div>'
+   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+wpm+'</b><div class="mut">'+t('wpmnow')+'</div></div>'
+   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+bw+'</b><div class="mut">'+t('recwpm')+'</div></div>'
    +'</div>'
-   +'<div class="mut" style="margin-bottom:12px">Серия дней: '+st+'</div>'
-   +'<button class="btn big" id="rcagain" type="button">Побить рекорд</button>'
-   +'<button class="btn g" id="rcinv" type="button" style="margin-top:10px;width:100%">Отправить знакомым</button>'
-   +'<button class="sgt-s" id="rcclose" type="button">Закрыть</button>';
+   +'<div class="mut" style="margin-bottom:12px">'+t('streak')+': '+st+'</div>'
+   +'<button class="btn big" id="rcagain" type="button">'+t('beatrecord')+'</button>'
+   +'<button class="btn g" id="rcinv" type="button" style="margin-top:10px;width:100%">'+t('invite')+'</button>'
+   +'<button class="sgt-s" id="rcclose" type="button">'+t('close')+'</button>';
   m.classList.add('on');
   el('rcagain').onclick=function(){
    m.classList.remove('on');
@@ -111,14 +111,14 @@ const FoxRecord=(()=>{
   syncStreak();
   var a=all();
   return '<div class="glass" style="padding:14px;margin-bottom:12px">'
-   +'<div class="row sp"><b>Мои рекорды</b><span class="mut">побей их</span></div>'
+   +'<div class="row sp"><b>'+t('records')+'</b><span class="mut">'+t('beatthem')+'</span></div>'
    +'<div class="grid" style="margin-top:10px">'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.sprint+'</b><div class="mut">слов за спринт</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.wpm+'</b><div class="mut">слов в минуту</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.streak+'</b><div class="mut">дней подряд</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.talk+'</b><div class="mut">ответов в беседе</div></div>'
+   +'<div style="text-align:center"><b style="font-size:22px">'+a.sprint+'</b><div class="mut">'+t('wsprint')+'</div></div>'
+   +'<div style="text-align:center"><b style="font-size:22px">'+a.wpm+'</b><div class="mut">'+t('wpm2')+'</div></div>'
+   +'<div style="text-align:center"><b style="font-size:22px">'+a.streak+'</b><div class="mut">'+t('streak')+'</div></div>'
+   +'<div style="text-align:center"><b style="font-size:22px">'+a.talk+'</b><div class="mut">'+t('talkanswers')+'</div></div>'
    +'</div>'
-   +'<button class="btn g" id="rcinv2" type="button" style="margin-top:12px;width:100%">Отправить знакомым</button>'
+   +'<button class="btn g" id="rcinv2" type="button" style="margin-top:12px;width:100%">'+t('invite')+'</button>'
    +'</div>';
  }
  function bindPanel(){

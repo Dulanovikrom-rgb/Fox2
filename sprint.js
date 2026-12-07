@@ -23,17 +23,17 @@ const FoxSprint=(()=>{
   a.style.width='100%';a.style.marginTop='8px';
   if(host)host.appendChild(a);
   var p=a.play();
-  if(p&&p.catch)p.catch(function(){FoxAudio.toast('Нажми play чтобы послушать себя')});
+  if(p&&p.catch)p.catch(function(){FoxAudio.toast(t('playself'))});
  }
 
  function open(){
-  if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast('База пуста');return}
+  if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
   words=0;started=Date.now();last=-1;
   S.amode=S.amode||'w';
   show(true);
   el('amw').textContent=t('amw');
   el('amm').textContent=t('amm');
-  el('hb').textContent='Шепни, Лис';
+  el('hb').textContent=t('hb');
   el('shx').textContent=t('ok');
   setMode(S.amode);
   el('spx').onclick=close;
@@ -107,8 +107,8 @@ const FoxSprint=(()=>{
   if(S.amode==='m'){
    fr.innerHTML='<div class="em">'+EM(cur)+'</div><h2>'+esc(P(cur))+'</h2>'
     +'<div class="ins">'+t('ainm')+'</div>'
-    +'<button class="btn g" id="rf0" type="button">Послушать диктора</button>'
-    +'<button class="btn big abtn" id="rb" type="button">Записать себя</button>';
+    +'<button class="btn g" id="rf0" type="button">'+t('listen')+'</button>'
+    +'<button class="btn big abtn" id="rb" type="button">'+t('recme')+'</button>';
    el('rf0').onclick=function(){say(cur.e.join(' '),'en-US')};
    el('rb').onclick=toggleRec;
   }else{
@@ -179,7 +179,7 @@ const FoxSprint=(()=>{
   var slides=[
    '<div class="em jump">'+EM(cur)+'</div><h3>'+esc(P(cur))+'</h3>',
    '<div class="note">'+esc(assoc)+'</div>',
-   '<div class="pills" id="hw"></div><div class="mut">Нажми слово — услышишь его</div>'
+   '<div class="pills" id="hw"></div><div class="mut">'+t('hintword')+'</div>'
   ];
   el('sl').innerHTML=slides.map(function(s){return '<div>'+s+'</div>'}).join('');
   el('dt').innerHTML=slides.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>'}).join('');
@@ -199,8 +199,7 @@ const FoxSprint=(()=>{
  }
 
  function fallbackAssoc(){
-  var w=cur.e.join(' ');
-  return 'Представь эту сцену живо: '+P(cur)+' Свяжи образ с фразой '+w+' и проговори её вслух.';
+  return t('uscene').replace('{фраза}',P(cur))+' '+t('usay')+' '+cur.e.join(' ')+'.';
  }
 
  var flew=false;
@@ -255,7 +254,7 @@ const FoxSprint=(()=>{
    };
    rec.start();recOn=true;
    var b=el('rb');
-   if(b){b.textContent='Стоп';b.classList.add('rec')}
+   if(b){b.textContent=t('abs');b.classList.add('rec')}
    el('cal').textContent=t('ainr');
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
@@ -268,16 +267,16 @@ const FoxSprint=(()=>{
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
   var b=el('rb');
-  if(b){b.textContent='Записать себя';b.classList.remove('rec')}
+  if(b){b.textContent=t('recme');b.classList.remove('rec')}
  }
 
  function selfAssess(url){
   stopTimer();
   el('cd').classList.add('f');
   el('bk').innerHTML='<h2>'+esc(cur.e.join(' '))+'</h2>'
-   +'<div class="mut">Твоя запись:</div><div id="myhost"></div>'
-   +'<button class="btn g" id="rf" type="button">Диктор ещё раз</button>'
-   +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="ok2" type="button">Похоже</button><button class="btn g" style="flex:1" id="no2" type="button">Ещё раз</button></div>';
+   +'<div class="mut">'+t('myrec')+'</div><div id="myhost"></div>'
+   +'<button class="btn g" id="rf" type="button">'+t('refagain')+'</button>'
+   +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="ok2" type="button">'+t('similar')+'</button><button class="btn g" style="flex:1" id="no2" type="button">'+t('aretry')+'</button></div>';
   playMine(url,el('myhost'));
   el('rf').onclick=function(){say(cur.e.join(' '),'en-US')};
   el('ok2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();win()};

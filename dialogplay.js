@@ -14,7 +14,7 @@ const FoxDialog=(()=>{
   return d;
  }
  function open(id){
-  if(typeof DLG==='undefined'||!DLG.length){if(window.FoxAudio)FoxAudio.toast('Диалоги не загружены');return}
+  if(typeof DLG==='undefined'||!DLG.length){if(window.FoxAudio)FoxAudio.toast(t('nodlg'));return}
   var found=null;
   for(var i=0;i<DLG.length;i++){if(DLG[i].id===id)found=DLG[i]}
   if(!found)found=DLG[0];
@@ -47,12 +47,12 @@ const FoxDialog=(()=>{
   a.style.width='100%';a.style.marginTop='8px';
   if(host)host.appendChild(a);
   var p=a.play();
-  if(p&&p.catch)p.catch(function(){if(window.FoxAudio)FoxAudio.toast('Нажми play чтобы послушать себя')});
+  if(p&&p.catch)p.catch(function(){if(window.FoxAudio)FoxAudio.toast(t('playself'))});
  }
 
  function roleName(w){
-  var m={waiter:'Официант',seller:'Продавец',driver:'Водитель',local:'Прохожий',boss:'Руководитель',doctor:'Врач',desk:'Администратор',caller:'Звонящий',friend:'Друг'};
-  return m[w]||'Собеседник';
+  var k='r'+w;
+  return (D[k])?t(k):t('rinter');
  }
 
  function paint(){
@@ -60,28 +60,28 @@ const FoxDialog=(()=>{
   var mine=(line.who==='you');
   el('dgt').textContent=cur.name;
   el('dgs').textContent=(idx+1)+' / '+cur.lines.length;
-  var who=mine?'Ты':roleName(line.who);
+  var who=mine?t('you'):roleName(line.who);
   var hist='';
   for(var i=0;i<idx;i++){
    var l=cur.lines[i];
    hist+='<div class="mut" style="text-align:'+(l.who==='you'?'right':'left')+';margin:4px 0">'+esc(l.en)+'</div>';
   }
-  var body='<div class="glass" style="padding:12px;max-height:120px;overflow-y:auto;margin-bottom:12px">'+(hist||'<div class="mut">Начало разговора</div>')+'</div>'
+  var body='<div class="glass" style="padding:12px;max-height:120px;overflow-y:auto;margin-bottom:12px">'+(hist||'<div class="mut">'+t('dlgstart')+'</div>')+'</div>'
    +'<div class="em">'+(mine?'&#129489;':cur.em)+'</div>'
    +'<div class="mut">'+esc(who)+'</div>'
    +'<h2>'+esc(line.en)+'</h2>'
    +'<div class="note">'+esc(line.ru)+'</div>';
   if(mine){
-   body+='<div class="ins">Твоя реплика. Скажи её вслух, запиши себя и сравни с диктором.</div>'
-    +'<button class="btn g" id="dgref" type="button">Послушать диктора</button>'
-    +'<button class="btn big abtn" id="dgrec" type="button">Записать себя</button>'
+   body+='<div class="ins">'+t('yourline')+'</div>'
+    +'<button class="btn g" id="dgref" type="button">'+t('listen')+'</button>'
+    +'<button class="btn big abtn" id="dgrec" type="button">'+t('recme')+'</button>'
     +'<div id="dgres"></div>';
   }else{
-   body+='<div class="ins">Слушай собеседника. Потом ответишь ты.</div>'
-    +'<button class="btn g" id="dgref" type="button">Повторить реплику</button>'
-    +'<button class="btn big" id="dgnext" type="button">Дальше</button>';
+   body+='<div class="ins">'+t('listenother')+'</div>'
+    +'<button class="btn g" id="dgref" type="button">'+t('repeatline')+'</button>'
+    +'<button class="btn big" id="dgnext" type="button">'+t('unext')+'</button>';
   }
-  body+='<button class="sgt-s" id="dgauto" type="button">'+(auto?'Остановить проигрывание':'Прослушать весь диалог')+'</button>';
+  body+='<button class="sgt-s" id="dgauto" type="button">'+(auto?t('stopplay'):t('playall'))+'</button>';
   el('dgb').innerHTML=body;
   el('dgref').onclick=function(){say(line.en,'en-US')};
   var nx=el('dgnext');
@@ -123,7 +123,7 @@ const FoxDialog=(()=>{
 
  function toggleRec(line){
   if(recOn){stopRec();return}
-  if(!navigator.mediaDevices||!window.MediaRecorder){if(window.FoxAudio)FoxAudio.toast('Микрофон недоступен. Открой в Safari.');return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){if(window.FoxAudio)FoxAudio.toast(t('micblocked'));return}
   if(window.FoxMusic)FoxMusic.pause();
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
    chunks=[];
@@ -138,8 +138,8 @@ const FoxDialog=(()=>{
     lastURL=URL.createObjectURL(blob);
     var host=el('dgres');
     if(host){
-     host.innerHTML='<div class="mut" style="margin-top:10px">Твоя запись:</div><div id="dghost"></div>'
-      +'<div class="row" style="gap:8px;margin-top:10px"><button class="btn g" style="flex:1" id="dgref2" type="button">Диктор</button><button class="btn" style="flex:1" id="dgok" type="button">Дальше</button></div>';
+     host.innerHTML='<div class="mut" style="margin-top:10px">'+t('myrec')+'</div><div id="dghost"></div>'
+      +'<div class="row" style="gap:8px;margin-top:10px"><button class="btn g" style="flex:1" id="dgref2" type="button">'+t('dict')+'</button><button class="btn" style="flex:1" id="dgok" type="button">'+t('unext')+'</button></div>';
      playMine(lastURL,el('dghost'));
      el('dgref2').onclick=function(){say(line.en,'en-US')};
      el('dgok').onclick=function(){score++;if(window.FoxMusic)FoxMusic.resume();next()};
@@ -148,10 +148,10 @@ const FoxDialog=(()=>{
    };
    rec.start();recOn=true;
    var b=el('dgrec');
-   if(b){b.textContent='Стоп';b.classList.add('rec')}
+   if(b){b.textContent=t('abs');b.classList.add('rec')}
    if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);
   }).catch(function(){
-   if(window.FoxAudio)FoxAudio.toast('Нет доступа к микрофону. Разреши его в Safari.');
+   if(window.FoxAudio)FoxAudio.toast(t('micblocked'));
    if(window.FoxMusic)FoxMusic.resume();
   });
  }
@@ -159,7 +159,7 @@ const FoxDialog=(()=>{
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
   var b=el('dgrec');
-  if(b){b.textContent='Записать себя';b.classList.remove('rec')}
+  if(b){b.textContent=t('recme');b.classList.remove('rec')}
  }
 
  function finish(){
@@ -168,10 +168,10 @@ const FoxDialog=(()=>{
   for(var i=0;i<cur.lines.length;i++){if(cur.lines[i].who==='you')mineCount++}
   el('dgt').textContent=cur.name;
   el('dgs').textContent='';
-  el('dgb').innerHTML='<div class="em">&#127916;</div><h2>Диалог пройден</h2>'
-   +'<div class="note">Ты произнёс '+score+' из '+mineCount+' своих реплик.</div>'
-   +'<button class="btn big" id="dgagain" type="button">Ещё раз</button>'
-   +'<button class="btn g" id="dgout" type="button">Выйти</button>';
+  el('dgb').innerHTML='<div class="em">&#127916;</div><h2>'+t('dlgdone')+'</h2>'
+   +'<div class="note">'+t('saidn').replace('{a}',score).replace('{b}',mineCount)+'</div>'
+   +'<button class="btn big" id="dgagain" type="button">'+t('aretry')+'</button>'
+   +'<button class="btn g" id="dgout" type="button">'+t('exit')+'</button>';
   el('dgagain').onclick=function(){open(cur.id)};
   el('dgout').onclick=close;
   S.today=(S.today||0)+score*2;save();

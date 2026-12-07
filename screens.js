@@ -23,7 +23,7 @@ const FoxScreens=(()=>{
   var n=el('nav');if(!n)return;
   var names=N[S.lang]||N.ru;
   var keys=['home','mat','trn','set','prof'];
-  var labels=[names[0],names[1],t('trn'),'Настройки',names[2]];
+  var labels=[names[0],names[1],t('trn'),t('set'),names[2]];
   n.innerHTML=keys.map(function(k,i){return '<button data-t="'+k+'" type="button" class="'+(tab===k?'on':'')+'">'+labels[i]+'</button>'}).join('');
   n.querySelectorAll('button').forEach(function(b){b.onclick=function(){setNav(b.getAttribute('data-t'))}});
  }
@@ -41,17 +41,16 @@ const FoxScreens=(()=>{
    +'</div></div>';
  }
  function mat(){
-  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv'],['sl','Живая речь']];
+  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv'],['sl','sl']];
   var head='<div class="tabs">'+tabs.map(function(x){
-   var lbl=(x[0]==='sl')?x[1]:t(x[1]);
-   return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+lbl+'</button>';
+   return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>';
   }).join('')+'</div>';
   var body='';
   if(mtab==='k1'){
    var rows=PR.map(function(p){return CO.map(function(c){return '<button class="pill" data-say="'+esc(cf(p,c))+'" type="button">'+esc(cf(p,c))+'</button>'}).join('')}).join('');
-   body='<h2>'+t('k1')+'</h2><p class="mut">Нажимай таблетку — услышишь фразу.</p><div class="pills">'+rows+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
+   body='<h2>'+t('k1')+'</h2><p class="mut">'+t('k1p')+'</p><div class="pills">'+rows+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
   }else if(mtab==='k2'){
-   body='<h2>'+t('k2')+'</h2><p class="mut">Буква и её звук. Нажми — послушай.</p><div class="kb">'+ALPHA.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+DIG.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
+   body='<h2>'+t('k2')+'</h2><p class="mut">'+t('k2p')+'</p><div class="kb">'+ALPHA.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+DIG.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
    body='<h2>'+t('k3')+'</h2><p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var ti=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
@@ -63,7 +62,7 @@ const FoxScreens=(()=>{
    }).join('');
   }else if(mtab==='sl'){
    var sl=(typeof SLANG!=='undefined')?SLANG:[];
-   body='<h2>Как говорят носители</h2><p class="mut">В живой речи слова сливаются. Нажми пример — услышишь.</p>'
+   body='<h2>'+t('slh')+'</h2><p class="mut">'+t('slp')+'</p>'
     +sl.map(function(s){
      return '<details class="glass" style="padding:14px;margin-bottom:8px"><summary><b>'+esc(s.short)+'</b> <span class="mut">= '+esc(s.full)+'</span></summary>'
       +'<p class="mut">'+esc(s.ru)+'</p>'
@@ -84,18 +83,18 @@ const FoxScreens=(()=>{
   return head+body;
  }
  function trn(){
-  var cards=[['dub','n1','#E85D14','🎬','Слушай и повторяй вслух'],['rhy','n2','#0E9F6E','🎵','Читай в ритм'],['sha','n3','#7C3AED','🎤','Запиши себя и сравни'],['trl','n4','#B45309','🐾','Угадай перевод']];
+  var cards=[['dub','n1','#E85D14','🎬','g1s'],['rhy','n2','#0E9F6E','🎵','g2s'],['sha','n3','#7C3AED','🎤','g3s'],['trl','n4','#B45309','🐾','g4s']];
   var dl=(typeof DLG!=='undefined')?DLG:[];
   var dcards=dl.map(function(d){
-   return '<button class="glass lvc" data-dlg="'+d.id+'" type="button" style="font-size:15px"><span style="font-size:32px">'+d.em+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' реплик</span></button>';
+   return '<button class="glass lvc" data-dlg="'+d.id+'" type="button" style="font-size:15px"><span style="font-size:32px">'+d.em+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
   }).join('');
-  return '<h2>Разговор с Лисом</h2><p class="mut">Лис спрашивает — ты отвечаешь голосом. Он поправит одну ошибку.</p>'
-   +'<button class="btn big" id="talkopen" type="button">Начать разговор</button>'
+  return '<h2>'+t('talk')+'</h2><p class="mut">'+t('talkp')+'</p>'
+   +'<button class="btn big" id="talkopen" type="button">'+t('talkgo')+'</button>'
    +'<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
-   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+c[3]+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+c[4]+'</span></button>';
+   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+c[3]+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+t(c[4])+'</span></button>';
   }).join('')+'</div>'
-   +'<h2>Диалоги по ситуациям</h2><p class="mut">Готовые беседы: слушай, потом читай свою роль вслух.</p><div class="lvgrid">'+dcards+'</div>'
-   +'<h2>'+t('vk')+'</h2><p class="mut">Свои слова: добавь, послушай, повтори.</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
+   +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
+   +'<h2>'+t('vk')+'</h2><p class="mut">'+t('vkp')+'</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
    +'<div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
  }
  function settings(){
@@ -103,34 +102,24 @@ const FoxScreens=(()=>{
   var timers=[12,14,16,18,20,0];
   var diffs=[['low','d1'],['mid','d2'],['high','d3'],['auto','d4']];
   var icons=['🗣','👂','🎭','🖼','🧩','🔧'];
-  var titles=['Объясни просто','Слушай и повторяй','Тень диктора','Картинка в голове','По кусочкам','Собери фразу'];
-  var subs=['Скажи своими словами','Сначала ухо, потом рот','Говори вместе с ним','Свяжи фразу с образом','Длинное дели на части','Меняй одно слово за раз'];
-  var texts=[
-   'Возьми фразу и объясни её вслух так, будто рассказываешь другу. Не помнишь слово — скажи по-другому. Мозг запоминает то, что ты сам проговорил.',
-   'Послушай фразу три раза, не пытаясь повторить. Просто слушай ритм. Потом скажи вместе с диктором. Потом сам.',
-   'Включи фразу и говори ровно вместе с диктором, не отставая. Сначала будет каша — это нормально. Потом рот начнёт успевать.',
-   'Не переводи слово на русский. Представь картинку: It is raining — капли на стекле. Образ держится крепче перевода.',
-   'Длинную фразу разбей на кусочки по два-три слова. Выучи каждый, потом склей. Память любит маленькие порции.',
-   'Меняй в фразе по одному слову: I am ready → You are ready → He is ready. Одна схема даёт сотни фраз.'
-  ];
   var mh='';
-  for(var i=0;i<titles.length;i++){
-   mh+='<details class="glass" style="padding:14px;margin-bottom:8px"><summary style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">'+icons[i]+'</span><span><b>'+titles[i]+'</b><br><span class="mut">'+subs[i]+'</span></span></summary><p style="margin-top:10px">'+texts[i]+'</p></details>';
+  for(var i=0;i<6;i++){
+   mh+='<details class="glass" style="padding:14px;margin-bottom:8px"><summary style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">'+icons[i]+'</span><span><b>'+t('mt'+(i+1))+'</b><br><span class="mut">'+t('ms'+(i+1))+'</span></span></summary><p style="margin-top:10px">'+t('mx'+(i+1))+'</p></details>';
   }
-  return '<h2>Настройки</h2>'
-   +'<h3 style="margin-top:14px">Занятие</h3><p class="mut">Сколько секунд на фразу</p>'
+  return '<h2>'+t('set')+'</h2>'
+   +'<h3 style="margin-top:14px">'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
    +'<div class="pills">'+timers.map(function(x){return '<button class="pill'+(S.timer===x?' sel':'')+'" data-tm="'+x+'" type="button">'+(x?x+'s':'∞')+'</button>'}).join('')+'</div>'
    +'<p class="mut" style="margin-top:12px">'+t('dtx')+'</p>'
    +'<div class="g2">'+diffs.map(function(d){return '<button class="pill'+(S.diff===d[0]?' sel':'')+'" data-diff="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
-   +'<h3 style="margin-top:18px">Голос диктора</h3>'
+   +'<h3 style="margin-top:18px">'+t('voice')+'</h3>'
    +'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
    +'<label class="mut">'+t('sp')+'</label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
    +'<label class="mut">'+t('pt')+'</label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
    +'<label class="mut">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol||1)+'">'
-   +'<button class="btn g" id="chkv" type="button">Проверить голос</button>'
+   +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'<h3 style="margin-top:18px">'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
-   +'<h3 style="margin-top:18px">Как учить: приёмы Лиса</h3>'+mh
+   +'<h3 style="margin-top:18px">'+t('howto')+'</h3>'+mh
    +'<h3 style="margin-top:18px">'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
    +'<h3 style="margin-top:18px">'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>';
  }
@@ -141,15 +130,15 @@ const FoxScreens=(()=>{
   var mins=Math.round((S.secs||0)/60);
   var rec=(window.FoxRecord)?FoxRecord.panel():'';
   return '<h2>'+rank()+'</h2>'
-   +'<div class="glass" style="padding:16px;margin-bottom:12px"><div class="row sp"><span class="mut">Мой уровень</span><b style="font-size:22px">'+myLevel()+'</b></div><div class="bar" style="margin-top:8px"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut" style="margin-top:6px">Выучено '+done+' из '+total+' фраз</div></div>'
+   +'<div class="glass" style="padding:16px;margin-bottom:12px"><div class="row sp"><span class="mut">'+t('mylvl')+'</span><b style="font-size:22px">'+myLevel()+'</b></div><div class="bar" style="margin-top:8px"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut" style="margin-top:6px">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
    +rec
    +'<div class="grid" style="margin-bottom:12px">'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.words||0)+'</b><div class="mut">слов всего</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+mins+'</b><div class="mut">минут занятий</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+voc+'</b><div class="mut">слов в словаре</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.today||0)+'</b><div class="mut">слов сегодня</div></div></div>'
-   +'<div class="glass" style="padding:14px"><div class="mut" style="margin-bottom:8px">Последние 7 дней</div>'+week()+'</div>'
-   +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">Настройки</button></div>';
+   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.words||0)+'</b><div class="mut">'+t('wtotal')+'</div></div>'
+   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+mins+'</b><div class="mut">'+t('mins')+'</div></div>'
+   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+voc+'</b><div class="mut">'+t('wvoc')+'</div></div>'
+   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.today||0)+'</b><div class="mut">'+t('wtoday')+'</div></div></div>'
+   +'<div class="glass" style="padding:14px"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()+'</div>'
+   +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">'+t('set')+'</button></div>';
  }
  function bind(){
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render()};
