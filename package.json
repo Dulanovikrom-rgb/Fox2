@@ -4,11 +4,16 @@
   "private": true,
   "description": "FoxSpeak — client-only app. This package holds test tooling only (Playwright).",
   "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "test:update-snapshots": "playwright test --update-snapshots"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0"
   }
 }

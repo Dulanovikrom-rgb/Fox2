@@ -32,7 +32,7 @@ const FoxScreens=(()=>{
   var due=(window.FoxProgress)?FoxProgress.dueWords():0;
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   return '<div class="stage">'
-   +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng">'+opts+'</select></div>'
+   +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select></div>'
    +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
    +'<div class="hbar">'
@@ -90,7 +90,8 @@ const FoxScreens=(()=>{
   return head+body;
  }
  function trn(){
-  var cards=[['dub','n1','#E85D14','film','g1s'],['rhy','n2','#0E9F6E','music','g2s'],['sha','n3','#7C3AED','mic','g3s'],['trl','n4','#B45309','paw','g4s']];
+  /* WCAG AA: белый текст требует фон с контрастом >=4.5:1 (оранж/зелень темнее). */
+  var cards=[['dub','n1','#C2410C','film','g1s'],['rhy','n2','#047857','music','g2s'],['sha','n3','#7C3AED','mic','g3s'],['trl','n4','#B45309','paw','g4s']];
   var dl=(typeof DLG!=='undefined')?DLG:[];
   var dcards=dl.map(function(d){
    return '<button class="glass lvc" data-dlg="'+d.id+'" type="button" style="font-size:15px"><span class="dlg-ic">'+(window.FoxIcons?FoxIcons.emoji(d.em):d.em)+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
@@ -98,10 +99,10 @@ const FoxScreens=(()=>{
   return '<h2>'+t('talk')+'</h2><p class="mut">'+t('talkp')+'</p>'
    +'<button class="btn big" id="talkopen" type="button">'+t('talkgo')+'</button>'
    +'<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
-   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[3]):c[3])+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600;opacity:.9">'+t(c[4])+'</span></button>';
+   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[3]):c[3])+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600">'+t(c[4])+'</span></button>';
   }).join('')+'</div>'
    +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
-   +'<h2>'+t('newtr')+'</h2><div class="trgrid">'+[['listen','speaker','#2F7FD9'],['memory','puzzle','#0E9F6E'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309']].map(function(c){
+   +'<h2>'+t('newtr')+'</h2><div class="trgrid">'+[['listen','speaker','#2563EB'],['memory','puzzle','#047857'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309']].map(function(c){
     return '<button class="trc" data-t="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[1]):'')+'</span><b>'+t('tr_'+c[0])+'</b></button>';
    }).join('')+'</div>'
    +'<h2>'+t('vk')+'</h2><p class="mut">'+t('vkp')+'</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
@@ -125,9 +126,9 @@ const FoxScreens=(()=>{
    +'<div class="g2">'+diffs.map(function(d){return '<button class="pill'+(S.diff===d[0]?' sel':'')+'" data-diff="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
    +'<h3 style="margin-top:18px">'+t('voice')+'</h3>'
    +'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
-   +'<label class="mut">'+t('sp')+'</label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
-   +'<label class="mut">'+t('pt')+'</label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
-   +'<label class="mut">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol||1)+'">'
+   +'<label class="mut" for="rr">'+t('sp')+'</label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
+   +'<label class="mut" for="pp">'+t('pt')+'</label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
+   +'<label class="mut" for="vv">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol||1)+'">'
    +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'<h3 style="margin-top:18px">'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'

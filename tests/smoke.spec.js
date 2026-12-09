@@ -1,48 +1,8 @@
-/* FoxSpeak — smoke-тесты: загрузка, база фраз, навигация, сохранение настроек. */
+/* FoxSpeak — smoke-тесты: загрузка, база фраз, навигация, сохранение настроек, a11y. */
 'use strict';
 const { test, expect } = require('@playwright/test');
-
-const BASE = 'http://127.0.0.1:4173';
-const TABS = ['home', 'mat', 'trn', 'set', 'prof'];
-
-async function openApp(page) {
-  const errors = [];
-  page.on('pageerror', function (e) { errors.push('pageerror: ' + e.message); });
-  page.on('console', function (m) { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  /* Внешние запросы (Google Fonts) глушим пустыми ответами — тесты не зависят от сети. */
-  await page.route('**/*', function (route) {
-    const url = route.request().url();
-    if (url.startsWith(BASE + '/')) return route.continue();
-    return route.fulfill({ status: 200, contentType: 'text/css', body: '' });
-  });
-  await page.goto('/');
-  await expect(page.locator('nav#nav button')).toHaveCount(5, { timeout: 15000 });
-  return errors;
-}
-
-/* Первый запуск может показать напоминание (#ntf) или тренажёр (#tn2) — закрываем как пользователь. */
-async function dismissOverlays(page) {
-  const ntf = page.locator('#ntf.on');
-  if (await ntf.count()) await page.click('#ntfl');
-  const tn2 = page.locator('#tn2.on');
-  if (await tn2.count()) await page.click('#tnx');
-}
-
-/* Чтение состояния из IndexedDB (state.js хранит S там, запись асинхронная). */
-function readStoredLang(page) {
-  return page.evaluate(function () {
-    return new Promise(function (resolve) {
-      const q = indexedDB.open('foxspeak', 1);
-      q.onsuccess = function () {
-        const db = q.result;
-        const g = db.transaction('kv').objectStore('kv').get('S');
-        g.onsuccess = function () { const s = g.result; db.close(); resolve(s && s.lang); };
-        g.onerror = function () { db.close(); resolve(null); };
-      };
-      q.onerror = function () { resolve(null); };
-    });
-  });
-}
+const { AxeBuilder } = require('@axe-core/playwright');
+const { TABS, openApp, dismissOverlays, readStoredLang } = require('./helpers');
 
 test('приложение загружается без ошибок', async ({ page }) => {
   const errors = await openApp(page);
@@ -122,10 +82,9 @@ test('выбор языка сохраняется в хранилище пос�
   expect(errors).toEqual([]);
 });
 
-/* БАГ #2 (найден роботом 2026-12-09, чинить на следующем этапе, не сегодня):
-   boot.js не ждёт async FoxState.init() — первый render() гонится с загрузкой S
-   из IndexedDB. Если render успевает раньше, UI показывает язык по умолчанию (ru),
-   хотя S.lang уже восстановлен; селект #lng обновится только при следующем render.
+/* БАГ B50 (найден роботом 2026-12-09): boot.js не ждёт async FoxState.init() —
+   первый render() гонится с загрузкой S из IndexedDB. Если render успевает раньше,
+   UI показывает язык по умолчанию (ru), хотя S.lang уже восстановлен.
    После фикса снять fixme — тест должен пройти как есть. */
 test.fixme('выбранный язык отображается в UI сразу после перезагрузки', async ({ page }) => {
   const errors = await openApp(page);
@@ -135,4 +94,25 @@ test.fixme('выбранный язык отображается в UI сраз�
   await expect(page.locator('nav#nav button')).toHaveCount(5, { timeout: 15000 });
   await expect(page.locator('#lng')).toHaveValue('tt');
   expect(errors).toEqual([]);
+});
+
+/* Аудит доступности: на главных экранах не должно быть критических/серьёзных
+   нарушений WCAG (имена кнопок/селектов, контраст и т.п.). */
+test('a11y: нет критических нарушений WCAG на главных экранах', async ({ page }) => {
+  await openApp(page);
+  for (const tab of ['home', 'trn', 'set']) {
+    await page.evaluate(function (k) { window.FoxScreens.setNav(k); }, tab);
+    await page.waitForTimeout(400);
+    await dismissOverlays(page);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    const bad = results.violations.filter(function (v) {
+      return v.impact === 'critical' || v.impact === 'serious';
+    });
+    const report = bad.map(function (v) {
+      return v.id + ' (' + v.impact + '): ' + v.nodes.map(function (n) { return n.target.join(' '); }).join('; ');
+    }).join('\n');
+    expect(bad.length, 'Нарушения WCAG на вкладке ' + tab + ':\n' + report).toBe(0);
+  }
 });

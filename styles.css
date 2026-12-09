@@ -33,10 +33,12 @@ h2{font-size:20px;margin:18px 0 10px}
 .mut{color:var(--mut);font-size:13px}
 nav.glass{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;background:var(--surface)}
 nav button{flex:1;background:0;border:0;color:var(--mut);font:700 11px 'Plus Jakarta Sans';padding:8px 2px;border-radius:var(--r)}
-nav button.on{color:var(--on-or);background:var(--or)}
+/* WCAG AA: белый на #E85D14 даёт ~3.5:1 (<4.5 для 11px) — в светлой теме фон темнее. */
+nav button.on{color:var(--on-or);background:light-dark(#C2410C,#FF8A3D)}
 .pill{padding:12px 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--tx);font:700 16px 'Plus Jakarta Sans';transition:transform .1s}
 .pill:active{transform:scale(.95)}
-.pill.sel{background:var(--or);color:var(--on-or);border-color:var(--or)}
+/* WCAG AA: белый на #E85D14 ~3.5:1 (<4.5 для 16px) — в светлой теме фон темнее. */
+.pill.sel{background:light-dark(#C2410C,#FF8A3D);color:var(--on-or);border-color:light-dark(#C2410C,#FF8A3D)}
 .pill.wrong{background:var(--err);color:#fff;border-color:var(--err)}
 .pill.right{background:var(--ok);color:#fff;border-color:var(--ok)}
 .pill:disabled{opacity:.9}
