@@ -1,3 +1,6 @@
 .qwen/
 gh-bridge.js
 gh-bridge-state.json
+node_modules/
+test-results/
+playwright-report/
