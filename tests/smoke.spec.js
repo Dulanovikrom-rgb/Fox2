@@ -89,6 +89,46 @@ test('тренажёр «Найди пару» открывается, карт�
   expect(errors).toEqual([]);
 });
 
+/* Регресс B02: «Анаграмма» открывается и собирается. Та же причина, что у B01:
+   var t в шаффле букв (anagram) перекрывал i18n t() — TypeError на t('an_ins'). */
+test('тренажёр «Анаграмма» открывается, слово собирается', async ({ page }) => {
+  const errors = await openApp(page);
+  await page.click('nav#nav button[data-t="trn"]');
+  await page.waitForTimeout(400);
+  await page.click('#app button[data-t="anagram"]');
+  await expect(page.locator('#tn2.on')).toHaveCount(1);
+  await expect(page.locator('#tnt')).toHaveText('Анаграмма');
+  await expect(page.locator('#anl button')).not.toHaveCount(0);
+  /* Целевое слово восстанавливаем по подсказке-переводу; дубли переводов
+     разрешаем сверкой набора букв с кнопками. */
+  const data = await page.evaluate(function () {
+    const hint = document.querySelector('#tnb .note').textContent;
+    const letters = Array.prototype.map.call(document.querySelectorAll('#anl button'), function (b) { return b.textContent; });
+    const sorted = letters.slice().sort().join('');
+    const cands = window.PHRASES.filter(function (x) { return window.P(x) === hint; });
+    for (let i = 0; i < cands.length; i++) {
+      const p = cands[i];
+      const word = (p.e.filter(function (w) { return w.replace(/[^a-zA-Z']/g, '').length >= 4; })[0] || p.e[0]).replace(/[^a-zA-Z']/g, '').toLowerCase();
+      if (word.split('').sort().join('') === sorted) return { word: word, letters: letters };
+    }
+    return null;
+  });
+  expect(data, 'целевое слово должно находиться по переводу и буквам').not.toBeNull();
+  const used = [];
+  for (const ch of data.word) {
+    const k = data.letters.findIndex(function (l, i) { return l === ch && used.indexOf(i) < 0; });
+    used.push(k);
+    await page.click('#anl button[data-i="' + k + '"]');
+  }
+  await expect(page.locator('#anb')).toHaveText(data.word);
+  await page.click('#anck');
+  /* Верный ответ → step() через 600мс: счётчик переходит на 2 / 6. */
+  await expect(page.locator('#tns')).toHaveText('2 / 6', { timeout: 5000 });
+  await page.click('#tnx');
+  await expect(page.locator('#tn2.on')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('выбор языка сохраняется в хранилище после перезагрузки', async ({ page }) => {
   const errors = await openApp(page);
   await page.selectOption('#lng', 'tt');

@@ -144,7 +144,8 @@ const FoxTrain=(()=>{
   var word=p.e.filter(function(w){return w.replace(/[^a-zA-Z']/g,'').length>=4})[0]||p.e[0];
   anagTarget=word.replace(/[^a-zA-Z']/g,'').toLowerCase();
   var letters=anagTarget.split('');
-  for(var i=letters.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=letters[i];letters[i]=letters[j];letters[j]=t}
+  /* B02: tmp, не t — var t всплывал бы на всю функцию и перекрывал i18n t(). */
+  for(var i=letters.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=letters[i];letters[i]=letters[j];letters[j]=tmp}
   anagPick=[];
   el('tnb').innerHTML='<div class="ins">'+t('an_ins')+'</div><div class="note">'+esc(P(p))+'</div>'
    +'<div class="anbuild" id="anb"></div><div class="pills" id="anl">'+letters.map(function(l,i){return '<button class="pill" data-i="'+i+'" type="button">'+l+'</button>'}).join('')+'</div>'
