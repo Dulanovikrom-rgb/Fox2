@@ -96,7 +96,8 @@ const FoxTrain=(()=>{
   var pairs=items.slice(0,4);
   var cards=[];
   pairs.forEach(function(p,i){cards.push({pair:i,txt:p.e.join(' '),lang:'en'});cards.push({pair:i,txt:P(p),lang:'ru'})});
-  for(var i=cards.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=cards[i];cards[i]=cards[j];cards[j]=t}
+  /* B01: tmp, не t — var t всплывал бы на всю функцию и перекрывал i18n t(). */
+  for(var i=cards.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=cards[i];cards[i]=cards[j];cards[j]=tmp}
   memFlip=[];memLock=false;score=0;
   el('tnb').innerHTML='<div class="ins">'+t('mem_ins')+'</div><div class="memgrid" id="memg">'+cards.map(function(c,i){return '<button class="memcard glass" data-i="'+i+'" data-pair="'+c.pair+'" type="button"><span>'+esc(c.txt)+'</span></button>'}).join('')+'</div>';
   el('memg').querySelectorAll('.memcard').forEach(function(b){

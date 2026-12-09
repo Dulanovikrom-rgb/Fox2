@@ -68,6 +68,27 @@ test('карточка тренажёра открывает тренажёр и
   expect(errors).toEqual([]);
 });
 
+/* Регресс B01: «Найди пару» открывается и играется. Причина бага: var t в шаффле
+   карт (initMemory) из-за hoisting перекрывал i18n-функцию t() — TypeError на head(). */
+test('тренажёр «Найди пару» открывается, карты играются', async ({ page }) => {
+  const errors = await openApp(page);
+  await page.click('nav#nav button[data-t="trn"]');
+  await page.waitForTimeout(400);
+  await page.click('#app button[data-t="memory"]');
+  await expect(page.locator('#tn2.on')).toHaveCount(1);
+  await expect(page.locator('#tnt')).toHaveText('Найди пару');
+  await expect(page.locator('#memg .memcard')).toHaveCount(8);
+  /* Открываем две карты одной пары — обе должны зафиксироваться как done. */
+  const pair = page.locator('#memg .memcard[data-pair="0"]');
+  await pair.nth(0).click();
+  await pair.nth(1).click();
+  await expect(pair.nth(0)).toHaveClass(/\bdone\b/);
+  await expect(pair.nth(1)).toHaveClass(/\bdone\b/);
+  await page.click('#tnx');
+  await expect(page.locator('#tn2.on')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('выбор языка сохраняется в хранилище после перезагрузки', async ({ page }) => {
   const errors = await openApp(page);
   await page.selectOption('#lng', 'tt');
