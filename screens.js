@@ -170,7 +170,8 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-dlg]').forEach(function(b){b.onclick=function(){if(window.FoxDialog)FoxDialog.open(b.getAttribute('data-dlg'))}});
   var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
-  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-t'))}});
+  /* B49: только карточки тренажёров внутри #app; nav-кнопки тоже несут data-t и живут вне #app. */
+  document.querySelectorAll('#app [data-t]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-t'))}});
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no)}}});
   document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();render()}});

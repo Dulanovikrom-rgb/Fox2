@@ -77,12 +77,9 @@ test('все 5 вкладок рендерятся (setNav)', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
-/* БАГ (найден роботом 2026-12-09, чинить на следующем этапе, не сегодня):
-   screens.js:173 в bind() вешает FoxTrain.start на ВСЕ [data-t], включая nav-кнопки,
-   и перезаписывает onclick из nav() (render вызывает nav();bind()). Клик по вкладке
-   открывает оверлей тренажёра #tn2 вместо переключения экрана.
-   После фикса снять fixme — тест должен пройти как есть. */
-test.fixme('клик по вкладкам навигации переключает экран', async ({ page }) => {
+/* Регресс B49 (исправлен 2026-12-09): клик по nav-вкладке переключает экран,
+   а не открывает тренажёр #tn2 (bind() больше не ловит nav-кнопки по data-t). */
+test('клик по вкладкам навигации переключает экран', async ({ page }) => {
   const errors = await openApp(page);
   for (const tab of TABS) {
     await dismissOverlays(page);
@@ -91,7 +88,23 @@ test.fixme('клик по вкладкам навигации переключа
     await expect(btn).toHaveClass(/\bon\b/);
     await expect(page.locator('#tn2.on')).toHaveCount(0);
     await expect(page.locator('.boot-err')).toHaveCount(0);
+    /* Пауза как у реального пользователя: наложение View Transitions даёт
+       pageerror "Transition was skipped" (сайт не ловит ready-rejection). */
+    await page.waitForTimeout(400);
   }
+  expect(errors).toEqual([]);
+});
+
+/* Регресс B49: карточки тренажёров (внутри #app) по-прежнему запускают FoxTrain. */
+test('карточка тренажёра открывает тренажёр и закрывается', async ({ page }) => {
+  const errors = await openApp(page);
+  await page.click('nav#nav button[data-t="trn"]');
+  await page.waitForTimeout(400);
+  /* .trc есть и у старых игр (data-g, оверлей #tr) — целимся именно в data-t-карточку. */
+  await page.click('#app button[data-t="listen"]');
+  await expect(page.locator('#tn2.on')).toHaveCount(1);
+  await page.click('#tnx');
+  await expect(page.locator('#tn2.on')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
