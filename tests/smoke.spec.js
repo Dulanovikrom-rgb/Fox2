@@ -82,11 +82,9 @@ test('выбор языка сохраняется в хранилище пос�
   expect(errors).toEqual([]);
 });
 
-/* БАГ B50 (найден роботом 2026-12-09): boot.js не ждёт async FoxState.init() —
-   первый render() гонится с загрузкой S из IndexedDB. Если render успевает раньше,
-   UI показывает язык по умолчанию (ru), хотя S.lang уже восстановлен.
-   После фикса снять fixme — тест должен пройти как есть. */
-test.fixme('выбранный язык отображается в UI сразу после перезагрузки', async ({ page }) => {
+/* Регресс B50 (исправлен 2026-12-10): boot.js ждёт FoxState.init() до первого
+   рендера — сохранённый язык виден в UI сразу после перезагрузки. */
+test('выбранный язык отображается в UI сразу после перезагрузки', async ({ page }) => {
   const errors = await openApp(page);
   await page.selectOption('#lng', 'tt');
   await expect.poll(function () { return readStoredLang(page); }, { timeout: 5000 }).toBe('tt');

@@ -21,7 +21,8 @@
   }
 
   var tries = 0;
-  function start() {
+  /* B50: async — состояние из IndexedDB должно загрузиться ДО первого рендера. */
+  async function start() {
     var missing = [];
     if (!has('LN'))         missing.push('i18n.js');
     if (!has('METH'))       missing.push('content.js');
@@ -56,7 +57,7 @@
       return;
     }
 
-    try { FoxState.init(); }    catch (e) { box('Ошибка запуска','state.js',String(e&&e.message||e)); return; }
+    try { await FoxState.init(); } catch (e) { box('Ошибка запуска','state.js',String(e&&e.message||e)); return; }
     try { FoxProgress.init(); } catch (e) { box('Ошибка запуска','progress.js',String(e&&e.message||e)); return; }
     try { FoxGames.init(); }    catch (e) { box('Ошибка запуска','games.js',String(e&&e.message||e)); return; }
     try { if (window.FoxRecord) FoxRecord.init(); } catch (e) {}
