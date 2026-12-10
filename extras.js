@@ -136,6 +136,8 @@ const FoxExtras=(()=>{
   el('icok').onclick=function(){
    var v=el('icst').value||'19:00';
    S.remindAt=v;S.ntfDay='';save();
+   /* B65: той же кнопкой включаем и уведомления */
+   if('Notification' in window&&window.FoxPWA)FoxPWA.askNotif();
    var hh=v.split(':')[0],mm=v.split(':')[1];
    var d=new Date();
    var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
