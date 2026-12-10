@@ -265,9 +265,10 @@ const FoxTrain=(()=>{
    var w=target[i].replace(/[^a-zA-Z']/g,'');
    if(swap[w]){target[i]=target[i].replace(w,swap[w]);changed=true;break}
   }
-  if(!changed)target[target.length-1]=target[target.length-1];
+  /* B04: no-op self-assignment removed. */
   var bank=target.concat(['is','am','are','do']);
-  for(var i=bank.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=bank[i];bank[i]=bank[j];bank[j]=t}
+  /* B04: tmp, not t - var t hoisted over the whole function and shadowed i18n t(). */
+  for(var i=bank.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=bank[i];bank[i]=bank[j];bank[j]=tmp}
   var pick=[];
   el('tnb').innerHTML='<div class="ins">'+t('mb_ins')+'</div><div class="mut">'+esc(p.e.join(' '))+'</div><div class="anbuild" id="bdb"></div><div class="pills" id="bdl">'+bank.map(function(w,i){return '<button class="pill" data-i="'+i+'" type="button">'+esc(w)+'</button>'}).join('')+'</div><button class="btn big" id="bdck" type="button">'+t('chk')+'</button>';
   var paint=function(){el('bdb').textContent=pick.map(function(i){return bank[i]}).join(' ')};
