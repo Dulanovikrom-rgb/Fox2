@@ -2,10 +2,45 @@
 'use strict';
 let ac=null;
 const AC=()=>ac=ac||new(window.AudioContext||window.webkitAudioContext)();
-function say(txt,lang){
+/* Lively voice: prefer natural/neural voices, skip compact/robotic ones. */
+let vcache={};
+function vlist(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
+function hasLang(lang){
+ const b=String(lang||'').slice(0,2).toLowerCase();
+ return vlist().some(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(b));
+}
+function pickVoice(lang){
+ if(!window.speechSynthesis)return null;
+ const key=lang||'en-US';
+ if(vcache[key]!==undefined)return vcache[key];
+ const all=vlist();
+ if(!all.length)return null;
+ const b=key.slice(0,2).toLowerCase();
+ let list=all.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(b));
+ if(!list.length)list=all;
+ const score=v=>{
+  const n=(v.name||'').toLowerCase();let sc=0;
+  if(/natural|neural|online|premium|enhanced|siri/.test(n))sc+=60;
+  if(/google/.test(n))sc+=30;
+  if(/female|aria|jenny|sonia|zira|samantha|ava|zoe|nicky|karen|serena|moira|tessa|fiona|milena|katya/.test(n))sc+=18;
+  if(/compact|espeak|robot|david|mark/.test(n))sc-=40;
+  if(v.lang&&v.lang.toLowerCase().replace('_','-')===key.toLowerCase())sc+=12;
+  if(v.localService)sc+=4;
+  return sc;
+ };
+ vcache[key]=list.slice().sort((x,y)=>score(y)-score(x))[0]||null;
+ return vcache[key];
+}
+try{if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{vcache={}})}catch(e){}
+function say(txt,lang,mood){
  if(!window.speechSynthesis)return;
  const u=new SpeechSynthesisUtterance(txt);
- u.lang=lang||S.acc;u.rate=S.rate;u.pitch=S.pitch;u.volume=S.vol;
+ u.lang=lang||S.acc;
+ const v=pickVoice(u.lang);if(v)u.voice=v;
+ const cheer=mood==='cheer';
+ u.rate=Math.min(1.6,(S.rate||1)*(cheer?1.06:1));
+ u.pitch=Math.min(2,(S.pitch||1)*(cheer?1.15:1));
+ u.volume=S.vol;
  if(window.Fox2D)Fox2D.sync(u);
  const fx=$('#fx');
  if(fx){fx.classList.add('talk');u.onend=u.onerror=()=>fx.classList.remove('talk')}
@@ -19,6 +54,22 @@ const SND={on:[[660,.09,0],[880,.13,.1]],off:[[880,.09,0],[660,.13,.1]],ok:[[660
 function toast(msg,ms){const e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.append(e);setTimeout(()=>e.remove(),ms||2200)}
 function drop(msg,voice){toast(msg,3800);if(voice)say(voice)}
 function confetti(){for(let i=0;i<28;i++){const e=document.createElement('span');e.className='cf';if(window.FoxIcons){e.innerHTML=FoxIcons.icon(['star','paw','fox','heart'][i%4]);}else{e.textContent=['\u{1F389}','\u2728','\u{1F98A}','\u2B50'][i%4];}e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick()},true);
-const FoxAudio={say:say,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
+/* Daily spoken greeting on first tap - iOS only allows speech after a gesture. */
+let hiDone=false;
+const HL={ru:'ru-RU',tt:'tt-RU',uz:'uz-UZ',tg:'tg-TJ',kk:'kk-KZ',ky:'ky-KG',tr:'tr-TR',tk:'tk-TM'};
+function hello(){
+ if(hiDone||!window.speechSynthesis||!S.vol)return;
+ try{
+  const d=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
+  if(S.hiDay===d){hiDone=true;return}
+  const lg=HL[S.lang]||'ru-RU';
+  if(!hasLang(lg))return;
+  const txt=(typeof t==='function')?t('uhi'):'';
+  if(!txt)return;
+  S.hiDay=d;save();hiDone=true;
+  say(txt,lg,'cheer');
+ }catch(e){}
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick();hello()},true);
+const FoxAudio={say:say,hello:hello,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
 window.FoxAudio=FoxAudio;
