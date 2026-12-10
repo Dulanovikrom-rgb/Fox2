@@ -103,7 +103,7 @@ const FoxChar=(()=>{
    u.lang=map[S.lang]||'ru-RU';
    u.rate=S.rate||1;
    u.pitch=(S.pitch||1)*1.15;
-   u.volume=S.vol||1;
+   u.volume=S.vol==null?1:S.vol;
    if(window.Fox2D)Fox2D.sync(u);
    var f=el('fx');
    if(f){f.classList.add('talk');u.onend=u.onerror=function(){f.classList.remove('talk')}}

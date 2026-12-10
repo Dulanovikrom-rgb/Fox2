@@ -126,7 +126,7 @@ const FoxScreens=(()=>{
    +'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
    +'<label class="mut" for="rr">'+t('sp')+'</label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
    +'<label class="mut" for="pp">'+t('pt')+'</label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
-   +'<label class="mut" for="vv">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol||1)+'">'
+   +'<label class="mut" for="vv">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol==null?1:S.vol)+'">'
    +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'<h3 style="margin-top:18px">'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'

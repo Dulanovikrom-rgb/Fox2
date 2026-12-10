@@ -111,7 +111,7 @@ const Fox2D=(()=>{
    u.lang='ru-RU';
    u.rate=(window.S&&S.rate)||1;
    u.pitch=((window.S&&S.pitch)||1)*1.1;
-   u.volume=(window.S&&S.vol)||1;
+   u.volume=(window.S&&S.vol!=null)?S.vol:1;
    sync(u);
    var s0=u.onstart;
    u.onstart=function(ev){started=true;if(fb)clearTimeout(fb);if(s0)s0(ev)};
