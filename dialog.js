@@ -132,6 +132,8 @@ const DLG=[
 ];
 /* B29: из двух диалогов с одним id оставляем новый. */
 DLG.splice(0,DLG.length,...DLG.filter((d,i)=>DLG.map(x=>x.id).lastIndexOf(d.id)===i));
+/* B66: по уровням. */
+DLG.sort((a,b)=>['Pre-A1','A1','A2','B1','B2'].indexOf(a.lvl)-['Pre-A1','A1','A2','B1','B2'].indexOf(b.lvl));
 
 const SLANG=[
 {full:'want to',short:'wanna',ru:'хотеть',ex:'I wanna go home.',exru:'Я хочу домой.'},
