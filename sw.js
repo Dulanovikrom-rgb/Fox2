@@ -20,7 +20,7 @@ function stamp(){
  }).catch(()=>BASE+'v4');
 }
 self.addEventListener('install',e=>{
- e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));
+ e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>/* B37: по одному - сбой одного файла не отменяет весь кэш. */Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('foxspeak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
