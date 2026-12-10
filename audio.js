@@ -56,20 +56,32 @@ function drop(msg,voice){toast(msg,3800);if(voice)say(voice)}
 function confetti(){for(let i=0;i<28;i++){const e=document.createElement('span');e.className='cf';if(window.FoxIcons){e.innerHTML=FoxIcons.icon(['star','paw','fox','heart'][i%4]);}else{e.textContent=['\u{1F389}','\u2728','\u{1F98A}','\u2B50'][i%4];}e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
 /* Daily spoken greeting on first tap - iOS only allows speech after a gesture. */
 let hiDone=false;
+/* Fox lines are pre-generated neural mp3 (voice/<lang>-<key>.mp3); fallback to system TTS. */
+function foxSay(key,lang){
+ try{
+  const a=new Audio('voice/'+(S.lang||'ru')+'-'+key+'.mp3');
+  a.volume=S.vol;let fell=false;
+  const fb=function(){if(fell)return;fell=true;try{say(t(key),lang||'ru-RU','cheer')}catch(e){}};
+  a.addEventListener('error',fb);
+  if(window.FoxMusic)FoxMusic.pause();
+  const res=function(){if(window.FoxMusic)FoxMusic.resume()};
+  a.addEventListener('ended',res);a.addEventListener('pause',res);
+  const p=a.play();if(p&&p.catch)p.catch(fb);
+ }catch(e){try{say(t(key),lang||'ru-RU','cheer')}catch(x){}}
+}
 const HL={ru:'ru-RU',tt:'tt-RU',uz:'uz-UZ',tg:'tg-TJ',kk:'kk-KZ',ky:'ky-KG',tr:'tr-TR',tk:'tk-TM'};
 function hello(){
- if(hiDone||!window.speechSynthesis||!S.vol)return;
+ if(hiDone||navigator.webdriver||!S.vol)return;
  try{
   const d=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
   if(S.hiDay===d){hiDone=true;return}
   const lg=HL[S.lang]||'ru-RU';
-  if(!hasLang(lg))return;
   const txt=(typeof t==='function')?t('uhi'):'';
   if(!txt)return;
   S.hiDay=d;save();hiDone=true;
-  say(txt,lg,'cheer');
+  foxSay('uhi',lg);
  }catch(e){}
 }
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick();hello()},true);
-const FoxAudio={say:say,hello:hello,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
+const FoxAudio={say:say,hello:hello,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
 window.FoxAudio=FoxAudio;
