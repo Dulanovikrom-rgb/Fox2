@@ -107,7 +107,7 @@ const FoxDialog=(()=>{
  let qidx=0,qscore=0;
  function quiz(){
   qidx=0;qscore=0;
-  head(cur.name,t('quiz'));
+  el('dgt').textContent=cur.name;el('dgs').textContent=t('quiz');
   quizStep();
  }
  function quizStep(){
@@ -116,7 +116,8 @@ const FoxDialog=(()=>{
   var correct=line.ru;
   var set=[correct];
   while(set.length<3){var c=cur.lines[Math.random()*cur.lines.length|0].ru;if(set.indexOf(c)<0)set.push(c)}
-  for(var i=set.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=set[i];set[i]=set[j];set[j]=t}
+  /* B05: tmp, not t - var t hoisted over quizStep and shadowed i18n t(). */
+  for(var i=set.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=set[i];set[i]=set[j];set[j]=tmp}
   el('dgs').textContent=(qidx+1)+' / 3';
   el('dgb').innerHTML='<div class="ins">'+t('quiz_ins')+'</div><h2>'+esc(line.en)+'</h2><div class="pills" id="qzo">'+set.map(function(x,i){return '<button class="pill" data-i="'+i+'" type="button" style="width:100%;margin:5px 0">'+esc(x)+'</button>'}).join('')+'</div>';
   say(line.en,'en-US');
