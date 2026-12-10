@@ -32,7 +32,7 @@ const FoxTrain=(()=>{
  }
  function start(m){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
-  mode=m;sub=null;idx=0;score=0;items=sample(total+4);
+  mode=m;sub=null;idx=0;score=0;total=6;items=sample(total+4);
   open();
   if(m==='methods'){menu();return}
   head(t('tr_'+m),'');
@@ -93,7 +93,7 @@ const FoxTrain=(()=>{
  /* ---- memory pairs ---- */
  function initMemory(){
   head(t('tr_memory'),'');
-  var pairs=items.slice(0,4);
+  var pairs=items.slice(0,4);total=pairs.length;/* B77 */
   var cards=[];
   pairs.forEach(function(p,i){cards.push({pair:i,txt:p.e.join(' '),lang:'en'});cards.push({pair:i,txt:P(p),lang:'ru'})});
   /* B01: tmp, не t — var t всплывал бы на всю функцию и перекрывал i18n t(). */
