@@ -9,7 +9,9 @@ const FoxPacks=(()=>{
   if(typeof PHRASES==='undefined')return;
   for(var i=0;i<PACKS.length;i++){
    var arr=window['PH_PACK'+(i+1)];
-   if(arr&&!merged[i]){
+   /* B08: strict order - never skip an unloaded pack, or PHRASES indices shift. */
+   if(!arr)break;
+   if(!merged[i]){
     merged[i]=1;
     for(var k=0;k<arr.length;k++)PHRASES.push(arr[k]);
    }
