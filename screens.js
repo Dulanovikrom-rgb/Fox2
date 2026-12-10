@@ -15,7 +15,7 @@ const FoxScreens=(()=>{
  }
  function myLevel(){
   if(typeof PHRASES==='undefined'||!PHRASES.length)return 'Pre-A1';
-  var done=Object.keys(S.learned||{}).length,lv='Pre-A1';
+  var done=(window.FoxProgress)?FoxProgress.doneCount():0,lv='Pre-A1';
   for(var i=0;i<LVL.length;i++){if(done>=Math.round(PHRASES.length*(i+1)/LVL.length*0.5))lv=LVL[i]}
   return lv;
  }
@@ -139,7 +139,7 @@ const FoxScreens=(()=>{
    +'<h3 style="margin-top:18px">'+t('app')+'</h3><div class="g2"><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button><button class="btn g" id="notifb" type="button">'+(S.notif?t('notif_on'):t('notif'))+'</button></div>';
  }
  function prof(){
-  var done=Object.keys(S.learned||{}).length;
+  var done=(window.FoxProgress&&typeof PHRASES!=='undefined')?FoxProgress.doneCount():0;
   var total=(typeof PHRASES!=='undefined')?PHRASES.length:0;
   var voc=Object.keys(S.vocab||{}).length;
   var mins=Math.round((S.secs||0)/60);

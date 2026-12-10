@@ -37,12 +37,15 @@ const FoxProgress=(()=>{
   S.pids=cur;save();
  }
  function init(){S.sr=S.sr||{};rebind();ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
+ /* B14/B39: выучено = первый верный ответ (или старая отметка learned). */
+ const isDone=i=>!!(S.learned[i]||(S.sr[i]&&S.sr[i].s>=1));
+ function doneCount(){var n=0;for(var i=0;i<PHRASES.length;i++){if(isDone(i))n++}return n}
  function lvlDone(l){
   var total=0,done=0;
   for(var i=0;i<PHRASES.length;i++){
    if(PHRASES[i].lvl!==l)continue;
    total++;
-   if(S.learned[i]||(S.sr[i]&&S.sr[i].s>=1))done++;
+   if(isDone(i))done++;
   }
   return {total:total,done:done};
  }
@@ -102,6 +105,6 @@ const FoxProgress=(()=>{
   ks(S.cyc||{}).forEach(i=>{if(PHRASES[i])ids.add(i)});
   let w=0;ids.forEach(i=>w+=PHRASES[i].e.length);return w;
  }
- return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl};
+ return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
 })();
 window.FoxProgress=FoxProgress;
