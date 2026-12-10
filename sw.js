@@ -1,6 +1,6 @@
-/* FoxSpeak — sw.js: service worker, offline app-shell + local notifications. */
+/* FoxSpeak — sw.js: service worker, network-first для кода + offline app-shell. */
 'use strict';
-const CACHE='foxspeak-v3';
+const CACHE='foxspeak-v4';
 const SHELL=[
  '.','index.html','styles.css','manifest.webmanifest','icon.svg',
  'i18n.js','content.js','cheats.js','data-extra.js','phrases.js','packs.js','state.js','audio.js','music.js','progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','record.js','retention.js','screens.js','extras.js','fox.js','icons.js','scenes.js','fox2d.js','notify.js','pwa.js','boot.js',
@@ -15,19 +15,19 @@ self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
- e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('foxspeak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET')return;
- const url=new URL(e.request.url);
- if(url.origin!==location.origin)return;
- e.respondWith(caches.match(e.request).then(hit=>{
-  if(hit)return hit;
-  return fetch(e.request).then(res=>{
-   if(res&&res.status===200){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
-   return res;
-  }).catch(()=>caches.match('index.html'));
- }));
+ const r=e.request, url=new URL(r.url);
+ if(r.method!=='GET'||url.origin!==location.origin)return;
+ const fresh=r.mode==='navigate'||/\.(js|css|html|webmanifest)$/.test(url.pathname);
+ const net=()=>(fresh?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
+  if(res.status===200){const copy=res.clone();caches.open(CACHE).then(c=>c.put(r,copy));}
+  return res;
+ });
+ e.respondWith(fresh
+  ? net().catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('index.html')))
+  : caches.match(r).then(h=>h||net()));
 });
 self.addEventListener('notificationclick',e=>{
  e.notification.close();
