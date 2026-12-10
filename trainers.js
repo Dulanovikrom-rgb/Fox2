@@ -238,7 +238,8 @@ const FoxTrain=(()=>{
   var chunks=[];
   for(var i=0;i<words.length;i+=2)chunks.push(words.slice(i,i+2).join(' '));
   var order=chunks.map(function(c,i){return i});
-  for(var i=order.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=order[i];order[i]=order[j];order[j]=t}
+  /* B03: tmp, не t - var t всплывал бы на всю функцию и перекрывал i18n t(). */
+  for(var i=order.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=order[i];order[i]=order[j];order[j]=tmp}
   var pick=[];
   el('tnb').innerHTML='<div class="ins">'+t('mx5')+'</div><div class="anbuild" id="chb"></div><div class="pills" id="chl">'+order.map(function(ci,k){return '<button class="pill" data-k="'+k+'" data-ci="'+ci+'" type="button">'+esc(chunks[ci])+'</button>'}).join('')+'</div><button class="btn big" id="chck" type="button">'+t('chk')+'</button>';
   var paint=function(){el('chb').textContent=pick.map(function(k){return chunks[+el('chl').querySelector('[data-k="'+k+'"]').getAttribute('data-ci')]}).join(' ')};
