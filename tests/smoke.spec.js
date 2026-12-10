@@ -61,7 +61,7 @@ test('карточка тренажёра открывает тренажёр и
   await page.click('nav#nav button[data-t="trn"]');
   await page.waitForTimeout(400);
   /* .trc есть и у старых игр (data-g, оверлей #tr) — целимся именно в data-t-карточку. */
-  await page.click('#app button[data-t="listen"]');
+  await page.click('#app button[data-train="listen"]');
   await expect(page.locator('#tn2.on')).toHaveCount(1);
   await page.click('#tnx');
   await expect(page.locator('#tn2.on')).toHaveCount(0);
@@ -74,7 +74,7 @@ test('тренажёр «Найди пару» открывается, карт�
   const errors = await openApp(page);
   await page.click('nav#nav button[data-t="trn"]');
   await page.waitForTimeout(400);
-  await page.click('#app button[data-t="memory"]');
+  await page.click('#app button[data-train="memory"]');
   await expect(page.locator('#tn2.on')).toHaveCount(1);
   await expect(page.locator('#tnt')).toHaveText('Найди пару');
   await expect(page.locator('#memg .memcard')).toHaveCount(8);
@@ -95,7 +95,7 @@ test('тренажёр «Анаграмма» открывается, слово
   const errors = await openApp(page);
   await page.click('nav#nav button[data-t="trn"]');
   await page.waitForTimeout(400);
-  await page.click('#app button[data-t="anagram"]');
+  await page.click('#app button[data-train="anagram"]');
   await expect(page.locator('#tn2.on')).toHaveCount(1);
   await expect(page.locator('#tnt')).toHaveText('Анаграмма');
   await expect(page.locator('#anl button')).not.toHaveCount(0);
