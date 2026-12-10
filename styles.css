@@ -178,8 +178,10 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .ach.on .ic{color:var(--or)}
 #tnb{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center;overflow-y:auto;padding:8px 0}
 .memgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.memcard{min-height:74px;padding:10px;font:700 14px/1.25 'Plus Jakarta Sans';color:var(--mut);display:flex;align-items:center;justify-content:center}
+.memcard{min-height:118px;padding:10px;font:700 14px/1.25 'Plus Jakarta Sans';color:var(--mut);display:flex;align-items:center;justify-content:center}
 .memcard span{visibility:hidden}
+/* B74: рубашка закрытой карточки */
+.memcard:not(.open):not(.done){background:url(fox_card.webp) right 10px bottom/auto 92% no-repeat,linear-gradient(90deg,transparent 10px,#D8682F 10px,#D8682F 17px,transparent 17px,transparent 24px,#D8682F 24px,#D8682F 31px,transparent 31px),#17141A;border-color:#17141A}
 .memcard.open span,.memcard.done span{visibility:visible}
 .memcard.open{color:var(--tx);border-color:var(--or)}
 .memcard.done{color:var(--ok);border-color:var(--ok);opacity:.7}
