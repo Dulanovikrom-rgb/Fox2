@@ -130,6 +130,8 @@ const DLG=[
  {who:'you',en:'Thank you. How long will it take?',ru:'Спасибо. Сколько это займёт?'}
 ]}
 ];
+/* B29: из двух диалогов с одним id оставляем новый. */
+DLG.splice(0,DLG.length,...DLG.filter((d,i)=>DLG.map(x=>x.id).lastIndexOf(d.id)===i));
 
 const SLANG=[
 {full:'want to',short:'wanna',ru:'хотеть',ex:'I wanna go home.',exru:'Я хочу домой.'},
