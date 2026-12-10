@@ -114,11 +114,6 @@ const FoxScreens=(()=>{
  function settings(){
   var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
   var diffs=[['low','d1'],['mid','d2'],['high','d3'],['auto','d4']];
-  var icons=['speaker','ear','mask','image','puzzle','tools'];
-  var mh='';
-  for(var i=0;i<6;i++){
-   mh+='<details class="glass" style="padding:14px;margin-bottom:8px"><summary style="display:flex;gap:10px;align-items:center"><span class="mh-ic">'+(window.FoxIcons?FoxIcons.icon(icons[i]):'')+'</span><span><b>'+t('mt'+(i+1))+'</b><br><span class="mut">'+t('ms'+(i+1))+'</span></span></summary><p style="margin-top:10px">'+t('mx'+(i+1))+'</p></details>';
-  }
   return '<h2>'+t('set')+'</h2>'
    +'<h3 style="margin-top:14px">'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
    +'<div class="step"><button class="pill" id="tmm" type="button" aria-label="-">−</button><b id="tmv">'+secTxt()+'</b><button class="pill" id="tmp" type="button" aria-label="+">+</button></div>'
@@ -132,7 +127,6 @@ const FoxScreens=(()=>{
    +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'<h3 style="margin-top:18px">'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
-   +'<h3 style="margin-top:18px">'+t('howto')+'</h3>'+mh
    +'<h3 style="margin-top:18px">'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
    +'<h3 style="margin-top:18px">'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
    +'<h3 style="margin-top:18px">'+t('export')+'</h3><div class="g2"><button class="btn g" id="expb" type="button">'+t('exportbase')+'</button><button class="btn g" id="expv" type="button">'+t('exportvoc')+'</button></div><button class="btn g" id="expj" type="button" style="width:100%;margin-top:8px">'+t('exportjson')+'</button>'
