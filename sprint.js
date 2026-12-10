@@ -68,7 +68,7 @@ const FoxSprint=(()=>{
  window.addEventListener('pagehide',flush);
 
  function close(){
-  stopTimer();stopRec();stopHint();
+  stopTimer();stopRec();stopHint();el('sh').classList.remove('on');
   if(window.FoxMusic)FoxMusic.resume();
   show(false);
   flush();mark=0;
