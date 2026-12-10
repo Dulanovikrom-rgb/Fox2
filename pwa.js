@@ -31,7 +31,7 @@ const FoxPWA=(()=>{
   if(schedTimer){clearTimeout(schedTimer);schedTimer=null}
   if(!S.notif||!('Notification' in window)||Notification.permission!=='granted')return;
   var parts=String(S.remindAt||'19:00').split(':');
-  var h=parseInt(parts[0],10)||19,m=parseInt(parts[1],10)||0;
+  var h=parseInt(parts[0],10);if(isNaN(h))h=19;/* B41 */var m=parseInt(parts[1],10)||0;
   var now=new Date(),target=new Date(now);target.setHours(h,m,0,0);
   var fire=function(){
    if((S.today||0)>0)return;
