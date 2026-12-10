@@ -139,7 +139,7 @@ const FoxIcons=(()=>{
  function inject(){
   if(injected)return;injected=true;
   var d=document.createElement('div');
-  d.style.display='none';d.setAttribute('aria-hidden','true');
+  /* B28: display:none в Safari гасит значки с фильтром. */d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.setAttribute('aria-hidden','true');
   d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg"><defs><filter id="wc-rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs>'+Object.keys(S).map(function(k){return '<symbol id="i-'+k+'" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#wc-rough)">'+S[k]+'</g></symbol>'}).join('')+'</svg>';
   document.body.appendChild(d);
  }

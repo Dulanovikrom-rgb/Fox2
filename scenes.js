@@ -88,7 +88,7 @@ const FoxScenes=(()=>{
  function inject(){
   if(injected)return;injected=true;
   var d=document.createElement('div');
-  d.style.display='none';d.setAttribute('aria-hidden','true');
+  d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.setAttribute('aria-hidden','true');
   d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg"><defs><filter id="wc-edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter><filter id="wc-grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer><feComposite operator="over" in2="SourceGraphic"/></filter></defs></svg>';
   document.body.appendChild(d);
  }
