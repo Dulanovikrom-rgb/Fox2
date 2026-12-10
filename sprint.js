@@ -95,7 +95,7 @@ const FoxSprint=(()=>{
   }
   last=p.i;cur=PHRASES[p.i];kind=p.k;
   bank=bankFor(cur);
-  limit=S.timer||12;
+  limit=S.timer==null?12:S.timer;
   render();
   if(limit>0)startTimer();
  }
