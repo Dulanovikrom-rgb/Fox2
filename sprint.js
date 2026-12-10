@@ -90,7 +90,7 @@ const FoxSprint=(()=>{
   stopTimer();stopRec();stopHint();hintUsed=false;picked=[];
   var p=FoxProgress.pick(last,false);
   if(!p){
-   if(window.FoxPacks&&FoxPacks.pending()){FoxPacks.ensureNext().then(function(){next()});return}
+   if(window.FoxPacks&&FoxPacks.pending()){/* B38: пак не добавил фраз - не крутимся по кругу. */var n0=PHRASES.length;FoxPacks.ensureNext().then(function(){if(!mark)return;if(PHRASES.length>n0)next();else{FoxAudio.toast(t('emptybase'));close()}});return}
    FoxAudio.toast(t('udone'));confetti();close();return
   }
   last=p.i;cur=PHRASES[p.i];kind=p.k;
