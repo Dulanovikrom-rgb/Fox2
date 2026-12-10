@@ -23,7 +23,7 @@ BUGS.md — Мастер-план исправлений FoxSpeak (V5 ABSOLUTE F
  [x] B07 (C, G, P) «Сегодня» считается по UTC, а не по локальному времени (state.js:12). - fixed 2026-12-10: local date instead of UTC.
 ЭТАП 2. Прогресс, паки, офлайн
  [x] B08 (C) Если phrases-pack1.js не загрузился, прогресс привязывается к неправильным фразам (packs.js). - fixed 2026-12-10: merge stops at first missing pack, indices stay stable.
- B09 (G, P) Ошибка загрузки пака глотается молча, нет повтора (packs.js).
+ [x] B09 (G, P) Ошибка загрузки пака глотается молча, нет повтора (packs.js). - fixed 2026-12-10: 3 retries with backoff, console.warn, loading cache reset.
  B10 (C, G, P) Без сети отдаётся index.html вместо нужного файла (sw.js).
  B11 (C) Обновления не доходят, пока вручную не поднять номер кэша (sw.js).
  B12 (C, G) Прогресс привязан к позиции фразы, а не к её ID. Нужен перенос старого прогресса (progress.js).
