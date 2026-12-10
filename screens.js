@@ -14,10 +14,8 @@ const FoxScreens=(()=>{
   return '<div class="row" style="gap:6px;align-items:flex-end;height:56px">'+out.join('')+'</div>';
  }
  function myLevel(){
-  if(typeof PHRASES==='undefined'||!PHRASES.length)return 'Pre-A1';
-  var done=(window.FoxProgress)?FoxProgress.doneCount():0,lv='Pre-A1';
-  for(var i=0;i<LVL.length;i++){if(done>=Math.round(PHRASES.length*(i+1)/LVL.length*0.5))lv=LVL[i]}
-  return lv;
+  if(typeof PHRASES==='undefined'||!PHRASES.length||!window.FoxProgress)return 'Pre-A1';
+  return FoxProgress.curLvl();
  }
  function nav(){
   var n=el('nav');if(!n)return;
