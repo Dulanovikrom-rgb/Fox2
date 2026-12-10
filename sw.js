@@ -1,6 +1,6 @@
 /* FoxSpeak — sw.js: service worker, offline app-shell + local notifications. */
 'use strict';
-const CACHE='foxspeak-v2';
+const CACHE='foxspeak-v3';
 const SHELL=[
  '.','index.html','styles.css','manifest.webmanifest','icon.svg',
  'i18n.js','content.js','cheats.js','data-extra.js','phrases.js','packs.js','state.js','audio.js','music.js','progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','record.js','retention.js','screens.js','extras.js','fox.js','icons.js','scenes.js','fox2d.js','notify.js','pwa.js','boot.js',
