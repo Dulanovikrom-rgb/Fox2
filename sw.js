@@ -26,7 +26,12 @@ self.addEventListener('fetch',e=>{
   return res;
  });
  e.respondWith(fresh
-  ? net().catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('index.html')))
+  ? net().catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>{
+     if(h)return h;
+     /* B10: index.html only for navigation - never feed HTML to a js/css request. */
+     if(r.mode==='navigate')return caches.match('index.html').then(x=>x||Response.error());
+     return Response.error();
+    }))
   : caches.match(r).then(h=>h||net()));
 });
 self.addEventListener('notificationclick',e=>{
