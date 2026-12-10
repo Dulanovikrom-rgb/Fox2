@@ -19,7 +19,7 @@ BUGS.md — Мастер-план исправлений FoxSpeak (V5 ABSOLUTE F
  [x] B03 (C) Методика «По кусочкам» не работает (mChunks). - fixed 2026-12-10: shuffle var t shadowed i18n t() (hoisting), renamed to tmp; 13 passed.
  [x] B04 (C) Методика «Собери фразу» не работает (mBuild). - fixed 2026-12-10, 13 passed.
  B05 (C) Квиз после диалога не доигрывается (dialogplay.js).
- B06 (C, G, P) Запуск не ждёт сохранённые данные: после перезапуска сбрасывает на русский и 0/60 (boot.js).
+ [x] B06 (C, G, P) Запуск не ждёт сохранённые данные: после перезапуска сбрасывает на русский и 0/60 (boot.js). - already fixed (B50 await FoxState.init before render), tests green.
  B07 (C, G, P) «Сегодня» считается по UTC, а не по локальному времени (state.js:12).
 ЭТАП 2. Прогресс, паки, офлайн
  B08 (C) Если phrases-pack1.js не загрузился, прогресс привязывается к неправильным фразам (packs.js).
