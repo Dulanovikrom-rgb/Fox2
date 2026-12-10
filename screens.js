@@ -191,8 +191,10 @@ const FoxScreens=(()=>{
   var nb=el('notifb');if(nb)nb.onclick=function(){if(window.FoxPWA)FoxPWA.askNotif()};
   if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();
  }
+ var shown='';
  function render(){
   var a=el('app');if(!a)return;
+  var key=tab+'|'+mtab+'|'+lvOpen,same=key===shown,y=a.scrollTop;shown=key;
   var paint=function(){
    var html='';
    if(tab==='home')html=home();
@@ -200,11 +202,11 @@ const FoxScreens=(()=>{
    else if(tab==='trn')html=trn();
    else if(tab==='set')html=settings();
    else html=prof();
-   a.innerHTML=html;a.scrollTop=0;nav();bind();
+   a.innerHTML=html;a.scrollTop=same?y:0;nav();bind();
    if(tab==='home'&&window.Fox2D)Fox2D.mount();
    if(tab==='home'&&window.FoxChar&&FoxChar.greet)FoxChar.greet();
   };
-  if(document.startViewTransition){try{document.startViewTransition(paint);return}catch(e){}}
+  if(!same&&document.startViewTransition){try{document.startViewTransition(paint);return}catch(e){}}
   paint();
  }
  return{render:render,setNav:setNav,rank:rank};
