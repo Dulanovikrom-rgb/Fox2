@@ -26,7 +26,7 @@ BUGS.md — Мастер-план исправлений FoxSpeak (V5 ABSOLUTE F
  [x] B09 (G, P) Ошибка загрузки пака глотается молча, нет повтора (packs.js). - fixed 2026-12-10: 3 retries with backoff, console.warn, loading cache reset.
  [x] B10 (C, G, P) Без сети отдаётся index.html вместо нужного файла (sw.js). - fixed 2026-12-10: index.html fallback only for navigate mode.
  B11 (C) Обновления не доходят, пока вручную не поднять номер кэша (sw.js).
- B12 (C, G) Прогресс привязан к позиции фразы, а не к её ID. Нужен перенос старого прогресса (progress.js).
+ [x] B12 (C, G) Прогресс привязан к позиции фразы, а не к её ID. Нужен перенос старого прогресса (progress.js). - fixed 2026-12-10: progress keys rebound by phrase id, backup in S.bak12.
  B13 (C) Слова спринта идут в статистику только при выходе крестиком (sprint.js).
  B14 (G) Два учёта прогресса: S.learned и S.sr (progress.js).
  B15 (G) Нет миграций схемы IndexedDB (state.js).
