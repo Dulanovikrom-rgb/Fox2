@@ -36,9 +36,9 @@ const FoxScreens=(()=>{
    +'<div class="hbar">'
    +'<div class="hrow sp home-stats">'
    +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+t('streak')+'</span></div>'
-   +'<div class="chip goalwrap">'+((window.FoxRetention)?FoxRetention.ring(FoxRetention.goalPct(),40):'')+'<span><b>'+(S.today||0)+'</b>/'+((window.FoxRetention)?FoxRetention.goal():60)+'</span></div>'
    +'</div>'
    +'<div class="hrow"><button class="btn g" id="hrep" type="button">'+(due?t('rep').replace('{n}',due):t('repz'))+'</button></div>'
+   +'<div class="gline"><span><b>'+(S.today||0)+'</b>/'+((window.FoxRetention)?FoxRetention.goal():60)+'</span><div class="bar"><i style="width:'+Math.min(100,(window.FoxRetention)?FoxRetention.goalPct():0)+'%"></i></div></div>'
    +'<button class="btn hgo" id="hgo" type="button">'+((N[S.lang]||N.ru)[3])+'</button>'
    +'</div></div>';
  }

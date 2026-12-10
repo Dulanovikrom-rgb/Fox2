@@ -193,3 +193,7 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 @keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 #fox2d,.fox-full{view-transition-name:fox}
+
+/* B26 */
+.gline{display:flex;align-items:center;gap:10px;font-size:14px}
+.gline .bar{flex:1}
