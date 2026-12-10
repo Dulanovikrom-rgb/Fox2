@@ -259,13 +259,12 @@ const FoxTrain=(()=>{
  }
  function mBuild(p){
   var target=p.e.slice();
-  var swap={I:'You',You:'I',He:'She',She:'He',We:'They',They:'We',am:'are',are:'am',is:'are',do:'does',does:'do'};
-  var changed=false;
-  for(var i=0;i<target.length;i++){
-   var w=target[i].replace(/[^a-zA-Z']/g,'');
-   if(swap[w]){target[i]=target[i].replace(w,swap[w]);changed=true;break}
-  }
-  /* B04: no-op self-assignment removed. */
+  /* B25: меняем только подлежащее вместе с глаголом, чтобы ответ был грамотным. */
+  var s0=target[0],s1=target[1]||'',r=null;
+  if(s0==='I')r=s1==='am'?['You','are']:s1==='was'?['You','were']:['You'];
+  else if(s0==='You')r=s1==='are'?['I','am']:s1==='were'?['I','was']:['I'];
+  else{var sw={He:'She',She:'He',We:'They',They:'We'};if(sw[s0])r=[sw[s0]]}
+  if(r)for(var i=0;i<r.length;i++)target[i]=r[i];
   var bank=target.concat(['is','am','are','do']);
   /* B04: tmp, not t - var t hoisted over the whole function and shadowed i18n t(). */
   for(var i=bank.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=bank[i];bank[i]=bank[j];bank[j]=tmp}
