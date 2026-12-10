@@ -33,7 +33,7 @@ const FoxSprint=(()=>{
 
  function open(){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
-  words=0;started=Date.now();last=-1;
+  words=0;started=Date.now();last=-1;mark=started;flushed=0;
   S.amode=S.amode||'w';
   show(true);
   el('amw').textContent=t('amw');
@@ -51,15 +51,27 @@ const FoxSprint=(()=>{
   next();
  }
 
+ /* B13: слова и время пишутся по ходу спринта, а не только при выходе крестиком. */
+ let mark=0,flushed=0;
+ function flush(){
+  if(!mark)return;
+  var secs=Math.round((Date.now()-mark)/1000);mark=Date.now();
+  var add=words-flushed;flushed=words;
+  S.secs=(S.secs||0)+secs;S.words=(S.words||0)+add;
+  S.today=(S.today||0)+add;
+  S.days=S.days||{};S.days[today()]=S.today;
+  save();
+ }
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden)flush();else if(mark)mark=Date.now();
+ });
+ window.addEventListener('pagehide',flush);
+
  function close(){
   stopTimer();stopRec();stopHint();
   if(window.FoxMusic)FoxMusic.resume();
   show(false);
-  var secs=Math.round((Date.now()-started)/1000);
-  S.secs=(S.secs||0)+secs;S.words=(S.words||0)+words;
-  S.today=(S.today||0)+words;
-  S.days=S.days||{};S.days[today()]=S.today;
-  save();
+  flush();mark=0;
   if(window.FoxRetention)FoxRetention.check();
   if(window.FoxScreens)FoxScreens.render();
   if(words>0&&window.FoxChar&&FoxChar.react)FoxChar.react('win',words);
@@ -161,7 +173,7 @@ const FoxSprint=(()=>{
   hist(1);
   FoxProgress.ok(last,kind,hintUsed);
   words+=cur.e.length;
-  save();
+  flush();
   hap(30);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
   el('cd').classList.add('f');
