@@ -202,3 +202,11 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .step{display:flex;align-items:center;justify-content:center;gap:22px}
 .step b{min-width:84px;text-align:center;font-size:28px}
 .step .pill{width:56px;height:56px;padding:0;font-size:28px;touch-action:manipulation}
+
+/* B68, B53 */
+.setc{padding:16px;margin-bottom:12px}
+.setc h3{margin:0 0 10px}
+.setc>.btn,.setc>.g2+.btn{width:100%;margin-top:8px}
+.slab{display:flex;justify-content:space-between;margin-top:14px}
+.slab b{color:var(--tx)}
+.setc input[type=range]{height:36px;margin:2px 0}

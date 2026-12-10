@@ -111,26 +111,29 @@ const FoxScreens=(()=>{
  function stepSec(d){
   var v=secNow()||31;v=Math.max(5,Math.min(31,v+d));S.timer=v>30?0:v;save();el('tmv').textContent=secTxt();
  }
+ function x(v){return (+v).toFixed(1)+'×'}
+ function pc(v){return Math.round(v*100)+'%'}
  function settings(){
   var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
   var diffs=[['low','d1'],['mid','d2'],['high','d3'],['auto','d4']];
   return '<h2>'+t('set')+'</h2>'
-   +'<h3 style="margin-top:14px">'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
+   +'<div class="glass setc"><h3>'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
    +'<div class="step"><button class="pill" id="tmm" type="button" aria-label="-">−</button><b id="tmv">'+secTxt()+'</b><button class="pill" id="tmp" type="button" aria-label="+">+</button></div>'
    +'<p class="mut" style="margin-top:12px">'+t('dtx')+'</p>'
    +'<div class="g2">'+diffs.map(function(d){return '<button class="pill'+(S.diff===d[0]?' sel':'')+'" data-diff="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
-   +'<h3 style="margin-top:18px">'+t('voice')+'</h3>'
+   +'</div><div class="glass setc"><h3>'+t('voice')+'</h3>'
    +'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
-   +'<label class="mut" for="rr">'+t('sp')+'</label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
-   +'<label class="mut" for="pp">'+t('pt')+'</label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
-   +'<label class="mut" for="vv">'+t('vl')+'</label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol==null?1:S.vol)+'">'
+   +'<label class="mut slab" for="rr"><span>'+t('sp')+'</span><b id="rrv">'+x(S.rate||1)+'</b></label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
+   +'<label class="mut slab" for="pp"><span>'+t('pt')+'</span><b id="ppv">'+x(S.pitch||1)+'</b></label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
+   +'<label class="mut slab" for="vv"><span>'+t('vl')+'</span><b id="vvv">'+pc(S.vol==null?1:S.vol)+'</b></label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol==null?1:S.vol)+'">'
    +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
-   +'<h3 style="margin-top:18px">'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
+   +'</div><div class="glass setc"><h3>'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
-   +'<h3 style="margin-top:18px">'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
-   +'<h3 style="margin-top:18px">'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
-   +'<h3 style="margin-top:18px">'+t('export')+'</h3><div class="g2"><button class="btn g" id="expb" type="button">'+t('exportbase')+'</button><button class="btn g" id="expv" type="button">'+t('exportvoc')+'</button></div><button class="btn g" id="expj" type="button" style="width:100%;margin-top:8px">'+t('exportjson')+'</button>'
-   +'<h3 style="margin-top:18px">'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>';
+   +'</div><div class="glass setc"><h3>'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
+   +'</div><div class="glass setc"><h3>'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
+   +'</div><div class="glass setc"><h3>'+t('export')+'</h3><div class="g2"><button class="btn g" id="expb" type="button">'+t('exportbase')+'</button><button class="btn g" id="expv" type="button">'+t('exportvoc')+'</button></div><button class="btn g" id="expj" type="button" style="width:100%;margin-top:8px">'+t('exportjson')+'</button>'
+   +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
+   +'</div>';
  }
  function prof(){
   var done=(window.FoxProgress&&typeof PHRASES!=='undefined')?FoxProgress.doneCount():0;
@@ -174,9 +177,9 @@ const FoxScreens=(()=>{
   var tq=el('tmp');if(tq)tq.onclick=function(){stepSec(1)};
   document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));render()}});
   var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();render()};
-  var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;save()};
-  var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;save()};
-  var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;save()};
+  var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;el('rrv').textContent=x(rr.value);save()};
+  var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;el('ppv').textContent=x(pp.value);save()};
+  var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;el('vvv').textContent=pc(vv.value);save()};
   var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
   var ic=el('icsb');if(ic)ic.onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
