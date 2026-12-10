@@ -1,6 +1,7 @@
 /* FoxSpeak — sw.js: service worker, network-first для кода + offline app-shell. */
 'use strict';
-const CACHE='foxspeak-v4';
+const BASE='foxspeak-';
+let CACHE=BASE+'v4';
 const SHELL=[
  '.','index.html','styles.css','manifest.webmanifest','icon.svg',
  'i18n.js','content.js','cheats.js','data-extra.js','phrases.js','packs.js','state.js','audio.js','music.js','progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','record.js','retention.js','screens.js','extras.js','fox.js','icons.js','scenes.js','fox2d.js','notify.js','pwa.js','boot.js',
@@ -11,8 +12,15 @@ const SHELL=[
  'phrases-pack1.js','phrases-pack2.js',
  'fox_full.webp','fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
 ];
+/* B11: cache version derived from server fingerprint - no manual bump on each deploy. */
+function stamp(){
+ return fetch('index.html',{cache:'no-store'}).then(r=>{
+  const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
+  return tag?BASE+'h'+tag.replace(/[^a-zA-Z0-9]/g,'').slice(-24):BASE+'v4';
+ }).catch(()=>BASE+'v4');
+}
 self.addEventListener('install',e=>{
- e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));
+ e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('foxspeak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
