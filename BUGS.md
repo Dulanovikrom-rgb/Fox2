@@ -24,7 +24,7 @@ BUGS.md — Мастер-план исправлений FoxSpeak (V5 ABSOLUTE F
 ЭТАП 2. Прогресс, паки, офлайн
  [x] B08 (C) Если phrases-pack1.js не загрузился, прогресс привязывается к неправильным фразам (packs.js). - fixed 2026-12-10: merge stops at first missing pack, indices stay stable.
  [x] B09 (G, P) Ошибка загрузки пака глотается молча, нет повтора (packs.js). - fixed 2026-12-10: 3 retries with backoff, console.warn, loading cache reset.
- B10 (C, G, P) Без сети отдаётся index.html вместо нужного файла (sw.js).
+ [x] B10 (C, G, P) Без сети отдаётся index.html вместо нужного файла (sw.js). - fixed 2026-12-10: index.html fallback only for navigate mode.
  B11 (C) Обновления не доходят, пока вручную не поднять номер кэша (sw.js).
  B12 (C, G) Прогресс привязан к позиции фразы, а не к её ID. Нужен перенос старого прогресса (progress.js).
  B13 (C) Слова спринта идут в статистику только при выходе крестиком (sprint.js).
