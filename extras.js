@@ -88,7 +88,7 @@ const FoxExtras=(()=>{
    if(c){el('vi2').value=c;return}
   }catch(e){}
   var pair='en|'+(S.lang==='ru'?'ru':S.lang);
-  var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(en)+'&langpair='+encodeURIComponent(pair)+'&de=foxspeak@example.com';
+  var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(en)+'&langpair='+encodeURIComponent(pair);
   FoxAudio.toast('...');
   fetch(url).then(function(r){return r.json()}).then(function(j){
    var v=j&&j.responseData&&j.responseData.translatedText;
