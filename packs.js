@@ -21,12 +21,28 @@ const FoxPacks=(()=>{
   merge();
   if(merged[i])return Promise.resolve();
   if(loading[i])return loading[i];
+  /* B09: retry failed pack (3 attempts, backoff), warn, reset cache so later calls can retry. */
   loading[i]=new Promise(function(res){
-   var s=document.createElement('script');
-   s.src=PACKS[i];
-   s.onload=function(){merge();res()};
-   s.onerror=function(){res()};
-   document.body.appendChild(s);
+   var attempt=0;
+   function tryLoad(){
+    attempt++;
+    var s=document.createElement('script');
+    s.src=PACKS[i]+(attempt>1?('?r='+attempt):'');
+    s.onload=function(){merge();res()};
+    s.onerror=function(){
+     s.remove();
+     if(attempt<3){
+      console.warn('[packs] load failed:',PACKS[i],'retry',attempt);
+      setTimeout(tryLoad,600*attempt);
+     }else{
+      console.warn('[packs] pack unavailable:',PACKS[i]);
+      delete loading[i];
+      res();
+     }
+    };
+    document.body.appendChild(s);
+   }
+   tryLoad();
   });
   return loading[i];
  }
