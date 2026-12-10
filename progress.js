@@ -10,7 +10,33 @@ const FoxProgress=(()=>{
   if(s>=2)base=Math.round(base*((e.e==null?2.5:e.e)/2.5));
   return Math.min(base,60*864e5);
  }
- function init(){S.sr=S.sr||{};ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
+ /* B12: rebind stored progress by phrase id, not raw array position. Old data kept in S.bak12. */
+ function rebind(){
+  if(typeof PHRASES==='undefined'||!PHRASES.length)return;
+  var cur=PHRASES.map(function(p){return p.id});
+  var old=S.pids;
+  if(old&&old.length){
+   var pos={};
+   cur.forEach(function(id,i){if(id!=null&&pos[id]===undefined)pos[id]=i});
+   var shift=false;
+   for(var i=0;i<old.length;i++){
+    if(old[i]!=null&&pos[old[i]]!==undefined&&pos[old[i]]!==i){shift=true;break}
+   }
+   if(shift){
+    S.bak12={learned:S.learned,cyc:S.cyc,sr:S.sr,pids:old};
+    ['learned','cyc','sr'].forEach(function(fld){
+     var src=S[fld]||{},dst={};
+     Object.keys(src).forEach(function(k){
+      var id=old[+k],t=(id!=null&&pos[id]!==undefined)?pos[id]:+k;
+      dst[t]=src[k];
+     });
+     S[fld]=dst;
+    });
+   }
+  }
+  S.pids=cur;save();
+ }
+ function init(){S.sr=S.sr||{};rebind();ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
  function lvlDone(l){
   var total=0,done=0;
   for(var i=0;i<PHRASES.length;i++){
