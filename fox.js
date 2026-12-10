@@ -126,13 +126,12 @@ const FoxChar=(()=>{
     setTimeout(function(){
      if(window.Fox2D&&Fox2D.active()){
       Fox2D.greet();
-      bubble(Fox2D.GREETING,5000);
      }else{
       var st=state();
       speak(pick(st.k).replace('{n}',String(st.n)));
      }
      var due=(window.FoxProgress)?FoxProgress.dueWords():0;
-     if(due>0)setTimeout(function(){bubble(t('rep').replace('{n}',due),7000)},5200);
+     /* B27: приветствие и дубль «Повторить» слева убраны. */
     },400);
    }
   }catch(e){}
