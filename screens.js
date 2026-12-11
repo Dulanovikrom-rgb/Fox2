@@ -43,6 +43,8 @@ const FoxScreens=(()=>{
  }
  function mat(){
   var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv'],['sl','sl']];
+  /* B62: живая речь с уровня A2 */
+  if(['Pre-A1','A0','A1'].indexOf(myLevel())>=0){tabs.pop();if(mtab==='sl')mtab='k1'}
   var head='<div class="tabs">'+tabs.map(function(x){
    return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>';
   }).join('')+'</div>';
