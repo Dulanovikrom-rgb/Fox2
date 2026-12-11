@@ -201,6 +201,7 @@ const FoxScreens=(()=>{
    else if(tab==='set')html=settings();
    else html=prof();
    a.innerHTML=html;a.scrollTop=same?y:0;nav();bind();
+   var pi2=el('pwaInstall'),ac=el('appc');if(pi2&&ac&&window.FoxPWA&&FoxPWA.canInstall&&FoxPWA.canInstall()){pi2.style.display='';ac.style.display=''}
    if(tab==='home'&&window.Fox2D)Fox2D.mount();
    if(tab==='home'&&window.FoxChar&&FoxChar.greet)FoxChar.greet();
   };

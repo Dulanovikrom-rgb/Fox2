@@ -11,6 +11,7 @@ const FoxPWA=(()=>{
   window.addEventListener('beforeinstallprompt',function(e){
    e.preventDefault();deferred=e;
    var b=document.getElementById('pwaInstall');if(b)b.style.display='';
+   var c=document.getElementById('appc');if(c)c.style.display='';
   });
   window.addEventListener('appinstalled',function(){deferred=null;var b=document.getElementById('pwaInstall');if(b)b.style.display='none'});
   schedule();
@@ -48,6 +49,6 @@ const FoxPWA=(()=>{
   if(reg&&reg.showNotification){reg.showNotification('FoxSpeak',{body:body,icon:'icon.svg',tag:'fox-reminder'})}
   else if(Notification.permission==='granted'){new Notification('FoxSpeak',{body:body})}
  }
- return{init:init,install:install,askNotif:askNotif,schedule:schedule};
+ return{init:init,install:install,canInstall:function(){return !!deferred},askNotif:askNotif,schedule:schedule};
 })();
 window.FoxPWA=FoxPWA;
