@@ -77,6 +77,7 @@ v2:"Выучено|Өйрәнелде|O‘rganildi|Омӯхта шуд|Үйре�
 v3:"Моя база|Минем база|Mening bazam|Захираи ман|Менің қорым|Менин базам|Kayıtlarım|Meniň gaznam",
 va:"+ Добавить слова|+ Сүз өстәргә|+ So‘z qo‘shish|+ Илова кардани калима|+ Сөз қосу|+ Сөз кошуу|+ Kelime ekle|+ Söz goş",
 vadd:"Добавить|Өстәргә|Qo‘shish|Илова кардан|Қосу|Кошуу|Ekle|Goş",
+vwarn:"Auto: слово уходит в сторонний сервис перевода MyMemory.|Auto: сүз читтәге MyMemory тәрҗемә сервисына җибәрелә.|Auto: so‘z tashqi MyMemory tarjima xizmatiga yuboriladi.|Auto: калима ба хидмати беруни тарҷумаи MyMemory фиристода мешавад.|Auto: сөз бөгде MyMemory аударма қызметіне жіберіледі.|Auto: сөз сырткы MyMemory котормо кызматына жөнөтүлөт.|Auto: kelime harici MyMemory çeviri servisine gönderilir.|Auto: söz daşarky MyMemory terjime hyzmatyna iberilýär.",
 ven:"Слово (EN)|Сүз (EN)|So‘z (EN)|Калима (EN)|Сөз (EN)|Сөз (EN)|Kelime (EN)|Söz (EN)",
 vtr:"Перевод|Тәрҗемә|Tarjima|Тарҷума|Аударма|Котормо|Çeviri|Terjime",
 a1:"Усилить повтор|Кабатлауны көчәйтү|Takrorni kuchaytirish|Такрорро қавӣ кардан|Қайталауды күшейту|Кайталоону күчөтүү|Tekrarı güçlendir|Gaýtalamagy güýçlendir",

@@ -46,7 +46,8 @@ const FoxExtras=(()=>{
    +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+keys(x[0]).length+')</button>'}).join('')+'</div>'
    +'<table>'+(rows||'')+'</table>'
    +'<div class="row" style="gap:8px;margin-top:12px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
-   +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn g" style="flex:1" id="vauto" type="button">Auto</button><button class="btn" style="flex:1" id="vadd" type="button">'+t('vadd')+'</button></div>';
+   +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn g" style="flex:1" id="vauto" type="button">Auto</button><button class="btn" style="flex:1" id="vadd" type="button">'+t('vadd')+'</button></div>'
+   +'<p class="mut" style="margin-top:8px;font-size:12px">'+t('vwarn')+'</p>';
   el('vx').onclick=function(){el('vm').classList.remove('on')};
   box.querySelectorAll('[data-vt]').forEach(function(b){
    b.onclick=function(){vtab=b.getAttribute('data-vt');paintVoc()};
