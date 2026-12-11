@@ -92,9 +92,13 @@ function extraCount(){
  if(rate>=0.5)return 3;
  return 2;
 }
+/* B84: число лишних слов по уровню фразы; несуществующие формы не показываем. */
+const FAKE=['letted','mays','sended','shoulds','cannots','cans','musts','buyed','costed','forgeted','goed','hurted','importanter','losed','more bad','more big','more good','more tall','problemed','probleming','taked','writed'];
+const BYLVL={'Pre-A1':2,'A0':2,'A1':3,'A2':4,'B1':5,'B2':5};
+function real(w){return FAKE.indexOf(String(w).toLowerCase())<0}
 function bankFor(p){
- var base=p.e.concat(p.d);
- var n=extraCount();
+ var n=(!S.diff||S.diff==='auto')?(BYLVL[p.lvl]||3):extraCount();
+ var add=shuffle((p.d||[]).filter(real)).slice(0,n);
  var pool=[];
  for(var i=0;i<PHRASES.length;i++){
   var q=PHRASES[i];
@@ -102,12 +106,11 @@ function bankFor(p){
   for(var j=0;j<q.d.length;j++){pool.push(q.d[j])}
  }
  pool=shuffle(pool);
- var add=[];
  for(var k=0;k<pool.length&&add.length<n;k++){
   var w=pool[k];
-  if(base.indexOf(w)<0&&add.indexOf(w)<0)add.push(w);
+  if(real(w)&&p.e.indexOf(w)<0&&add.indexOf(w)<0)add.push(w);
  }
- return shuffle(base.concat(add));
+ return shuffle(p.e.concat(add));
 }
 function norm(w){return String(w).toLowerCase().replace(/[^a-z0-9']/g,'')}
 function isCorrect(p,picked){
