@@ -48,7 +48,8 @@ const FoxScreens=(()=>{
   }).join('')+'</div>';
   var body='';
   if(mtab==='k1'){
-   var rows=PR.map(function(p){return CO.map(function(c){return '<button class="pill" data-say="'+esc(cf(p,c))+'" type="button">'+esc(cf(p,c))+'</button>'}).join('')}).join('');
+   /* B25: у каждого местоимения только своя форма */
+   var rows=PR.map(function(p,i){var s=cf(p.charAt(0).toUpperCase()+p.slice(1),CO[i]);return '<button class="pill" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}).join('');
    var rows2=(typeof PR2!=='undefined')?PR2.map(function(p){return CO2.map(function(c){var s=cf2(p,c);return '<button class="pill" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}).join('')}).join(''):'';
    body='<h2>'+t('k1')+'</h2><p class="mut">'+t('k1p')+'</p><div class="pills">'+rows+rows2+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
   }else if(mtab==='k2'){
