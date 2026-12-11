@@ -220,3 +220,7 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 /* B63 */
 .modal .tabs{flex-wrap:wrap;overflow:visible;margin-right:0;justify-content:center}
 .modal .tabs .pill{padding:9px 12px;font-size:14px}
+/* B61: карточки букв в 3 колонки */
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kb .pill{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:12px 4px;font-size:14px;border-radius:16px}
+.kb .pill .ic{width:15px;height:15px;flex:none}
