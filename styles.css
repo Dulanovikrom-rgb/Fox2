@@ -118,7 +118,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-of
 @keyframes gop{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .fox-full{position:absolute;right:-4px;bottom:150px;height:62%;z-index:1;cursor:pointer}
 .fox-full img{height:100%;width:auto;display:block;transform-origin:50% 100%;animation:fbreath 4s ease-in-out infinite;pointer-events:none}
-.fox-mouth{position:absolute;left:74%;top:19%;width:15%;transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible}
+/* B59: лис покачивается, пока говорит */
+#fximg.talk{animation:foxtalk .9s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes foxtalk{0%,100%{rotate:0deg;translate:0 0}25%{rotate:-1.2deg;translate:0 -3px}75%{rotate:1.2deg;translate:0 -2px}}
+@media (prefers-reduced-motion:reduce){#fximg.talk{animation:none}}
 @keyframes fbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
 .fox-full.talk{animation:glow .9s ease-in-out infinite}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 8px var(--or))}50%{filter:drop-shadow(0 0 22px var(--or))}}
