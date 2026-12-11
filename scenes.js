@@ -92,7 +92,6 @@ const FoxScenes=(()=>{
   d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg"><defs><filter id="wc-edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter><filter id="wc-grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer><feComposite operator="over" in2="SourceGraphic"/></filter></defs></svg>';
   document.body.appendChild(d);
  }
- function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
  function pick(p){
   var en=p.e.join(' '),ru=p.ru||'';
   for(var i=0;i<KW.length;i++){if(KW[i][0].test(en)||KW[i][0].test(ru))return [KW[i][1],KW[i][2]]}
@@ -102,22 +101,10 @@ const FoxScenes=(()=>{
  function forPhrase(p){
   if(!p)return '';
   var sel=pick(p),motif=sel[0],pal=PAL[sel[1]]||PAL.warm;
-  var r=rnd((p.id||1)*7919+13);
-  var blobs='';
-  for(var i=0;i<3;i++){
-   var cx=40+r()*160,cy=35+r()*90,rx=34+r()*40,ry=24+r()*30;
-   blobs+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="'+pal[i]+'" opacity="'+(0.30-i*0.07).toFixed(2)+'" filter="url(#wc-edge)"/>';
-  }
-  var drops='';
-  for(var k=0;k<5;k++){
-   drops+='<circle cx="'+(10+r()*220).toFixed(1)+'" cy="'+(8+r()*144).toFixed(1)+'" r="'+(1+r()*2.4).toFixed(1)+'" fill="'+pal[k%3]+'" opacity=".35"/>';
-  }
   return '<svg class="scene-svg" viewBox="0 0 240 160" role="img" aria-label="scene">'
    +'<rect width="240" height="160" rx="14" fill="var(--surface)"/>'
-   +'<rect width="240" height="160" rx="14" fill="var(--surface)" filter="url(#wc-grain)" opacity=".5"/>'
-   +blobs+drops
+   +'<circle cx="120" cy="80" r="66" fill="'+pal[0]+'" opacity=".14"/>'
    +'<g color="'+pal[0]+'"><use href="#i-'+(window.FoxIcons&&FoxIcons.has(motif)?motif:'chat')+'" x="76" y="36" width="88" height="88"/></g>'
-   +'<path d="M14 146c30-6 60 6 90 0s60 6 122 0" stroke="'+pal[1]+'" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>'
    +'</svg>';
  }
  return{inject:inject,forPhrase:forPhrase};
