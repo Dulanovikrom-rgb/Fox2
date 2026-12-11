@@ -2,6 +2,8 @@
 'use strict';
 var PHRASES=[].concat(
  typeof PH_BE!=='undefined'?PH_BE:[],
+ typeof PH_LIFE!=='undefined'?PH_LIFE:[],
+ typeof PH_WORK!=='undefined'?PH_WORK:[],
  typeof PH_PRESENT!=='undefined'?PH_PRESENT:[],
  typeof PH_MODAL!=='undefined'?PH_MODAL:[],
  typeof PH_PAST!=='undefined'?PH_PAST:[],
