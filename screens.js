@@ -91,7 +91,7 @@ const FoxScreens=(()=>{
  }
  function trn(){
   /* WCAG AA: белый текст требует фон с контрастом >=4.5:1 (оранж/зелень темнее). */
-  var cards=[['dub','n1','#C2410C','film','g1s'],['rhy','n2','#047857','music','g2s'],['sha','n3','#7C3AED','mic','g3s'],['trl','n4','#B45309','paw','g4s']];
+  var cards=[['dub','n1','#C2410C','film','g1s'],['rhy','n2','#047857','music','g2s']];
   var dl=(typeof DLG!=='undefined')?DLG:[];
   var dcards=dl.map(function(d){
    return '<button class="glass lvc" data-dlg="'+d.id+'" type="button" style="font-size:15px"><span class="dlg-ic">'+(window.FoxIcons?FoxIcons.emoji(d.em):d.em)+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
@@ -100,11 +100,12 @@ const FoxScreens=(()=>{
    +'<button class="btn big" id="talkopen" type="button">'+t('talkgo')+'</button>'
    +'<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
    return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[3]):c[3])+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600">'+t(c[4])+'</span></button>';
-  }).join('')+'</div>'
-   +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
-  +'<h2>'+t('newtr')+'</h2><div class="trgrid">'+[['listen','speaker','#2F7FD9'],['memory','puzzle','#0E9F6E'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309'],['say','mic','#0F766E']].map(function(c){
+  }).join('')
+  /* B57: один список, дубли убраны */
+  +[['listen','speaker','#2F7FD9'],['memory','puzzle','#0E9F6E'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309'],['say','mic','#0F766E']].map(function(c){
     return '<button class="trc" data-train="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[1]):'')+'</span><b>'+t('tr_'+c[0])+'</b></button>';
    }).join('')+'</div>'
+   +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
    +'<h2>'+t('vk')+'</h2><p class="mut">'+t('vkp')+'</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
    +'<div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
  }
