@@ -132,7 +132,6 @@ const FoxScreens=(()=>{
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
    +'</div><div class="glass setc"><h3>'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
    +'</div><div class="glass setc"><h3>'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
-   +'</div><div class="glass setc"><h3>'+t('export')+'</h3><div class="g2"><button class="btn g" id="expb" type="button">'+t('exportbase')+'</button><button class="btn g" id="expv" type="button">'+t('exportvoc')+'</button></div><button class="btn g" id="expj" type="button" style="width:100%;margin-top:8px">'+t('exportjson')+'</button>'
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
  }
@@ -184,9 +183,6 @@ const FoxScreens=(()=>{
   var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
   var ic=el('icsb');if(ic)ic.onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
-  var eb=el('expb');if(eb)eb.onclick=function(){if(window.FoxExtras)FoxExtras.exportBase()};
-  var ev=el('expv');if(ev)ev.onclick=function(){if(window.FoxExtras)FoxExtras.exportVocab()};
-  var ej=el('expj');if(ej)ej.onclick=function(){if(window.FoxExtras)FoxExtras.exportJson()};
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};
   if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();
  }
