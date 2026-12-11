@@ -8,7 +8,7 @@ const FoxScreens=(()=>{
  function week(){
   var out=[],d=new Date();
   for(var i=6;i>=0;i--){
-   var x=new Date(d.getTime()-i*864e5),k=x.toISOString().slice(0,10),n=(S.days&&S.days[k])||0;
+   var x=new Date(d.getTime()-i*864e5),k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'),n=(S.days&&S.days[k])||0;
    out.push('<div style="flex:1;text-align:center"><div style="height:'+(6+Math.min(34,n/2))+'px;background:'+(n?'var(--or)':'var(--border)')+';border-radius:6px"></div><div class="mut" style="font-size:10px;margin-top:4px">'+x.getDate()+'</div></div>');
   }
   return '<div class="row" style="gap:6px;align-items:flex-end;height:56px">'+out.join('')+'</div>';
