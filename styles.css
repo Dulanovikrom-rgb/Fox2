@@ -76,7 +76,7 @@ nav button.on{color:var(--on-or);background:light-dark(#C2410C,#FF8A3D)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--tx);padding:10px 16px;border-radius:var(--r);z-index:40;font-size:14px;max-width:88vw;text-align:center;box-shadow:var(--shadow)}
 .cf{position:fixed;top:-20px;z-index:50;font-size:24px;animation:fall 2s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding:2px 56px 2px 2px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding:2px;margin-right:48px}
 .tabs .pill{white-space:nowrap}
 table{width:100%;border-collapse:collapse}
 td{padding:10px;border-top:1px solid var(--border);width:50%}
