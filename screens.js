@@ -100,7 +100,7 @@ const FoxScreens=(()=>{
    return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[3]):c[3])+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600">'+t(c[4])+'</span></button>';
   }).join('')+'</div>'
    +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
-  +'<h2>'+t('newtr')+'</h2><div class="trgrid">'+[['listen','speaker','#2F7FD9'],['memory','puzzle','#0E9F6E'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309']].map(function(c){
+  +'<h2>'+t('newtr')+'</h2><div class="trgrid">'+[['listen','speaker','#2F7FD9'],['memory','puzzle','#0E9F6E'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309'],['say','mic','#0F766E']].map(function(c){
     return '<button class="trc" data-train="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[1]):'')+'</span><b>'+t('tr_'+c[0])+'</b></button>';
    }).join('')+'</div>'
    +'<h2>'+t('vk')+'</h2><p class="mut">'+t('vkp')+'</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'

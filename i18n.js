@@ -13,6 +13,7 @@ trn:"Тренажёры|Күнегүләр|Trenajyorlar|Машқҳо|Жатты�
 lv:"Уровни CEFR|CEFR дәрәҗәләре|CEFR darajalari|Сатҳҳои CEFR|CEFR деңгейлері|CEFR деңгээлдери|CEFR seviyeleri|CEFR derejeleri",
 k1:"Конструктор|Конструктор|Konstruktor|Конструктор|Конструктор|Конструктор|Kurucu|Gurujy",
 k2:"Произношение|Әйтелеш|Talaffuz|Талаффуз|Айтылым|Айтылыш|Telaffuz|Aýdylyş",
+tr_say:"Произношение|Әйтелеш|Talaffuz|Талаффуз|Айтылым|Айтылыш|Telaffuz|Aýdylyş",
 k3:"Шпаргалки|Шпаргалкалар|Yordamchi jadvallar|Варақаҳои ёрирасон|Шпаргалкалар|Шпаргалкалар|Kopya kâğıtları|Şpargalkalar",
 pv:"Настройки голоса и Лиса|Тавыш һәм Төлке көйләүләре|Ovoz va Tulki sozlamalari|Танзимоти овоз ва Рӯбоҳ|Дауыс және Түлкі баптаулары|Үн жана Түлкү жөндөөлөрү|Ses ve Tilki ayarları|Ses we Tilki sazlamalary",
 sp:"Скорость|Тизлек|Tezlik|Суръат|Жылдамдық|Ылдамдык|Hız|Tizlik",

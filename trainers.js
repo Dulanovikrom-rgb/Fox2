@@ -17,7 +17,54 @@ const FoxTrain=(()=>{
   return d;
  }
  function open(){var e=el('tn2')||build();e.classList.add('on')}
+ /* Проверка произношения: распознавание речи телефона, диктофон не трогаем */
+ var sr=null;
+ function norm(s){
+  return s.toLowerCase().replace(/\u2019/g,"'").replace(/can't/g,'cannot').replace(/won't/g,'will not').replace(/n't/g,' not')
+   .replace(/'m/g,' am').replace(/'re/g,' are').replace(/'ll/g,' will').replace(/'ve/g,' have').replace(/\b(it|he|she|that|what|where)'s/g,'$1 is')
+   .replace(/cannot/g,'can not').replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
+ }
+ function matched(want,got){
+  var n=want.length,m=got.length,d=[],i,j,hit=[];
+  for(i=0;i<=n;i++){d[i]=[];for(j=0;j<=m;j++)d[i][j]=0}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)d[i][j]=want[i]===got[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  for(i=0,j=0;i<n&&j<m;){if(want[i]===got[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+ }
+ function sayCheck(p){
+  var text=p.e.join(' '),done=false;
+  el('tnb').innerHTML='<h2>'+esc(text)+'</h2><div class="note">'+esc(P(p))+'</div>'
+   +'<button class="btn g" id="ysplay" type="button" style="width:100%">'+ic('speaker')+' '+t('listen')+'</button>'
+   +'<button class="btn big" id="ysmic" type="button">'+ic('mic')+' '+t('answer')+'</button><div id="ysres"></div>'
+   +'<button class="btn g" id="ysnext" type="button" style="width:100%;margin-top:8px">'+t('unext')+'</button>';
+  el('ysplay').onclick=function(){say(text,'en-US')};
+  el('ysnext').onclick=function(){stopAll();step()};
+  el('ysmic').onclick=function(){
+   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=el('ysmic');
+   if(!SR){FoxAudio.toast(t('micblocked'));return}
+   if(sr){try{sr.stop()}catch(e){}return}
+   if(window.FoxMusic)FoxMusic.pause();
+   try{speechSynthesis.cancel()}catch(e){}
+   var r=sr=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
+   var end=function(){if(sr===r)sr=null;btn.classList.remove('rec');if(window.FoxMusic)FoxMusic.resume()};
+   r.onerror=function(ev){var m=ev&&ev.error;if(m!=='aborted')FoxAudio.toast(t(m==='not-allowed'||m==='service-not-allowed'?'micblocked':m==='no-speech'?'silence':'nospeech'));end()};
+   r.onend=end;
+   r.onresult=function(ev){
+    var want=norm(text),best=null;
+    for(var k=0;k<ev.results[0].length;k++){
+     var heard=ev.results[0][k].transcript,hit=matched(want,norm(heard)),c=hit.filter(Boolean).length;
+     if(!best||c>best.c)best={c:c,hit:hit,heard:heard};
+    }
+    el('ysres').innerHTML='<div class="mut">\u00ab'+esc(best.heard)+'\u00bb</div><div class="ysw">'+want.map(function(w,i){return '<span class="'+(best.hit[i]?'ok':'no')+'">'+esc(w)+'</span>'}).join('')+'</div><h2>'+best.c+' / '+want.length+'</h2>';
+    var all=best.c===want.length;
+    if(all&&!done){done=true;score++}
+    FoxAudio.sfx(all?FoxAudio.SND.ok:FoxAudio.SND.no);
+   };
+   try{r.start();btn.classList.add('rec')}catch(e){end();FoxAudio.toast(t('micbusy'))}
+  };
+ }
  function stopAll(){
+  if(sr){try{sr.abort()}catch(e){}sr=null}
   if(timer){clearInterval(timer);timer=null}
   if(rec&&recOn){try{rec.stop()}catch(e){}}
   recOn=false;
@@ -62,7 +109,8 @@ const FoxTrain=(()=>{
  function renderMode(){
   head(t('tr_'+mode),(idx+1)+' / '+total);
   var p=items[idx];
-  if(mode==='listen')listen(p);
+  if(mode==='say')sayCheck(p);
+  else if(mode==='listen')listen(p);
   else if(mode==='anagram')anagram(p);
   else if(mode==='lightning')light(p);
  }

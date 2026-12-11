@@ -210,3 +210,9 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .slab{display:flex;justify-content:space-between;margin-top:14px}
 .slab b{color:var(--tx)}
 .setc input[type=range]{height:36px;margin:2px 0}
+
+/* проверка произношения */
+.ysw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.ysw span{padding:6px 12px;border-radius:99px;color:#fff;font-weight:700}
+.ysw .ok{background:var(--ok)}
+.ysw .no{background:var(--err)}
