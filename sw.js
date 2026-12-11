@@ -3,7 +3,7 @@
 const BASE='foxspeak-';
 let CACHE=BASE+'v4';
 const SHELL=[
- '.','index.html','styles.css','manifest.webmanifest','icon.svg',
+ '.','index.html','styles.css','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png',
  'i18n.js','content.js','cheats.js','data-extra.js','phrases.js','packs.js','state.js','audio.js','music.js','progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','record.js','retention.js','screens.js','extras.js','fox.js','icons.js','scenes.js','fox2d.js','notify.js','pwa.js','boot.js',
  'phrases-be.js','phrases-present.js','phrases-modal.js','phrases-past.js','phrases-future.js','phrases-other.js','phrases-extra.js','phrases-b1.js','phrases-b2.js','phrases-table.js','phrases-old.js',
  'phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js','phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js',
