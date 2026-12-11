@@ -55,7 +55,7 @@ const FoxScreens=(()=>{
   }else if(mtab==='k2'){
    var alpha=(typeof ALPHA_IPA!=='undefined')?ALPHA_IPA:ALPHA;
    var dig=(typeof DIG_IPA!=='undefined')?DIG_IPA:DIG;
-   body='<h2>'+t('k2')+'</h2><p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];return '<button class="pill" data-say="'+esc(L)+'" type="button">'+esc(a)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+' '+d[1]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
+   body='<h2>'+t('k2')+'</h2><p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];/* B61: без транскрипции, с кнопкой звука */var w=a.split(' ').pop(),sp=FoxIcons.icon('speaker');return '<button class="pill" data-say="'+esc(L+', '+w)+'" type="button">'+sp+' '+esc(L+' · '+w)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td><td><button class="pill" data-say="'+esc(d[2])+'" type="button" aria-label="'+esc(d[2])+'">'+FoxIcons.icon('speaker')+'</button></td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
    body='<h2>'+t('k3')+'</h2><p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var ti=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
