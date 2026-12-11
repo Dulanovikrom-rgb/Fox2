@@ -216,3 +216,7 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .ysw span{padding:6px 12px;border-radius:99px;color:#fff;font-weight:700}
 .ysw .ok{background:var(--ok)}
 .ysw .no{background:var(--err)}
+
+/* B63 */
+.modal .tabs{flex-wrap:wrap;overflow:visible;margin-right:0;justify-content:center}
+.modal .tabs .pill{padding:9px 12px;font-size:14px}
