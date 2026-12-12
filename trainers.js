@@ -91,7 +91,7 @@ const FoxTrain=(()=>{
  function finish(){
   stopAll();
   head(t('tr_'+mode),'');
-  el('tnb').innerHTML='<div class="em">'+ic('trophy','em-ic')+'</div><h2>'+score+' / '+total+'</h2>'
+  el('tnb').innerHTML='<div class="em">'+ic('trophy','em-ic')+'</div>'+(mode==='memory'&&score>=total?'<h2 style="margin:0 0 4px">'+t('memwin')+'</h2>':'')+'<h2>'+score+' / '+total+'</h2>'
    +'<button class="btn big" id="tnagain" type="button">'+t('aretry')+'</button>'
    +'<button class="btn g" id="tnout" type="button">'+t('exit')+'</button>';
   el('tnagain').onclick=function(){start(mode)};
