@@ -68,8 +68,14 @@ const FoxProgress=(()=>{
   nw.sort(function(a,b){return PHRASES[a].id-PHRASES[b].id});
   if(nw.length)return nw;
   var idx=LVL.indexOf(l);
-  for(var k=idx+1;k<LVL.length;k++){
-   var q=[];
+  /* B67: уровень - подсказка, не замок. Обходим все уровни по близости, а не только вверх. */
+  var order=[];
+  for(var d=1;d<LVL.length;d++){
+   if(idx+d<LVL.length)order.push(idx+d);
+   if(idx-d>=0)order.push(idx-d);
+  }
+  for(var oi=0;oi<order.length;oi++){
+   var k=order[oi],q=[];
    for(i=0;i<PHRASES.length;i++){
     if(i===last||(i in S.sr)||S.learned[i])continue;
     if(PHRASES[i].lvl===LVL[k])q.push(i);
