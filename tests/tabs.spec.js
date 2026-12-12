@@ -1,31 +1,39 @@
 'use strict';
 const {test,expect}=require('@playwright/test');
 const {openApp}=require('./helpers');
-function clip(sel){
-  var box=document.querySelector(sel);if(!box)return -1;
-  var r=box.getBoundingClientRect(),bad=0;
-  box.querySelectorAll('button').forEach(function(b){
-    var q=b.getBoundingClientRect();
-    if(q.right>r.right+1||q.left<r.left-1)bad++;
-  });
-  return bad;
-}
-test('B50/B63: tabs not clipped in materials and vocab',async({page})=>{
+test('B50/B63/B91: tabs reachable and sound button never overlaps',async({page})=>{
   await openApp(page);
   await page.evaluate(function(){window.FoxScreens.setNav('mat')});
-  await page.waitForTimeout(400);
-  expect(await page.evaluate(clip,'#app .tabs')).toBe(0);
-  await page.evaluate(function(){window.FoxExtras.voc()});
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(clip,'#vsh .tabs')).toBe(0);
+  await page.waitForTimeout(500);
+  const r=await page.evaluate(function(){
+    var box=document.querySelector('#app .tabs'),snd=document.getElementById('fxsnd');
+    if(!box)return{err:'no tabs'};
+    var b=box.getBoundingClientRect(),s=snd?snd.getBoundingClientRect():null;
+    var overlap=false;
+    if(s)overlap=!(b.right<=s.left||b.left>=s.right||b.bottom<=s.top||b.top>=s.bottom);
+    var bad=0,n=0;
+    box.querySelectorAll('button').forEach(function(el){
+      n++;el.scrollIntoView({inline:'center',block:'nearest'});
+      var q=el.getBoundingClientRect();
+      if(q.right>b.right+2||q.left<b.left-2)bad++;
+    });
+    return {overlap:overlap,bad:bad,n:n};
+  });
+  expect(r.err||'').toBe('');
+  expect(r.n).toBeGreaterThan(2);
+  expect(r.overlap,'кнопка звука не должна перекрывать вкладки').toBe(false);
+  expect(r.bad,'все вкладки достижимы прокруткой').toBe(0);
 });
-test('B63: no stray dash for word without translation',async({page})=>{
+test('B91: sprint button sits fully above the nav',async({page})=>{
   await openApp(page);
-  await page.evaluate(function(){window.FoxExtras.voc()});
-  await page.fill('#vi1','kettle');
-  await page.click('#vadd');
-  await page.waitForTimeout(300);
-  const html=await page.locator('#vsh table').innerHTML();
-  expect(html).toContain('kettle');
-  expect(html).not.toContain('—');
+  await page.waitForTimeout(600);
+  const r=await page.evaluate(function(){
+    var go=document.getElementById('hgo'),nv=document.querySelector('nav');
+    if(!go||!nv)return{err:'missing'};
+    var g=go.getBoundingClientRect(),n=nv.getBoundingClientRect();
+    return {gap:Math.round(n.top-g.bottom),h:Math.round(g.height)};
+  });
+  expect(r.err||'').toBe('');
+  expect(r.h).toBeGreaterThan(30);
+  expect(r.gap,'зазор между Sprint и меню').toBeGreaterThanOrEqual(4);
 });

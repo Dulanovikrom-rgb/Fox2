@@ -228,9 +228,12 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .kb .pill{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:12px 4px;font-size:14px;border-radius:16px}
 .kb .pill .ic{width:15px;height:15px;flex:none}
 /* Материалы: кнопка звука на одной линии с вкладками */
-body:has(.tabs [data-m]) #fxsnd{top:calc(env(safe-area-inset-top) + 14px);height:46px}
 
 
 #mytrov.on{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px}
 
-/* B50/B63 */ .tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+/* B50/B63/B91 */ .tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin-right:48px;padding:2px}
+
+/* B91 */ .hbar{bottom:12px}
+/* B91 */ .fox-full{bottom:186px}
+/* B91 */ @media(max-height:700px){.fox-full{bottom:172px}}
