@@ -1,4 +1,4 @@
-﻿/* FoxSpeak — screens.js: 5 вкладок, разговор с Лисом, диалоги, сленг, рекорды. */
+/* FoxSpeak — screens.js: 5 вкладок, разговор с Лисом, диалоги, сленг, рекорды. */
 'use strict';
 const FoxScreens=(()=>{
  let tab='home',mtab='k1',lvOpen=null;
@@ -227,7 +227,7 @@ const FoxScreens=(()=>{
   };
  }
  var shown='';
- function render(){ if(window.lucide) setTimeout(()=>lucide.createIcons(),50);
+ function render(){
   var a=el('app');if(!a)return;
   var key=tab+'|'+mtab+'|'+lvOpen,same=key===shown,y=a.scrollTop;shown=key;
   var paint=function(){
@@ -249,4 +249,3 @@ const FoxScreens=(()=>{
  return{render:render,setNav:setNav,rank:rank};
 })();
 window.FoxScreens=FoxScreens;
-
