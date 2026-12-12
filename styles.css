@@ -249,3 +249,18 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 /* B53 */ .setc input[type=range]::-moz-range-progress,input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:linear-gradient(90deg,#FF8A3D,#C2410C)}
 /* B53 */ .setc input[type=range]::-moz-range-thumb,input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #C2410C;cursor:pointer}
 /* B53 */ .setc input[type=range]:focus-visible,input[type=range]:focus-visible{outline:3px solid #FF8A3D;outline-offset:4px;border-radius:10px}
+
+/* Главный экран: вид «по макету» (13.12). Всё внутри .stage — остальные экраны не затронуты. */
+.stage{color-scheme:light;color:var(--tx);background:radial-gradient(70% 45% at 100% 22%,#FFD2AC 0,transparent 70%),radial-gradient(60% 40% at 0 80%,#FFE1C6 0,transparent 70%),linear-gradient(180deg,#FFFAF5,#FBE6D4)}
+.stage h1{color:#E2600F}
+.stage .hero{position:absolute;left:18px;top:clamp(80px,14%,130px);width:52%;z-index:2;pointer-events:none}
+.stage .hero b{display:block;font-size:21px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.stage .hero p{margin:14px 0 0;font-size:14px;color:#6E6470}
+.stage .hero p::after{content:"";display:block;width:44px;height:3px;border-radius:3px;background:#E2600F;margin-top:8px;transform:rotate(-6deg)}
+.stage .fox-full img{filter:drop-shadow(0 18px 16px rgba(130,55,5,.30))}
+.stage .hic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stage .chip,.stage #hrep{background:linear-gradient(180deg,#fff,#FFFAF5 48%,#FCEBDD);border:1px solid #fff;box-shadow:0 1px 0 #EBCFB8,0 8px 18px rgba(140,70,20,.16),inset 0 2px 0 #fff}
+.stage #hrep,.stage .hgo{width:100%;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:8px}
+.stage .hgo{position:relative;font-size:20px;letter-spacing:0;color:#fff;background:linear-gradient(180deg,#FFA45C,#F4711F 45%,#DD5305 55%,#B94000);border:1px solid #F98B41;text-shadow:0 1px 2px rgba(110,35,0,.45);box-shadow:0 2px 0 #9C3500,0 10px 22px rgba(214,83,18,.40),inset 0 2px 1px rgba(255,255,255,.55),inset 0 -4px 8px rgba(120,35,0,.30);animation:none}
+.stage .hgo .hic{fill:currentColor}
+.stage .hgo::after{content:"";position:absolute;left:8%;right:8%;top:3px;height:40%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.03));pointer-events:none}

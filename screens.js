@@ -30,6 +30,7 @@ const FoxScreens=(()=>{
   var due=(window.FoxProgress)?FoxProgress.dueWords():0;
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   return '<div class="stage">'
+   +'<div class="hero"><b>'+t('heroh')+'</b><p>'+t('heros')+'</p></div>'
    +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select></div>'
    +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
@@ -37,8 +38,8 @@ const FoxScreens=(()=>{
    +'<div class="hrow sp home-stats">'
    +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+t('streak')+'</span></div>'
    +'</div>'
-   +'<div class="hrow"><button class="btn g" id="hrep" type="button">'+(due?t('rep').replace('{n}',due):t('repz'))+'</button></div>'
-   +'<button class="btn hgo" id="hgo" type="button">'+((N[S.lang]||N.ru)[3])+'</button>'
+   +(due?'<div class="hrow hrow-rep"><button class="btn g" id="hrep" type="button"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>'+t('rep').replace('{n}',due)+'</button></div>':'')
+   +'<button class="btn hgo" id="hgo" type="button">'+'<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'+((N[S.lang]||N.ru)[3])+'</button>'
    +'</div></div>';
  }
  function mat(){

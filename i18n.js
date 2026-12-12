@@ -42,7 +42,9 @@ spr:"Спринт|Спринт|Sprint|Спринт|Спринт|Спринт|Spr
 rptn:"К повторению|Кабатлау|Takrorlash|Такрор|Қайталау|Кайталоо|Tekrar|Gaýtalaw",
 sgt:"Предложить свой перевод|Үз тәрҗемәңне тәкъдим итү|O‘z tarjimangizni taklif qiling|Тарҷумаи худро пешниҳод кунед|Өз аудармаңызды ұсыну|Өз котормоңузду сунуштоо|Kendi çevirini öner|Öz terjimäňi teklip et",
 repn:"К повторению сейчас: {n} слов|Хәзер кабатларга: {n} сүз|Hozir takrorlash kerak: {n} ta so‘z|Ҳоло такрор кардан лозим: {n} калима|Қазір қайталау керек: {n} сөз|Азыр кайталоо керек: {n} сөз|Şimdi tekrar edilecek: {n} kelime|Indi gaýtalamaly: {n} söz",
-repz:"Повторять нечего, всё свежо|Кабатларга бернәрсә юк, барысы да яңа|Takrorlaydigan narsa yo‘q, hammasi yangi|Такрор кардан чизе нест, ҳама тару тоза аст|Қайталайтын ештеңе жоқ, бәрі жаңа|Кайталай турган эч нерсе жок, баары жаңы|Tekrar edilecek bir şey yok, hepsi taze|Gaýtalamaly zat ýok, hemmesi täze",
+heroh:"Говорите по‑английски с FoxSpeak!|FoxSpeak белән инглизчә сөйләшегез!|FoxSpeak bilan inglizcha gapiring!|Бо FoxSpeak англисӣ гап занед!|FoxSpeak-пен ағылшынша сөйлеңіз!|FoxSpeak менен англисче сүйлөңүз!|FoxSpeak ile İngilizce konuşun!|FoxSpeak bilen iňlisçe gürläň!",
+ heros:"Маленькие шаги — большие результаты!|Кечкенә адымнар — зур нәтиҗәләр!|Kichik qadamlar — katta natijalar!|Қадамҳои хурд — натиҷаҳои калон!|Кішкентай қадамдар — үлкен нәтижелер!|Кичинекей кадамдар — чоң жыйынтыктар!|Küçük adımlar — büyük sonuçlar!|Kiçi ädimler — uly netijeler!",
+ repz:"Повторять нечего, всё свежо|Кабатларга бернәрсә юк, барысы да яңа|Takrorlaydigan narsa yo‘q, hammasi yangi|Такрор кардан чизе нест, ҳама тару тоза аст|Қайталайтын ештеңе жоқ, бәрі жаңа|Кайталай турган эч нерсе жок, баары жаңы|Tekrar edilecek bir şey yok, hepsi taze|Gaýtalamaly zat ýok, hemmesi täze",
 ownmk:"Ваш перевод — на этот язык не переведён|Сезнең тәрҗемә — бу телгә тәрҗемә ителмәгән|Sizning tarjimangiz — bu tilga tarjima qilinmagan|Тарҷумаи шумо — ба ин забон тарҷума нашудааст|Сіздің аударманыз — бұл тілге аударылмаған|Сиздин котормоңуз — бул тилге которулган эмес|Sizin çevirinizdir — bu dile çevrilmedi|Siziň terjimäňiz — bu dile terjime edilmedi"
 };
 Object.assign(D,{
