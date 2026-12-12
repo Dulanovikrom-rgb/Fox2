@@ -175,12 +175,12 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
  document.querySelectorAll('[data-myt]').forEach(function(b){b.onclick=function(){myTrDialog(+b.getAttribute('data-myt'))}});
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no)}}});
-  document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();render()}});
-  document.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){S.diff=b.getAttribute('data-diff');save();render()}});
+  document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();document.querySelectorAll('[data-acc]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
+  document.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){S.diff=b.getAttribute('data-diff');save();document.querySelectorAll('[data-diff]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
   var tm=el('tmm');if(tm)tm.onclick=function(){stepSec(-1)};
   var tq=el('tmp');if(tq)tq.onclick=function(){stepSec(1)};
-  document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));render()}});
-  var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();render()};
+  document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));document.querySelectorAll('[data-tr]').forEach(function(x){x.classList.toggle('sel',x===b)})}});
+  var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();mt.textContent=S.lofi?t('voff'):t('von')};
   var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;el('rrv').textContent=x(rr.value);save()};
   var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;el('ppv').textContent=x(pp.value);save()};
   var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;el('vvv').textContent=pc(vv.value);save()};
