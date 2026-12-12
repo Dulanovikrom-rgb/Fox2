@@ -150,7 +150,10 @@ const FoxTrain=(()=>{
   el('tnb').innerHTML='<div class="ins">'+t('mem_ins')+'</div><div class="memgrid" id="memg">'+cards.map(function(c,i){return '<button class="memcard glass" data-i="'+i+'" data-pair="'+c.pair+'" type="button"><span>'+esc(c.txt)+'</span></button>'}).join('')+'</div>';
   el('memg').querySelectorAll('.memcard').forEach(function(b){
    b.onclick=function(){
-    if(memLock||b.classList.contains('open')||b.classList.contains('done'))return;
+    if(b.classList.contains('done'))return;
+    /* B90: тап во время анимации получает отклик, а не молча теряется. */
+    if(memLock){b.classList.add('nudge');setTimeout(function(){b.classList.remove('nudge')},260);if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);return}
+    if(b.classList.contains('open'))return;
     b.classList.add('open');
     memFlip.push(b);
     if(memFlip.length===2){

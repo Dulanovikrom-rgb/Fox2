@@ -237,3 +237,6 @@ b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 /* B91 */ .hbar{bottom:12px}
 /* B91 */ .fox-full{bottom:186px}
 /* B91 */ @media(max-height:700px){.fox-full{bottom:172px}}
+
+/* B90 */ .memcard.nudge{animation:memnudge .26s ease}
+@keyframes memnudge{0%,100%{transform:none}45%{transform:scale(.94)}}
