@@ -5,6 +5,8 @@ const FoxDialog=(()=>{
 
  function el(id){return document.getElementById(id)}
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+ /* B23: перевод реплики на язык интерфейса, фолбэк на русский. */
+ function dtr(l){var g=(typeof S!=='undefined'&&S.lang)||'ru';if(g==='ru')return l.ru;return (l.t&&l.t[g])||l.ru}
  function build(){
   var d=document.createElement('div');
   d.className='ov';d.id='dg';
@@ -76,7 +78,7 @@ const FoxDialog=(()=>{
    +'<div class="em">'+(window.FoxIcons?(mine?FoxIcons.icon('person','em-ic'):FoxIcons.emoji(cur.em)):(mine?'&#129489;':cur.em))+'</div>'
    +'<div class="mut">'+esc(who)+'</div>'
    +'<h2>'+esc(line.en)+'</h2>'
-   +'<div class="note">'+esc(line.ru)+'</div>';
+   +'<div class="note">'+esc(dtr(line))+'</div>';
   if(mine){
    body+='<div class="ins">'+t('yourline')+'</div>'
     +'<button class="btn g" id="dgref" type="button">'+t('listen')+'</button>'
@@ -113,9 +115,9 @@ const FoxDialog=(()=>{
  function quizStep(){
   if(qidx>=3){finish();return}
   var line=cur.lines[qidx%cur.lines.length];
-  var correct=line.ru;
+  var correct=dtr(line);
   var set=[correct];
-  while(set.length<3){var c=cur.lines[Math.random()*cur.lines.length|0].ru;if(set.indexOf(c)<0)set.push(c)}
+  while(set.length<3){var c=dtr(cur.lines[Math.random()*cur.lines.length|0]);if(set.indexOf(c)<0)set.push(c)}
   /* B05: tmp, not t - var t hoisted over quizStep and shadowed i18n t(). */
   for(var i=set.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=set[i];set[i]=set[j];set[j]=tmp}
   el('dgs').textContent=(qidx+1)+' / 3';

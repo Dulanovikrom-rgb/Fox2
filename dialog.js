@@ -2,52 +2,52 @@
 'use strict';
 const DLG=[
 {id:'cafe',name:'В кафе',em:'☕',lvl:'A1',lines:[
- {who:'waiter',en:'Good afternoon. What would you like?',ru:'Добрый день. Что будете заказывать?'},
- {who:'you',en:'I would like a coffee, please.',ru:'Мне кофе, пожалуйста.'},
- {who:'waiter',en:'Anything to eat?',ru:'Что-нибудь поесть?'},
- {who:'you',en:'Yes, a sandwich, please.',ru:'Да, сэндвич, пожалуйста.'},
- {who:'waiter',en:'Here you are. Enjoy your meal.',ru:'Вот, пожалуйста. Приятного аппетита.'},
- {who:'you',en:'Thank you. The bill, please.',ru:'Спасибо. Счёт, пожалуйста.'}
+ {who:'waiter',en:'Good afternoon. What would you like?',ru:'Добрый день. Что будете заказывать?',t:{tt:"Хәерле көн. Нәрсә заказ итәсез?",uz:"Xayrli kun. Nima buyurtma qilasiz?",tg:"Рӯзи хуш. Чӣ фармоиш медиҳед?",kk:"Қайырлы күн. Не тапсырыс бересіз?",ky:"Кайырлуу күн. Эмне заказ кыласыз?",tr:"İyi günler. Ne sipariş edersiniz?",tk:"Günüňiz haýyrly. Näme sargyt edersiňiz?"}},
+ {who:'you',en:'I would like a coffee, please.',ru:'Мне кофе, пожалуйста.',t:{tt:"Миңа кофе, зинһар.",uz:"Menga kofe, iltimos.",tg:"Ба ман қаҳва, лутфан.",kk:"Маған кофе, өтінемін.",ky:"Мага кофе, сураныч.",tr:"Bana bir kahve, lütfen.",tk:"Maňa kofe, haýyş."}},
+ {who:'waiter',en:'Anything to eat?',ru:'Что-нибудь поесть?',t:{tt:"Ашарга берәр нәрсә?",uz:"Yeyishga biror narsa?",tg:"Ягон чиз барои хӯрдан?",kk:"Жейтін бірдеңе?",ky:"Жегенге бир нерсе?",tr:"Yiyecek bir şey?",tk:"Iýer ýaly bir zat?"}},
+ {who:'you',en:'Yes, a sandwich, please.',ru:'Да, сэндвич, пожалуйста.',t:{tt:"Әйе, сэндвич, зинһар.",uz:"Ha, sendvich, iltimos.",tg:"Ҳа, сэндвич, лутфан.",kk:"Иә, сэндвич, өтінемін.",ky:"Ооба, сэндвич, сураныч.",tr:"Evet, bir sandviç, lütfen.",tk:"Hawa, sendwiç, haýyş."}},
+ {who:'waiter',en:'Here you are. Enjoy your meal.',ru:'Вот, пожалуйста. Приятного аппетита.',t:{tt:"Мә, рәхим итегез. Тәмле булсын.",uz:"Marhamat. Yoqimli ishtaha.",tg:"Марҳамат. Хӯроки гуворо.",kk:"Мінекейіңіз. Ас болсын.",ky:"Мынаңыз. Тамак даамдуу болсун.",tr:"Buyurun. Afiyet olsun.",tk:"Ine. Işdäňiz açyk bolsun."}},
+ {who:'you',en:'Thank you. The bill, please.',ru:'Спасибо. Счёт, пожалуйста.',t:{tt:"Рәхмәт. Хисап, зинһар.",uz:"Rahmat. Hisob, iltimos.",tg:"Раҳмат. Ҳисоб, лутфан.",kk:"Рақмет. Есеп, өтінемін.",ky:"Рахмат. Эсеп, сураныч.",tr:"Teşekkürler. Hesap, lütfen.",tk:"Sag boluň. Hasap, haýyş."}}
 ]},
 {id:'shop',name:'В магазине',em:'🛍️',lvl:'A2',lines:[
- {who:'seller',en:'Hello. Can I help you?',ru:'Здравствуйте. Помочь вам?'},
- {who:'you',en:'I am just looking, thanks.',ru:'Я просто смотрю, спасибо.'},
- {who:'seller',en:'Sure. Let me know if you need anything.',ru:'Конечно. Скажите, если что-то нужно.'},
- {who:'you',en:'How much does this cost?',ru:'Сколько это стоит?'},
- {who:'seller',en:'It is twenty dollars.',ru:'Двадцать долларов.'},
- {who:'you',en:'Do you have a smaller size?',ru:'Есть размер поменьше?'}
+ {who:'seller',en:'Hello. Can I help you?',ru:'Здравствуйте. Помочь вам?',t:{tt:"Исәнмесез. Ярдәм итәргәме?",uz:"Salom. Yordam beraymi?",tg:"Салом. Кӯмак кунам?",kk:"Сәлеметсіз бе. Көмектесейін бе?",ky:"Саламатсызбы. Жардам берейинби?",tr:"Merhaba. Yardımcı olabilir miyim?",tk:"Salam. Kömek edeýinmi?"}},
+ {who:'you',en:'I am just looking, thanks.',ru:'Я просто смотрю, спасибо.',t:{tt:"Мин бары карап торам, рәхмәт.",uz:"Men shunchaki qarayapman, rahmat.",tg:"Ман танҳо нигоҳ мекунам, раҳмат.",kk:"Мен жай қарап жүрмін, рақмет.",ky:"Мен жөн эле карап жатам, рахмат.",tr:"Sadece bakıyorum, teşekkürler.",tk:"Men diňe seredýärin, sag boluň."}},
+ {who:'seller',en:'Sure. Let me know if you need anything.',ru:'Конечно. Скажите, если что-то нужно.',t:{tt:"Әлбәттә. Кирәк булса, әйтегез.",uz:"Albatta. Biror narsa kerak bo‘lsa, ayting.",tg:"Албатта. Агар чизе лозим бошад, гӯед.",kk:"Әрине. Бірдеңе керек болса, айтыңыз.",ky:"Албетте. Бир нерсе керек болсо, айтыңыз.",tr:"Elbette. Bir şeye ihtiyacınız olursa söyleyin.",tk:"Elbetde. Bir zat gerek bolsa, aýdyň."}},
+ {who:'you',en:'How much does this cost?',ru:'Сколько это стоит?',t:{tt:"Бу күпме тора?",uz:"Bu qancha turadi?",tg:"Ин чанд арзиш дорад?",kk:"Бұл қанша тұрады?",ky:"Бул канча турат?",tr:"Bu ne kadar?",tk:"Bu näçe dur?"}},
+ {who:'seller',en:'It is twenty dollars.',ru:'Двадцать долларов.',t:{tt:"Егерме доллар.",uz:"Yigirma dollar.",tg:"Бист доллар.",kk:"Жиырма доллар.",ky:"Жыйырма доллар.",tr:"Yirmi dolar.",tk:"Ýigrimi dollar."}},
+ {who:'you',en:'Do you have a smaller size?',ru:'Есть размер поменьше?',t:{tt:"Кечерәк үлчәм бармы?",uz:"Kichikroq o‘lcham bormi?",tg:"Андозаи хурдтар ҳаст?",kk:"Кішірек өлшем бар ма?",ky:"Кичирээк өлчөм барбы?",tr:"Daha küçük beden var mı?",tk:"Kiçiräk ölçeg barmy?"}}
 ]},
 {id:'taxi',name:'Такси',em:'🚕',lvl:'A1',lines:[
- {who:'driver',en:'Hello. Where are we going?',ru:'Здравствуйте. Куда едем?'},
- {who:'you',en:'To the center, please.',ru:'В центр, пожалуйста.'},
- {who:'driver',en:'Do you know the way?',ru:'Знаете дорогу?'},
- {who:'you',en:'No. Please use the map.',ru:'Нет. Пожалуйста, по карте.'},
- {who:'driver',en:'We are here. That is fifteen.',ru:'Приехали. С вас пятнадцать.'},
- {who:'you',en:'Please stop here. Thank you.',ru:'Остановите здесь. Спасибо.'}
+ {who:'driver',en:'Hello. Where are we going?',ru:'Здравствуйте. Куда едем?',t:{tt:"Исәнмесез. Кая барабыз?",uz:"Salom. Qayerga boramiz?",tg:"Салом. Ба куҷо меравем?",kk:"Сәлеметсіз бе. Қайда барамыз?",ky:"Саламатсызбы. Кайда барабыз?",tr:"Merhaba. Nereye gidiyoruz?",tk:"Salam. Nirä barýarys?"}},
+ {who:'you',en:'To the center, please.',ru:'В центр, пожалуйста.',t:{tt:"Үзәккә, зинһар.",uz:"Markazga, iltimos.",tg:"Ба марказ, лутфан.",kk:"Орталыққа, өтінемін.",ky:"Борборго, сураныч.",tr:"Merkeze, lütfen.",tk:"Merkeze, haýyş."}},
+ {who:'driver',en:'Do you know the way?',ru:'Знаете дорогу?',t:{tt:"Юлны беләсезме?",uz:"Yo‘lni bilasizmi?",tg:"Роҳро медонед?",kk:"Жолды білесіз бе?",ky:"Жолду билесизби?",tr:"Yolu biliyor musunuz?",tk:"Ýoly bilýärsiňizmi?"}},
+ {who:'you',en:'No. Please use the map.',ru:'Нет. Пожалуйста, по карте.',t:{tt:"Юк. Зинһар, карта буенча.",uz:"Yo‘q. Iltimos, xarita bo‘yicha.",tg:"Не. Лутфан, аз рӯи харита.",kk:"Жоқ. Өтінемін, карта бойынша.",ky:"Жок. Сураныч, карта боюнча.",tr:"Hayır. Lütfen haritadan gidin.",tk:"Ýok. Haýyş, karta boýunça."}},
+ {who:'driver',en:'We are here. That is fifteen.',ru:'Приехали. С вас пятнадцать.',t:{tt:"Җиттек. Сездән унбиш.",uz:"Yetib keldik. Sizdan o‘n besh.",tg:"Расидем. Аз шумо понздаҳ.",kk:"Жеттік. Сізден он бес.",ky:"Жеттик. Сизден он беш.",tr:"Geldik. On beş tutar.",tk:"Geldik. Sizden on bäş."}},
+ {who:'you',en:'Please stop here. Thank you.',ru:'Остановите здесь. Спасибо.',t:{tt:"Монда туктагыз. Рәхмәт.",uz:"Shu yerda to‘xtang. Rahmat.",tg:"Дар ин ҷо истед. Раҳмат.",kk:"Осы жерде тоқтаңыз. Рақмет.",ky:"Ушул жерде токтоңуз. Рахмат.",tr:"Burada durun. Teşekkürler.",tk:"Şu ýerde saklaň. Sag boluň."}}
 ]},
 {id:'metro',name:'Метро и автобус',em:'🚇',lvl:'A1',lines:[
- {who:'you',en:'Excuse me. Where is the nearest metro?',ru:'Извините. Где ближайшее метро?'},
- {who:'local',en:'Go straight and turn left.',ru:'Идите прямо и поверните налево.'},
- {who:'you',en:'Which line goes to the center?',ru:'Какая линия идёт в центр?'},
- {who:'local',en:'The red line. Two stops.',ru:'Красная. Две остановки.'},
- {who:'you',en:'When is the next train?',ru:'Когда следующий поезд?'},
- {who:'local',en:'In three minutes.',ru:'Через три минуты.'}
+ {who:'you',en:'Excuse me. Where is the nearest metro?',ru:'Извините. Где ближайшее метро?',t:{tt:"Гафу итегез. Иң якын метро кайда?",uz:"Kechirasiz. Eng yaqin metro qayerda?",tg:"Бубахшед. Метроии наздиктарин куҷост?",kk:"Кешіріңіз. Ең жақын метро қайда?",ky:"Кечириңиз. Эң жакын метро кайда?",tr:"Affedersiniz. En yakın metro nerede?",tk:"Bagyşlaň. Iň ýakyn metro nirede?"}},
+ {who:'local',en:'Go straight and turn left.',ru:'Идите прямо и поверните налево.',t:{tt:"Туры барыгыз да сулга борылыгыз.",uz:"To‘g‘ri boring va chapga buriling.",tg:"Рост равед ва ба чап гардед.",kk:"Тік жүріңіз де солға бұрылыңыз.",ky:"Түз барып солго бурулуңуз.",tr:"Düz gidin ve sola dönün.",tk:"Göni gidiň we çepe öwrüliň."}},
+ {who:'you',en:'Which line goes to the center?',ru:'Какая линия идёт в центр?',t:{tt:"Кайсы линия үзәккә бара?",uz:"Qaysi liniya markazga boradi?",tg:"Кадом хат ба марказ меравад?",kk:"Қай желі орталыққа барады?",ky:"Кайсы линия борборго барат?",tr:"Hangi hat merkeze gidiyor?",tk:"Haýsy ugur merkeze barýar?"}},
+ {who:'local',en:'The red line. Two stops.',ru:'Красная. Две остановки.',t:{tt:"Кызыл. Ике тукталыш.",uz:"Qizil. Ikki bekat.",tg:"Сурх. Ду истгоҳ.",kk:"Қызыл. Екі аялдама.",ky:"Кызыл. Эки аялдама.",tr:"Kırmızı hat. İki durak.",tk:"Gyzyl. Iki duralga."}},
+ {who:'you',en:'When is the next train?',ru:'Когда следующий поезд?',t:{tt:"Киләсе поезд кайчан?",uz:"Keyingi poyezd qachon?",tg:"Поезди навбатӣ кай?",kk:"Келесі пойыз қашан?",ky:"Кийинки поезд качан?",tr:"Sonraki tren ne zaman?",tk:"Indiki otly haçan?"}},
+ {who:'local',en:'In three minutes.',ru:'Через три минуты.',t:{tt:"Өч минуттан.",uz:"Uch daqiqadan keyin.",tg:"Пас аз се дақиқа.",kk:"Үш минуттан кейін.",ky:"Үч мүнөттөн кийин.",tr:"Üç dakika sonra.",tk:"Üç minutdan soň."}}
 ]},
 {id:'meet',name:'Знакомство',em:'🤝',lvl:'Pre-A1',lines:[
- {who:'new',en:'Hi! I am Alex. What is your name?',ru:'Привет! Я Алекс. Как тебя зовут?'},
- {who:'you',en:'Nice to meet you. I am Ikrom.',ru:'Приятно познакомиться. Я Икром.'},
- {who:'new',en:'Where are you from?',ru:'Откуда ты?'},
- {who:'you',en:'I am from Russia. And you?',ru:'Я из России. А ты?'},
- {who:'new',en:'I am from Canada. What do you do?',ru:'Я из Канады. Чем занимаешься?'},
- {who:'you',en:'I work with computers.',ru:'Я работаю с компьютерами.'}
+ {who:'new',en:'Hi! I am Alex. What is your name?',ru:'Привет! Я Алекс. Как тебя зовут?',t:{tt:"Сәлам! Мин Алекс. Исемең ничек?",uz:"Salom! Men Aleks. Ismingiz nima?",tg:"Салом! Ман Алекс. Номат чист?",kk:"Сәлем! Мен Алекс. Атың кім?",ky:"Салам! Мен Алекс. Атың ким?",tr:"Merhaba! Ben Alex. Adın ne?",tk:"Salam! Men Aleks. Adyň näme?"}},
+ {who:'you',en:'Nice to meet you. I am Ikrom.',ru:'Приятно познакомиться. Я Икром.',t:{tt:"Танышуга шат. Мин Икром.",uz:"Tanishganimdan xursandman. Men Ikrom.",tg:"Аз шиносоӣ хурсандам. Ман Икром.",kk:"Танысқаныма қуаныштымын. Мен Икром.",ky:"Таанышканыма кубанычтамын. Мен Икром.",tr:"Tanıştığımıza memnun oldum. Ben Ikrom.",tk:"Tanyşanyma şat. Men Ikrom."}},
+ {who:'new',en:'Where are you from?',ru:'Откуда ты?',t:{tt:"Син кайдан?",uz:"Qayerdansiz?",tg:"Аз куҷоӣ?",kk:"Қайдансың?",ky:"Кайдансың?",tr:"Nerelisin?",tk:"Nireden?"}},
+ {who:'you',en:'I am from Russia. And you?',ru:'Я из России. А ты?',t:{tt:"Мин Россиядән. Ә син?",uz:"Men Rossiyadan. Siz-chi?",tg:"Ман аз Русия. Ту чӣ?",kk:"Мен Ресейден. Ал сен?",ky:"Мен Орусиядан. А сен?",tr:"Rusya'danım. Ya sen?",tk:"Men Russiýadan. Sen?"}},
+ {who:'new',en:'I am from Canada. What do you do?',ru:'Я из Канады. Чем занимаешься?',t:{tt:"Мин Канададан. Нәрсә белән шөгыльләнәсең?",uz:"Men Kanadadan. Nima ish qilasiz?",tg:"Ман аз Канада. Чӣ кор мекунӣ?",kk:"Мен Канададан. Немен айналысасың?",ky:"Мен Канададан. Эмне менен алектенесиң?",tr:"Kanada'danım. Ne iş yapıyorsun?",tk:"Men Kanadadan. Näme iş edýärsiň?"}},
+ {who:'you',en:'I work with computers.',ru:'Я работаю с компьютерами.',t:{tt:"Мин компьютерлар белән эшлим.",uz:"Men kompyuterlar bilan ishlayman.",tg:"Ман бо компютерҳо кор мекунам.",kk:"Мен компьютерлермен жұмыс істеймін.",ky:"Мен компьютерлер менен иштейм.",tr:"Bilgisayarlarla çalışıyorum.",tk:"Men kompýuterler bilen işleýärin."}}
 ]},
 {id:'work',name:'На работе',em:'💼',lvl:'A2',lines:[
- {who:'boss',en:'Good morning. Are you ready for the meeting?',ru:'Доброе утро. Готов к встрече?'},
- {who:'you',en:'Yes, I am ready.',ru:'Да, я готов.'},
- {who:'boss',en:'Can you send me the file?',ru:'Можешь прислать файл?'},
- {who:'you',en:'Sure. I will send it now.',ru:'Конечно. Сейчас отправлю.'},
- {who:'boss',en:'Let us take a break at three.',ru:'Сделаем перерыв в три.'},
- {who:'you',en:'Good idea. See you then.',ru:'Хорошая идея. До встречи.'}
+ {who:'boss',en:'Good morning. Are you ready for the meeting?',ru:'Доброе утро. Готов к встрече?',t:{tt:"Хәерле иртә. Җыелышка әзерме?",uz:"Xayrli tong. Yig‘ilishga tayyormisiz?",tg:"Субҳ ба хайр. Ба ҷаласа омодаӣ?",kk:"Қайырлы таң. Жиналысқа дайынсың ба?",ky:"Кайырлуу таң. Жыйналышка даярсыңбы?",tr:"Günaydın. Toplantıya hazır mısın?",tk:"Ertiriňiz haýyrly. Ýygnaga taýýarmy?"}},
+ {who:'you',en:'Yes, I am ready.',ru:'Да, я готов.',t:{tt:"Әйе, мин әзер.",uz:"Ha, men tayyorman.",tg:"Ҳа, ман омодаам.",kk:"Иә, мен дайынмын.",ky:"Ооба, мен даярмын.",tr:"Evet, hazırım.",tk:"Hawa, men taýýar."}},
+ {who:'boss',en:'Can you send me the file?',ru:'Можешь прислать файл?',t:{tt:"Миңа файл җибәрә аласыңмы?",uz:"Menga fayl yubora olasizmi?",tg:"Ба ман файл фиристода метавонӣ?",kk:"Маған файл жібере аласың ба?",ky:"Мага файл жөнөтө аласыңбы?",tr:"Bana dosyayı gönderebilir misin?",tk:"Maňa faýl iberip bilersiňmi?"}},
+ {who:'you',en:'Sure. I will send it now.',ru:'Конечно. Сейчас отправлю.',t:{tt:"Әлбәттә. Хәзер җибәрәм.",uz:"Albatta. Hozir yuboraman.",tg:"Албатта. Ҳозир мефиристам.",kk:"Әрине. Қазір жіберемін.",ky:"Албетте. Азыр жөнөтөм.",tr:"Elbette. Şimdi gönderiyorum.",tk:"Elbetde. Häzir iberýärin."}},
+ {who:'boss',en:'Let us take a break at three.',ru:'Сделаем перерыв в три.',t:{tt:"Өчтә тәнәфес ясыйк.",uz:"Uchda tanaffus qilamiz.",tg:"Дар соати се танаффус мекунем.",kk:"Үште үзіліс жасайық.",ky:"Үчтө тыныгуу жасайлы.",tr:"Üçte mola verelim.",tk:"Üçde arakesme edeliň."}},
+ {who:'you',en:'Good idea. See you then.',ru:'Хорошая идея. До встречи.',t:{tt:"Яхшы фикер. Очрашканчы.",uz:"Yaxshi fikr. Ko‘rishguncha.",tg:"Фикри хуб. То дидор.",kk:"Жақсы ой. Кездескенше.",ky:"Жакшы ой. Жолукканча.",tr:"İyi fikir. Görüşürüz.",tk:"Gowy pikir. Duşuşýança."}}
 ]},
 {id:'doctor',name:'У врача',em:'🩺',lvl:'A2',lines:[
  {who:'doctor',en:'What is the problem?',ru:'Что беспокоит?'},
@@ -66,68 +66,68 @@ const DLG=[
  {who:'you',en:'What is the wifi password?',ru:'Какой пароль от вайфая?'}
 ]},
 {id:'phone',name:'По телефону',em:'📱',lvl:'A2',lines:[
- {who:'caller',en:'Hello. Is this Ikrom?',ru:'Здравствуйте. Это Икром?'},
- {who:'you',en:'Yes, speaking.',ru:'Да, слушаю.'},
- {who:'caller',en:'I am calling about your order.',ru:'Звоню по вашему заказу.'},
- {who:'you',en:'Could you speak slower, please?',ru:'Говорите медленнее, пожалуйста.'},
- {who:'caller',en:'Of course. Your order is ready.',ru:'Конечно. Ваш заказ готов.'},
- {who:'you',en:'Great. I will come tomorrow.',ru:'Отлично. Приду завтра.'}
+ {who:'caller',en:'Hello. Is this Ikrom?',ru:'Здравствуйте. Это Икром?',t:{tt:"Исәнмесез. Бу Икроммы?",uz:"Salom. Bu Ikrommi?",tg:"Салом. Ин Икром аст?",kk:"Сәлеметсіз бе. Бұл Икром ба?",ky:"Саламатсызбы. Бул Икромбу?",tr:"Merhaba. Ikrom mu?",tk:"Salam. Bu Ikrommy?"}},
+ {who:'you',en:'Yes, speaking.',ru:'Да, слушаю.',t:{tt:"Әйе, тыңлыйм.",uz:"Ha, eshitaman.",tg:"Ҳа, мешунавам.",kk:"Иә, тыңдаймын.",ky:"Ооба, угуп жатам.",tr:"Evet, buyurun.",tk:"Hawa, diňleýärin."}},
+ {who:'caller',en:'I am calling about your order.',ru:'Звоню по вашему заказу.',t:{tt:"Заказыгыз буенча шалтыратам.",uz:"Buyurtmangiz haqida qo‘ng‘iroq qilyapman.",tg:"Дар бораи фармоишатон занг мезанам.",kk:"Тапсырысыңыз бойынша қоңырау шалып тұрмын.",ky:"Заказыңыз боюнча чалып жатам.",tr:"Siparişiniz hakkında arıyorum.",tk:"Sargydyňyz barada jaň edýärin."}},
+ {who:'you',en:'Could you speak slower, please?',ru:'Говорите медленнее, пожалуйста.',t:{tt:"Акрынрак сөйләгез, зинһар.",uz:"Sekinroq gapiring, iltimos.",tg:"Оҳистатар гап занед, лутфан.",kk:"Баяуырақ сөйлеңіз, өтінемін.",ky:"Жайыраак сүйлөңүз, сураныч.",tr:"Daha yavaş konuşur musunuz, lütfen?",tk:"Has ýuwaş gepleň, haýyş."}},
+ {who:'caller',en:'Of course. Your order is ready.',ru:'Конечно. Ваш заказ готов.',t:{tt:"Әлбәттә. Заказыгыз әзер.",uz:"Albatta. Buyurtmangiz tayyor.",tg:"Албатта. Фармоиши шумо омода.",kk:"Әрине. Тапсырысыңыз дайын.",ky:"Албетте. Заказыңыз даяр.",tr:"Elbette. Siparişiniz hazır.",tk:"Elbetde. Sargydyňyz taýýar."}},
+ {who:'you',en:'Great. I will come tomorrow.',ru:'Отлично. Приду завтра.',t:{tt:"Бик яхшы. Иртәгә киләм.",uz:"Ajoyib. Ertaga kelaman.",tg:"Аъло. Фардо меоям.",kk:"Тамаша. Ертең келемін.",ky:"Мыкты. Эртең келем.",tr:"Harika. Yarın geleceğim.",tk:"Ajaýyp. Ertir gelerin."}}
 ]},
 {id:'friends',name:'С друзьями',em:'🎉',lvl:'B1',lines:[
- {who:'friend',en:'Hey! Wanna grab a coffee?',ru:'Эй! Хочешь взять кофе?'},
- {who:'you',en:'Sure. I am gonna finish work at five.',ru:'Конечно. Я закончу работу в пять.'},
- {who:'friend',en:'Cool. We gotta try that new place.',ru:'Круто. Надо попробовать то новое место.'},
- {who:'you',en:"Sounds good. I ain't been there yet.",ru:'Звучит хорошо. Я там ещё не был.'},
- {who:'friend',en:'You are gonna love it.',ru:'Тебе понравится.'},
- {who:'you',en:'Alright. See you at five.',ru:'Ладно. До пяти.'}
+ {who:'friend',en:'Hey! Wanna grab a coffee?',ru:'Эй! Хочешь взять кофе?',t:{tt:"Әй! Кофе эчәбезме?",uz:"Hey! Kofe ichamizmi?",tg:"Ҳей! Қаҳва менӯшем?",kk:"Әй! Кофе ішеміз бе?",ky:"Эй! Кофе ичебизби?",tr:"Hey! Kahve içelim mi?",tk:"Heý! Kofe içeliňmi?"}},
+ {who:'you',en:'Sure. I am gonna finish work at five.',ru:'Конечно. Я закончу работу в пять.',t:{tt:"Әлбәттә. Эшне биштә тәмамлыйм.",uz:"Albatta. Ishni beshda tugataman.",tg:"Албатта. Корро дар панҷ тамом мекунам.",kk:"Әрине. Жұмысты бесте бітіремін.",ky:"Албетте. Ишти беште бүтүрөм.",tr:"Olur. İşi beşte bitireceğim.",tk:"Elbetde. Işi bäşde gutarýaryn."}},
+ {who:'friend',en:'Cool. We gotta try that new place.',ru:'Круто. Надо попробовать то новое место.',t:{tt:"Шәп. Теге яңа урынны сынарга кирәк.",uz:"Zo‘r. Tegi yangi joyni sinab ko‘rish kerak.",tg:"Аъло. Он ҷои навро санҷидан лозим.",kk:"Керемет. Анау жаңа орынды байқап көру керек.",ky:"Мыкты. Тиги жаңы жерди сынап көрүү керек.",tr:"Harika. Şu yeni mekânı denemeliyiz.",tk:"Ajaýyp. Şol täze ýeri synap görmeli."}},
+ {who:'you',en:"Sounds good. I ain't been there yet.",ru:'Звучит хорошо. Я там ещё не был.',t:{tt:"Яхшы яңгырый. Мин анда әле булмадым.",uz:"Yaxshi eshitiladi. Men u yerda hali bo‘lmadim.",tg:"Хуб садо медиҳад. Ман дар он ҷо ҳанӯз набудам.",kk:"Жақсы естіледі. Мен ол жерде әлі болмадым.",ky:"Жакшы угулат. Мен ал жерде али болгон жокмун.",tr:"Kulağa hoş geliyor. Oraya henüz gitmedim.",tk:"Gowy eşidilýär. Men ol ýerde entek bolmadym."}},
+ {who:'friend',en:'You are gonna love it.',ru:'Тебе понравится.',t:{tt:"Сиңа ошар.",uz:"Senga yoqadi.",tg:"Ба ту маъқул мешавад.",kk:"Саған ұнайды.",ky:"Сага жакат.",tr:"Bayılacaksın.",tk:"Saňa ýakar."}},
+ {who:'you',en:'Alright. See you at five.',ru:'Ладно. До пяти.',t:{tt:"Ярар. Биштә очрашабыз.",uz:"Mayli. Beshda ko‘rishamiz.",tg:"Майлаш. Дар панҷ мебинем.",kk:"Жарайды. Бесте кездесеміз.",ky:"Макул. Беште жолугабыз.",tr:"Tamam. Beşte görüşürüz.",tk:"Bolýar. Bäşde duşuşarys."}}
 ]},
 {id:'airport',name:'В аэропорту',em:'✈️',lvl:'A2',goal:'Пройти регистрацию и найти выход на посадку.',lines:[
- {who:'desk',en:'Good morning. Your passport and ticket, please.',ru:'Доброе утро. Паспорт и билет, пожалуйста.'},
- {who:'you',en:'Here you are. I have one suitcase.',ru:'Вот. У меня один чемодан.'},
- {who:'desk',en:'Window or aisle seat?',ru:'Место у окна или у прохода?'},
- {who:'you',en:'Window, please. Where is the gate?',ru:'У окна, пожалуйста. Где выход на посадку?'},
- {who:'desk',en:'Gate twelve. Boarding at nine forty.',ru:'Выход двенадцать. Посадка в девять сорок.'},
- {who:'you',en:'Thank you. Have a nice day.',ru:'Спасибо. Хорошего дня.'}
+ {who:'desk',en:'Good morning. Your passport and ticket, please.',ru:'Доброе утро. Паспорт и билет, пожалуйста.',t:{tt:"Хәерле иртә. Паспорт һәм билет, зинһар.",uz:"Xayrli tong. Pasport va chipta, iltimos.",tg:"Субҳ ба хайр. Шиноснома ва чипта, лутфан.",kk:"Қайырлы таң. Паспорт пен билет, өтінемін.",ky:"Кайырлуу таң. Паспорт жана билет, сураныч.",tr:"Günaydın. Pasaport ve bilet, lütfen.",tk:"Ertiriňiz haýyrly. Pasport we bilet, haýyş."}},
+ {who:'you',en:'Here you are. I have one suitcase.',ru:'Вот. У меня один чемодан.',t:{tt:"Мә. Минем бер чемодан.",uz:"Marhamat. Menda bitta chamadon bor.",tg:"Марҳамат. Ман як чамадон дорам.",kk:"Мінекейіңіз. Менде бір чемодан бар.",ky:"Мынаңыз. Менде бир чемодан бар.",tr:"Buyurun. Bir bavulum var.",tk:"Ine. Mende bir çemodan bar."}},
+ {who:'desk',en:'Window or aisle seat?',ru:'Место у окна или у прохода?',t:{tt:"Тәрәзә янындамы яки юлак янындамы?",uz:"Deraza yonidami yoki yo‘lak yonidami?",tg:"Назди тиреза ё назди роҳрав?",kk:"Терезе жанында ма, әлде жол жанында ма?",ky:"Терезе жанындабы же жол жанындабы?",tr:"Pencere kenarı mı, koridor mu?",tk:"Penjire ýanyndamy ýa-da ýol ýanyndamy?"}},
+ {who:'you',en:'Window, please. Where is the gate?',ru:'У окна, пожалуйста. Где выход на посадку?',t:{tt:"Тәрәзә янында, зинһар. Чыгу кайда?",uz:"Deraza yonida, iltimos. Chiqish qayerda?",tg:"Назди тиреза, лутфан. Баромадгоҳ куҷост?",kk:"Терезе жанында, өтінемін. Шығу қайда?",ky:"Терезе жанында, сураныч. Чыгуу кайда?",tr:"Pencere kenarı, lütfen. Kapı nerede?",tk:"Penjire ýanynda, haýyş. Çykyş nirede?"}},
+ {who:'desk',en:'Gate twelve. Boarding at nine forty.',ru:'Выход двенадцать. Посадка в девять сорок.',t:{tt:"Уникенче чыгу. Утырту тугызда кырык минутта.",uz:"O‘n ikkinchi chiqish. Chiqish to‘qqiz qirqda.",tg:"Баромадгоҳи дувоздаҳ. Савор шудан дар нӯҳу чил.",kk:"Он екінші шығу. Отырғызу тоғыз қырықта.",ky:"Он экинчи чыгуу. Отургузуу тогуз кыркда.",tr:"Kapı on iki. Biniş dokuz kırkta.",tk:"On ikinji çykyş. Münüş dokuz kyrkda."}},
+ {who:'you',en:'Thank you. Have a nice day.',ru:'Спасибо. Хорошего дня.',t:{tt:"Рәхмәт. Яхшы көн телим.",uz:"Rahmat. Yaxshi kun tilayman.",tg:"Раҳмат. Рӯзи хуш орзумандам.",kk:"Рақмет. Жақсы күн тілеймін.",ky:"Рахмат. Жакшы күн каалайм.",tr:"Teşekkürler. İyi günler.",tk:"Sag boluň. Gowy gün arzuw edýärin."}}
 ]},
 {id:'doctor',name:'У врача',em:'🩺',lvl:'A2',goal:'Описать симптомы и понять назначения.',lines:[
- {who:'doctor',en:'What seems to be the problem?',ru:'Что беспокоит?'},
- {who:'you',en:'I have a headache and a fever.',ru:'У меня болит голова и температура.'},
- {who:'doctor',en:'How long have you felt like this?',ru:'Как давно это началось?'},
- {who:'you',en:'Since yesterday evening.',ru:'Со вчерашнего вечера.'},
- {who:'doctor',en:'Take this medicine twice a day and rest.',ru:'Принимайте это лекарство дважды в день и отдыхайте.'},
- {who:'you',en:'Thank you, doctor. Should I drink more water?',ru:'Спасибо, доктор. Пить больше воды?'}
+ {who:'doctor',en:'What seems to be the problem?',ru:'Что беспокоит?',t:{tt:"Нәрсә борчый?",uz:"Nima bezovta qilyapti?",tg:"Чӣ шуморо нороҳат мекунад?",kk:"Не мазалайды?",ky:"Эмне тынчсыздандырат?",tr:"Sorun nedir?",tk:"Näme biynjalyk edýär?"}},
+ {who:'you',en:'I have a headache and a fever.',ru:'У меня болит голова и температура.',t:{tt:"Башым авырта һәм температурам бар.",uz:"Boshim og‘riyapti va haroratim bor.",tg:"Сарам дард мекунад ва табам ҳаст.",kk:"Басым ауырады және қызуым бар.",ky:"Башым ооруйт жана ысытмам бар.",tr:"Başım ağrıyor ve ateşim var.",tk:"Kelläm agyrýar we gyzgynym bar."}},
+ {who:'doctor',en:'How long have you felt like this?',ru:'Как давно это началось?',t:{tt:"Бу кайчаннан бирле?",uz:"Bu qachondan beri?",tg:"Ин аз кай боз аст?",kk:"Бұл қашаннан бері?",ky:"Бул качандан бери?",tr:"Bu ne zamandan beri?",tk:"Bu haçandan bäri?"}},
+ {who:'you',en:'Since yesterday evening.',ru:'Со вчерашнего вечера.',t:{tt:"Кичә кичтән бирле.",uz:"Kechagi kechdan beri.",tg:"Аз дишаб шаб.",kk:"Кешегі кештен бері.",ky:"Кечээ кечтен бери.",tr:"Dün akşamdan beri.",tk:"Düýn agşamdan bäri."}},
+ {who:'doctor',en:'Take this medicine twice a day and rest.',ru:'Принимайте это лекарство дважды в день и отдыхайте.',t:{tt:"Бу даруны көнгә ике тапкыр эчегез һәм ял итегез.",uz:"Bu dorini kuniga ikki marta iching va dam oling.",tg:"Ин доруро рӯзе ду бор нӯшед ва истироҳат кунед.",kk:"Бұл дәріні күніне екі рет ішіңіз және демалыңыз.",ky:"Бул дарыны күнүнө эки жолу ичиңиз жана эс алыңыз.",tr:"Bu ilacı günde iki kez alın ve dinlenin.",tk:"Bu dermany günde iki gezek içiň we dynç alyň."}},
+ {who:'you',en:'Thank you, doctor. Should I drink more water?',ru:'Спасибо, доктор. Пить больше воды?',t:{tt:"Рәхмәт, доктор. Күбрәк су эчәргәме?",uz:"Rahmat, doktor. Ko‘proq suv ichaymi?",tg:"Раҳмат, духтур. Оби бештар нӯшам?",kk:"Рақмет, дәрігер. Көбірек су ішейін бе?",ky:"Рахмат, доктор. Көбүрөөк суу ичейинби?",tr:"Teşekkürler, doktor. Daha fazla su içmeli miyim?",tk:"Sag boluň, doktor. Köpräk suw içeýinmi?"}}
 ]},
 {id:'interview',name:'Собеседование',em:'💼',lvl:'B1',goal:'Рассказать об опыте и задать вопрос о работе.',lines:[
- {who:'boss',en:'Tell me about your experience.',ru:'Расскажите о вашем опыте.'},
- {who:'you',en:'I have five years of experience in sales.',ru:'У меня пять лет опыта в продажах.'},
- {who:'boss',en:'Why do you want this job?',ru:'Почему вы хотите эту работу?'},
- {who:'you',en:'I like your products and I want to grow.',ru:'Мне нравятся ваши продукты, и я хочу расти.'},
- {who:'boss',en:'Can you start on Monday?',ru:'Можете начать в понедельник?'},
- {who:'you',en:'Yes. What are the working hours?',ru:'Да. Какие рабочие часы?'}
+ {who:'boss',en:'Tell me about your experience.',ru:'Расскажите о вашем опыте.',t:{tt:"Тәҗрибәгез турында сөйләгез.",uz:"Tajribangiz haqida gapirib bering.",tg:"Дар бораи таҷрибаатон нақл кунед.",kk:"Тәжірибеңіз туралы айтыңыз.",ky:"Тажрыйбаңыз жөнүндө айтыңыз.",tr:"Deneyiminizden bahsedin.",tk:"Tejribäňiz barada gürrüň beriň."}},
+ {who:'you',en:'I have five years of experience in sales.',ru:'У меня пять лет опыта в продажах.',t:{tt:"Сатуда биш ел тәҗрибәм бар.",uz:"Sotuvda besh yillik tajribam bor.",tg:"Дар фурӯш панҷ сол таҷриба дорам.",kk:"Сатуда бес жыл тәжірибем бар.",ky:"Сатууда беш жыл тажрыйбам бар.",tr:"Satışta beş yıllık deneyimim var.",tk:"Satuwda bäş ýyllyk tejribäm bar."}},
+ {who:'boss',en:'Why do you want this job?',ru:'Почему вы хотите эту работу?',t:{tt:"Ни өчен бу эшне телисез?",uz:"Nega bu ishni xohlaysiz?",tg:"Чаро ин корро мехоҳед?",kk:"Неге бұл жұмысты қалайсыз?",ky:"Эмне үчүн бул ишти каалайсыз?",tr:"Bu işi neden istiyorsunuz?",tk:"Näme üçin bu işi isleýärsiňiz?"}},
+ {who:'you',en:'I like your products and I want to grow.',ru:'Мне нравятся ваши продукты, и я хочу расти.',t:{tt:"Продуктларыгыз ошый, үсәсем килә.",uz:"Mahsulotlaringiz yoqadi va o‘sishni xohlayman.",tg:"Маҳсулоти шумо маъқул аст ва мехоҳам рушд кунам.",kk:"Өнімдеріңіз ұнайды, өскім келеді.",ky:"Продуктуларыңыз жакат, өсүүнү каалайм.",tr:"Ürünlerinizi beğeniyorum ve büyümek istiyorum.",tk:"Önümleriňiz ýakýar, ösmek isleýärin."}},
+ {who:'boss',en:'Can you start on Monday?',ru:'Можете начать в понедельник?',t:{tt:"Дүшәмбе башлый аласызмы?",uz:"Dushanba kuni boshlay olasizmi?",tg:"Рӯзи душанбе оғоз карда метавонед?",kk:"Дүйсенбіде бастай аласыз ба?",ky:"Дүйшөмбүдө баштай аласызбы?",tr:"Pazartesi başlayabilir misiniz?",tk:"Duşenbe başlap bilersiňizmi?"}},
+ {who:'you',en:'Yes. What are the working hours?',ru:'Да. Какие рабочие часы?',t:{tt:"Әйе. Эш сәгатьләре нинди?",uz:"Ha. Ish soatlari qanday?",tg:"Ҳа. Соатҳои корӣ чӣ гунаанд?",kk:"Иә. Жұмыс сағаттары қандай?",ky:"Ооба. Иш сааттары кандай?",tr:"Evet. Çalışma saatleri nedir?",tk:"Hawa. Iş sagatlary näme?"}}
 ]},
 {id:'restaurant',name:'В ресторане',em:'🍽️',lvl:'A2',goal:'Заказать столик и еду, попросить счёт.',lines:[
- {who:'waiter',en:'Good evening. A table for how many?',ru:'Добрый вечер. Столик на сколько человек?'},
- {who:'you',en:'For two, please. Can I see the menu?',ru:'На двоих, пожалуйста. Можно меню?'},
- {who:'waiter',en:'Of course. Are you ready to order?',ru:'Конечно. Готовы заказать?'},
- {who:'you',en:'Yes. I would like the soup and a salad.',ru:'Да. Я бы хотел суп и салат.'},
- {who:'waiter',en:'Anything to drink?',ru:'Что-нибудь пить?'},
- {who:'you',en:'Water, please. And the bill later.',ru:'Воду, пожалуйста. И счёт позже.'}
+ {who:'waiter',en:'Good evening. A table for how many?',ru:'Добрый вечер. Столик на сколько человек?',t:{tt:"Хәерле кич. Өстәл ничә кешегә?",uz:"Xayrli kech. Stol necha kishiga?",tg:"Шоми хуш. Миз барои чанд нафар?",kk:"Қайырлы кеш. Үстел неше адамға?",ky:"Кайырлуу кеч. Стол канча адамга?",tr:"İyi akşamlar. Masa kaç kişilik?",tk:"Agşamyňyz haýyrly. Stol näçe adama?"}},
+ {who:'you',en:'For two, please. Can I see the menu?',ru:'На двоих, пожалуйста. Можно меню?',t:{tt:"Ике кешегә, зинһар. Менюны карый аламмы?",uz:"Ikki kishiga, iltimos. Menyuni ko‘rsam bo‘ladimi?",tg:"Барои ду нафар, лутфан. Менюро дида метавонам?",kk:"Екі адамға, өтінемін. Мәзірді көрсем бола ма?",ky:"Эки адамга, сураныч. Менюну көрсөм болобу?",tr:"İki kişilik, lütfen. Menüyü görebilir miyim?",tk:"Iki adama, haýyş. Menýuny görüp bilerinmi?"}},
+ {who:'waiter',en:'Of course. Are you ready to order?',ru:'Конечно. Готовы заказать?',t:{tt:"Әлбәттә. Заказ итәргә әзерме?",uz:"Albatta. Buyurtma berishga tayyormisiz?",tg:"Албатта. Барои фармоиш омодаед?",kk:"Әрине. Тапсырыс беруге дайынсыз ба?",ky:"Албетте. Заказ кылууга даярсызбы?",tr:"Elbette. Sipariş vermeye hazır mısınız?",tk:"Elbetde. Sargyt etmäge taýýarmy?"}},
+ {who:'you',en:'Yes. I would like the soup and a salad.',ru:'Да. Я бы хотел суп и салат.',t:{tt:"Әйе. Мин аш һәм салат алыр идем.",uz:"Ha. Men sho‘rva va salat olardim.",tg:"Ҳа. Ман шӯрбо ва салат мехостам.",kk:"Иә. Мен сорпа мен салат алар едім.",ky:"Ооба. Мен шорпо жана салат алмакмын.",tr:"Evet. Çorba ve salata alacağım.",tk:"Hawa. Men çorba we salat alardym."}},
+ {who:'waiter',en:'Anything to drink?',ru:'Что-нибудь пить?',t:{tt:"Эчәргә берәр нәрсә?",uz:"Ichishga biror narsa?",tg:"Ягон чиз барои нӯшидан?",kk:"Ішетін бірдеңе?",ky:"Ичкенге бир нерсе?",tr:"İçecek bir şey?",tk:"Içer ýaly bir zat?"}},
+ {who:'you',en:'Water, please. And the bill later.',ru:'Воду, пожалуйста. И счёт позже.',t:{tt:"Су, зинһар. Хисап соңрак.",uz:"Suv, iltimos. Hisob keyinroq.",tg:"Об, лутфан. Ҳисоб баъдтар.",kk:"Су, өтінемін. Есеп кейінірек.",ky:"Суу, сураныч. Эсеп кийинчерээк.",tr:"Su, lütfen. Hesap sonra.",tk:"Suw, haýyş. Hasap soňrak."}}
 ]},
 {id:'hotel',name:'Заселение в отель',em:'🏨',lvl:'A2',goal:'Заселиться по брони и уточнить детали.',lines:[
- {who:'desk',en:'Welcome. Do you have a reservation?',ru:'Добро пожаловать. У вас есть бронь?'},
- {who:'you',en:'Yes, under the name Ikrom. Two nights.',ru:'Да, на имя Икром. Две ночи.'},
- {who:'desk',en:'Your room is on the third floor. Breakfast is from seven.',ru:'Ваш номер на третьем этаже. Завтрак с семи.'},
- {who:'you',en:'Is the Wi-Fi free? What is the password?',ru:'Вай-фай бесплатный? Какой пароль?'},
- {who:'desk',en:'Yes, it is free. The password is on your key card.',ru:'Да, бесплатный. Пароль на ключ-карте.'},
- {who:'you',en:'Great. What time is checkout?',ru:'Отлично. Во сколько выезд?'}
+ {who:'desk',en:'Welcome. Do you have a reservation?',ru:'Добро пожаловать. У вас есть бронь?',t:{tt:"Рәхим итегез. Бронь бармы?",uz:"Xush kelibsiz. Bron bormi?",tg:"Хуш омадед. Брон доред?",kk:"Қош келдіңіз. Бронь бар ма?",ky:"Кош келиңиз. Бронь барбы?",tr:"Hoş geldiniz. Rezervasyonunuz var mı?",tk:"Hoş geldiňiz. Bron barmy?"}},
+ {who:'you',en:'Yes, under the name Ikrom. Two nights.',ru:'Да, на имя Икром. Две ночи.',t:{tt:"Әйе, Икром исеменә. Ике төн.",uz:"Ha, Ikrom nomiga. Ikki kecha.",tg:"Ҳа, ба номи Икром. Ду шаб.",kk:"Иә, Икром атына. Екі түн.",ky:"Ооба, Икром атына. Эки түн.",tr:"Evet, Ikrom adına. İki gece.",tk:"Hawa, Ikrom adyna. Iki gije."}},
+ {who:'desk',en:'Your room is on the third floor. Breakfast is from seven.',ru:'Ваш номер на третьем этаже. Завтрак с семи.',t:{tt:"Сезнең номер өченче катта. Иртәнге аш җидедән.",uz:"Xonangiz uchinchi qavatda. Nonushta yettidan.",tg:"Хуҷраи шумо дар ошёнаи сеюм. Ноништа аз ҳафт.",kk:"Бөлмеңіз үшінші қабатта. Таңғы ас жетіден.",ky:"Бөлмөңүз үчүнчү кабатта. Эртең мененки тамак жетиден.",tr:"Odanız üçüncü katta. Kahvaltı yediden.",tk:"Otagyňyz üçünji gatda. Ertirlik ýediden."}},
+ {who:'you',en:'Is the Wi-Fi free? What is the password?',ru:'Вай-фай бесплатный? Какой пароль?',t:{tt:"Wi-Fi бушлаймы? Пароль нинди?",uz:"Wi-Fi bepulmi? Parol qanday?",tg:"Wi-Fi ройгон аст? Парол чист?",kk:"Wi-Fi тегін бе? Құпиясөз қандай?",ky:"Wi-Fi акысызбы? Сырсөз кандай?",tr:"Wi-Fi ücretsiz mi? Şifre nedir?",tk:"Wi-Fi mugtmy? Parol näme?"}},
+ {who:'desk',en:'Yes, it is free. The password is on your key card.',ru:'Да, бесплатный. Пароль на ключ-карте.',t:{tt:"Әйе, бушлай. Пароль ачкыч-картада.",uz:"Ha, bepul. Parol kalit-kartada.",tg:"Ҳа, ройгон. Парол дар корти калид.",kk:"Иә, тегін. Құпиясөз кілт-картада.",ky:"Ооба, акысыз. Сырсөз ачкыч-картада.",tr:"Evet, ücretsiz. Şifre anahtar kartınızda.",tk:"Hawa, mugt. Parol açar-kartada."}},
+ {who:'you',en:'Great. What time is checkout?',ru:'Отлично. Во сколько выезд?',t:{tt:"Бик яхшы. Чыгу ничәдә?",uz:"Ajoyib. Chiqish soat nechada?",tg:"Аъло. Баромадан соати чанд?",kk:"Тамаша. Шығу сағат нешеде?",ky:"Мыкты. Чыгуу саат канчада?",tr:"Harika. Çıkış saati kaçta?",tk:"Ajaýyp. Çykyş sagat näçede?"}}
 ]},
 {id:'return',name:'Возврат товара',em:'📦',lvl:'A2',goal:'Вернуть товар и получить возврат средств.',lines:[
- {who:'seller',en:'Hello. How can I help you?',ru:'Здравствуйте. Чем помочь?'},
- {who:'you',en:'I would like to return this shirt. It is too small.',ru:'Я хочу вернуть эту рубашку. Она мала.'},
- {who:'seller',en:'Do you have the receipt?',ru:'У вас есть чек?'},
- {who:'you',en:'Yes, here it is. Can I get a refund?',ru:'Да, вот. Могу я получить возврат?'},
- {who:'seller',en:'Of course. The refund goes to your card.',ru:'Конечно. Возврат придёт на карту.'},
- {who:'you',en:'Thank you. How long will it take?',ru:'Спасибо. Сколько это займёт?'}
+ {who:'seller',en:'Hello. How can I help you?',ru:'Здравствуйте. Чем помочь?',t:{tt:"Исәнмесез. Ничек ярдәм итәргә?",uz:"Salom. Qanday yordam beraman?",tg:"Салом. Чӣ гуна кӯмак кунам?",kk:"Сәлеметсіз бе. Қалай көмектесемін?",ky:"Саламатсызбы. Кантип жардам берем?",tr:"Merhaba. Nasıl yardımcı olabilirim?",tk:"Salam. Nähili kömek edeýin?"}},
+ {who:'you',en:'I would like to return this shirt. It is too small.',ru:'Я хочу вернуть эту рубашку. Она мала.',t:{tt:"Бу күлмәкне кайтарасым килә. Ул бик кечкенә.",uz:"Bu ko‘ylakni qaytarmoqchiman. U juda kichik.",tg:"Мехоҳам ин куртаро баргардонам. Он хеле хурд аст.",kk:"Бұл жейдені қайтарғым келеді. Ол тым кіші.",ky:"Бул көйнөктү кайтаргым келет. Ал өтө кичине.",tr:"Bu gömleği iade etmek istiyorum. Çok küçük.",tk:"Bu köýnegi gaýtarmak isleýärin. Ol gaty kiçi."}},
+ {who:'seller',en:'Do you have the receipt?',ru:'У вас есть чек?',t:{tt:"Чек бармы?",uz:"Chek bormi?",tg:"Чек доред?",kk:"Чек бар ма?",ky:"Чек барбы?",tr:"Fişiniz var mı?",tk:"Çek barmy?"}},
+ {who:'you',en:'Yes, here it is. Can I get a refund?',ru:'Да, вот. Могу я получить возврат?',t:{tt:"Әйе, мә. Акчаны кайтара аламмы?",uz:"Ha, marhamat. Pulni qaytarib olsam bo‘ladimi?",tg:"Ҳа, марҳамат. Пулро баргардонида метавонам?",kk:"Иә, мінекейіңіз. Ақшаны қайтара аламын ба?",ky:"Ооба, мынаңыз. Акчаны кайтара аламбы?",tr:"Evet, buyurun. Para iadesi alabilir miyim?",tk:"Hawa, ine. Puly yzyna alyp bilerinmi?"}},
+ {who:'seller',en:'Of course. The refund goes to your card.',ru:'Конечно. Возврат придёт на карту.',t:{tt:"Әлбәттә. Кайтару картага киләчәк.",uz:"Albatta. Qaytarilgan pul kartangizga tushadi.",tg:"Албатта. Бозгашт ба корти шумо меояд.",kk:"Әрине. Қайтарым картаңызға түседі.",ky:"Албетте. Кайтаруу картаңызга түшөт.",tr:"Elbette. İade kartınıza gelecek.",tk:"Elbetde. Gaýtarylýan pul kartyňyza geler."}},
+ {who:'you',en:'Thank you. How long will it take?',ru:'Спасибо. Сколько это займёт?',t:{tt:"Рәхмәт. Бу күпме вакыт алыр?",uz:"Rahmat. Bu qancha vaqt oladi?",tg:"Раҳмат. Ин чанд вақт мегирад?",kk:"Рақмет. Бұл қанша уақыт алады?",ky:"Рахмат. Бул канча убакыт алат?",tr:"Teşekkürler. Ne kadar sürer?",tk:"Sag boluň. Bu näçe wagt alar?"}}
 ]}
 ];
 /* B29: из двух диалогов с одним id оставляем новый. */
