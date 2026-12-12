@@ -1,0 +1,22 @@
+'use strict';
+const {test,expect}=require('@playwright/test');
+const {openApp}=require('./helpers');
+test('B33: consent is reachable and blocks the call until accepted',async({page})=>{
+  await openApp(page);
+  let hits=0;
+  await page.route('**api.mymemory.translated.net/**',function(r){hits++;r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({responseData:{translatedText:'zontik'}})})});
+  await page.evaluate(function(){window.FoxExtras.voc()});
+  await page.fill('#vi1','umbrella');
+  await page.click('#vauto');
+  await expect(page.locator('#md.on')).toHaveCount(1);
+  await expect(page.locator('#vm.on')).toHaveCount(0);
+  expect(hits).toBe(0);
+  await page.click('#trcn');
+  await expect(page.locator('#md.on')).toHaveCount(0);
+  await expect(page.locator('#vm.on')).toHaveCount(1);
+  expect(hits).toBe(0);
+  await page.click('#vauto');
+  await page.click('#trcy');
+  await expect.poll(function(){return hits},{timeout:8000}).toBeGreaterThan(0);
+  await expect(page.locator('#vi2')).toHaveValue('zontik');
+});

@@ -83,21 +83,27 @@ const FoxExtras=(()=>{
  function autoTr(){
   var en=valid(el('vi1').value);
   if(!en){FoxAudio.toast(t('ven'));return}
-  var cacheKey='tr_'+S.lang+'_'+en.toLowerCase();
-  try{
-   var c=localStorage.getItem(cacheKey);
-   if(c){el('vi2').value=c;return}
-  }catch(e){}
-  var pair='en|'+(S.lang==='ru'?'ru':S.lang);
-  var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(en)+'&langpair='+encodeURIComponent(pair);
+  var ck='tr_'+S.lang+'_'+en.toLowerCase();
+  try{var c=localStorage.getItem(ck);if(c){el('vi2').value=c;return}}catch(e){}
+  if(!S.trConsent){askTrConsent(en);return}
+  doAutoTr(en,ck);
+ }
+ function askTrConsent(en){
+  var box=el('mb'),m=el('md');if(!box||!m)return;
+  box.innerHTML='<h2>'+esc(t('trc_h'))+'</h2><p class="mut">'+esc(t('trc_p'))+'</p><div class="note">'+esc(en)+'</div>'
+   +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" id="trcy" type="button">'+esc(t('trc_y'))+'</button><button class="btn g" style="flex:1" id="trcn" type="button">'+esc(t('exit'))+'</button></div>';
+  var vm=el('vm');if(vm)vm.classList.remove('on');
+  m.classList.add('on');
+  var back=function(){m.classList.remove('on');if(vm)vm.classList.add('on')};
+  el('trcn').onclick=back;
+  el('trcy').onclick=function(){S.trConsent=1;save();back();autoTr()};
+ }
+ function doAutoTr(en,ck){
+  var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(en)+'&langpair='+encodeURIComponent('en|'+S.lang);
   FoxAudio.toast('...');
   fetch(url).then(function(r){return r.json()}).then(function(j){
    var v=j&&j.responseData&&j.responseData.translatedText;
-   if(v){
-    el('vi2').value=v;
-    try{localStorage.setItem(cacheKey,v)}catch(e){}
-    FoxAudio.toast(t('autochk'));
-   }else{FoxAudio.toast('—')}
+   if(v){el('vi2').value=v;try{localStorage.setItem(ck,v)}catch(e){}FoxAudio.toast(t('autochk'))}else{FoxAudio.toast('-')}
   }).catch(function(){FoxAudio.toast(t('nonet'))});
  }
 
