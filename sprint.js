@@ -98,10 +98,15 @@ const FoxSprint=(()=>{
   limit=S.timer==null?12:S.timer;
  /* B54/B55: спокойный без таймера, скоростной вдвое короче. */
  if(S.smode==='calm')limit=0;else if(S.smode==='fast')limit=Math.max(4,Math.round(limit/2));
+ if(limit>0)limit=Math.max(5,Math.min(30,limit+(S.adapt||0)));
   render();
   if(limit>0)startTimer();
  }
 
+ let adapt=0,missRun=0,hitRun=0;
+ /* B87: явная адаптивная рамка после серии промахов или попаданий. */
+ function b87bad(){missRun++;hitRun=0;adapt=Math.min(12,(S.adapt||0)+3);S.adapt=adapt;if(left>0)left+=3;if(missRun>=2){missRun=0;if(window.FoxAudio)FoxAudio.toast(t('warmup'))}}
+ function b87ok(){hitRun++;missRun=0;if(hitRun>=5){hitRun=0;adapt=Math.max(-6,(S.adapt||0)-2);S.adapt=adapt;if(window.FoxAudio)FoxAudio.toast(t('faster'))}}
  function startTimer(){
   left=limit;
   el('tb').style.width='100%';
@@ -173,7 +178,7 @@ const FoxSprint=(()=>{
  function win(){
   stopTimer();stopRec();
   hist(1);
-  FoxProgress.ok(last,kind,hintUsed);
+  FoxProgress.ok(last,kind,hintUsed);b87ok();
   words+=cur.e.length;
   flush();
   hap(30);
@@ -188,7 +193,7 @@ const FoxSprint=(()=>{
  function miss(timeout){
   stopTimer();stopRec();
   hist(0);
-  FoxProgress.bad(last);
+  FoxProgress.bad(last);b87bad();
   var c=S.cyc[last]||0;
   if(c<1){S.cyc[last]=c+1}else{delete S.cyc[last]}
   save();
