@@ -96,6 +96,8 @@ const FoxSprint=(()=>{
   last=p.i;cur=PHRASES[p.i];kind=p.k;
   bank=bankFor(cur);
   limit=S.timer==null?12:S.timer;
+ /* B54/B55: спокойный без таймера, скоростной вдвое короче. */
+ if(S.smode==='calm')limit=0;else if(S.smode==='fast')limit=Math.max(4,Math.round(limit/2));
   render();
   if(limit>0)startTimer();
  }

@@ -125,6 +125,8 @@ const FoxScreens=(()=>{
    +'<div class="step"><button class="pill" id="tmm" type="button" aria-label="-">−</button><b id="tmv">'+secTxt()+'</b><button class="pill" id="tmp" type="button" aria-label="+">+</button></div>'
    +'<p class="mut" style="margin-top:12px">'+t('dtx')+'</p>'
    +'<div class="g2">'+diffs.map(function(d){return '<button class="pill'+(S.diff===d[0]?' sel':'')+'" data-diff="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
+   +'<p class="mut" style="margin-top:12px">'+t('smode')+'</p>'
+   +'<div class="g2">'+[['normal','smn'],['calm','smc'],['fast','smf']].map(function(d){return '<button class="pill'+((S.smode||'normal')===d[0]?' sel':'')+'" data-smode="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
    +'</div><div class="glass setc"><h3>'+t('voice')+'</h3>'
    +'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
    +'<label class="mut slab" for="rr"><span>'+t('sp')+'</span><b id="rrv">'+x(S.rate||1)+'</b></label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
@@ -177,6 +179,7 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no)}}});
   document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();document.querySelectorAll('[data-acc]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
   document.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){S.diff=b.getAttribute('data-diff');save();document.querySelectorAll('[data-diff]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
+  document.querySelectorAll('[data-smode]').forEach(function(b){b.onclick=function(){S.smode=b.getAttribute('data-smode');save();document.querySelectorAll('[data-smode]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
   var tm=el('tmm');if(tm)tm.onclick=function(){stepSec(-1)};
   var tq=el('tmp');if(tq)tq.onclick=function(){stepSec(1)};
   document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));document.querySelectorAll('[data-tr]').forEach(function(x){x.classList.toggle('sel',x===b)})}});
