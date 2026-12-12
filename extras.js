@@ -74,7 +74,7 @@ const FoxExtras=(()=>{
   var tr=String(el('vi2').value||'').trim().slice(0,60);
   if(!en){FoxAudio.toast(t('ven'));return}
   var k='u'+Date.now();
-  S.vocab[k]={en:en.toLowerCase(),tr:tr||'—',st:'learn',n:0,l:Date.now(),own:1};
+  S.vocab[k]={en:en.toLowerCase(),tr:tr||'',st:'learn',n:0,l:Date.now(),own:1};
   save();
   FoxAudio.sfx(FoxAudio.SND.ok);
   paintVoc();

@@ -232,3 +232,5 @@ body:has(.tabs [data-m]) #fxsnd{top:calc(env(safe-area-inset-top) + 14px);height
 
 
 #mytrov.on{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px}
+
+/* B50/B63 */ .tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
