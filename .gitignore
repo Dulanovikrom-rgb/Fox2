@@ -4,3 +4,8 @@ gh-bridge-state.json
 node_modules/
 test-results/
 playwright-report/
+fix.py
+probe.py
+check.py
+_probe/
+mms/
