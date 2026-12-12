@@ -66,9 +66,24 @@ var LVLT={
 };
 function P(p){
  if(!p)return '';
+ if(S.myTr){
+  var key=p.id+'|'+S.lang;
+  if(S.myTr[key])return S.myTr[key];
+ }
  var v=p[S.lang];
  return v||p.ru||p.e.join(' ');
 }
+/* B24: пользователь может предложить свой перевод на месте. Хранится локально в S.myTr[id|lang]. */
+window.FoxMyTr={
+ set:function(id,lang,txt){
+  S.myTr=S.myTr||{};
+  if(txt){S.myTr[id+'|'+lang]=txt}
+  else{delete S.myTr[id+'|'+lang]}
+  if(typeof save==='function')save();
+ },
+ get:function(id,lang){return (S.myTr||{})[id+'|'+lang]||null},
+ count:function(){return Object.keys(S.myTr||{}).length}
+};
 function EM(p){return window.FoxIcons?FoxIcons.emoji(p&&p.em):(p&&p.em?p.em:'💬')}
 function shuffle(a){
  var r=a.slice();

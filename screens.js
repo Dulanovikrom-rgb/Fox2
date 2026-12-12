@@ -84,7 +84,7 @@ const FoxScreens=(()=>{
     }).join('')+'</div>';
    }else{
     var list=[];for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].lvl===lvOpen)list.push(i)}
-    body='<div class="row sp"><h2>'+lvOpen+'</h2><button class="btn g" id="lvb" type="button">'+t('uback')+'</button></div><p class="mut">'+(LVLT[lvOpen]||'')+'</p><table>'+list.map(function(i){var p=PHRASES[i];return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+(window.FoxIcons?FoxIcons.icon('speaker','td-ic'):'')+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+'</td></tr>'}).join('')+'</table>';
+    body='<div class="row sp"><h2>'+lvOpen+'</h2><button class="btn g" id="lvb" type="button">'+t('uback')+'</button></div><p class="mut">'+(LVLT[lvOpen]||'')+'</p><table>'+list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+(window.FoxIcons?FoxIcons.icon('speaker','td-ic'):'')+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
    }
   }
   return head+body;
@@ -173,6 +173,7 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
   document.querySelectorAll('[data-train]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-train'))}});
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
+ document.querySelectorAll('[data-myt]').forEach(function(b){b.onclick=function(){myTrDialog(+b.getAttribute('data-myt'))}});
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no)}}});
   document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();render()}});
   document.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){S.diff=b.getAttribute('data-diff');save();render()}});
@@ -188,6 +189,37 @@ const FoxScreens=(()=>{
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};
   if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();
+ }
+ function myTrDialog(id){
+  var p=null;
+  for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].id===id){p=PHRASES[i];break}}
+  if(!p)return;
+  var cur=window.FoxMyTr?FoxMyTr.get(id,S.lang):null;
+  var orig=p[S.lang]||p.ru||p.e.join(' ');
+  var old=document.getElementById('mytrov');if(old)old.remove();
+  var d=document.createElement('div');
+  d.className='ov';d.id='mytrov';
+  d.innerHTML='<div class="glass" style="max-width:420px;width:100%;padding:14px">'
+   +'<div class="row sp"><b>'+esc(t('suggest'))+'</b><button class="btn g" id="mytx" type="button">'+(window.FoxIcons?FoxIcons.icon('cross'):'x')+'</button></div>'
+   +'<div style="margin:10px 0 6px"><b>'+esc(p.e.join(' '))+'</b></div>'
+   +'<div class="mut" style="font-size:12px;margin-bottom:6px">'+esc(t('mytr_hint'))+'</div>'
+   +'<textarea id="myttext" style="width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--tx);font:14px/1.4 system-ui">'+esc(cur||'')+'</textarea>'
+   +'<div class="mut" style="font-size:12px;margin-top:6px">= '+esc(orig)+'</div>'
+   +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn big" id="mytsave" type="button" style="flex:1">'+esc(cur?t('mytr_reset'):t('aok'))+'</button><button class="btn g" id="mytcancel" type="button" style="flex:1">'+esc(t('exit'))+'</button></div>'
+   +'</div>';
+  document.body.appendChild(d);d.classList.add('on');
+  document.getElementById('mytx').onclick=function(){d.remove()};
+  document.getElementById('mytcancel').onclick=function(){d.remove()};
+  document.getElementById('mytsave').onclick=function(){
+   var v=document.getElementById('myttext').value.trim();
+   if(window.FoxMyTr){
+    if(cur)window.FoxMyTr.set(id,S.lang,null);
+    else window.FoxMyTr.set(id,S.lang,v||orig);
+   }
+   d.remove();
+   if(window.FoxAudio)FoxAudio.toast(t('mytr_saved'));
+   render();
+  };
  }
  var shown='';
  function render(){
