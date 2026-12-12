@@ -19,8 +19,24 @@ function stamp(){
   return tag?BASE+'h'+tag.replace(/[^a-zA-Z0-9]/g,'').slice(-24):BASE+'v4';
  }).catch(()=>BASE+'v4');
 }
+/* B37: file-by-file in batches of 6 - one 404 must not wipe the whole offline cache.
+   Failures are reported, not swallowed silently. */
+function precache(c,list){
+ var i=0,ok=0,bad=[];
+ function next(){
+  if(i>=list.length){
+   if(bad.length)console.warn('[sw] not cached:',bad.length,bad.slice(0,8));
+   return ok;
+  }
+  var batch=list.slice(i,i+6);i+=6;
+  return Promise.all(batch.map(function(u){
+   return c.add(new Request(u,{cache:'reload'})).then(function(){ok++}).catch(function(){bad.push(u)});
+  })).then(next);
+ }
+ return next();
+}
 self.addEventListener('install',e=>{
- e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>/* B37: по одному - сбой одного файла не отменяет весь кэш. */Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
+ e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>precache(c,SHELL)).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('foxspeak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
