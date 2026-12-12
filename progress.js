@@ -78,14 +78,25 @@ const FoxProgress=(()=>{
   }
   return [];
  }
+ /* B88: очередь последних 4 показанных фраз; повтор и due допускаются только вне неё.
+    Если допустимых повторов нет — берём новую фразу, а не форсируем повтор. */
+ var recent=[];
+ function shown(r){recent.push(r.i);if(recent.length>4)recent.shift();return r}
  function pick(last,dueOnly){
-  const n=now(),cy=ks(S.cyc).filter(i=>i!==last);
-  if(cy.length)return{i:cy[Math.random()*cy.length|0],k:'rep'};
-  const du=ks(S.sr).filter(i=>i!==last&&!(i in S.cyc)&&S.sr[i].d<=n&&PHRASES[i]).sort((a,b)=>S.sr[a].d-S.sr[b].d);
-  if(du.length)return{i:du[0],k:'due'};
+  const n=now(),blocked=i=>i===last||recent.indexOf(i)>=0;
+  const cy=ks(S.cyc).filter(i=>!blocked(i));
+  if(cy.length)return shown({i:cy[Math.random()*cy.length|0],k:'rep'});
+  const dueAll=ks(S.sr).filter(i=>i!==last&&!(i in S.cyc)&&S.sr[i].d<=n&&PHRASES[i]).sort((a,b)=>S.sr[a].d-S.sr[b].d);
+  const du=dueAll.filter(i=>recent.indexOf(i)<0);
+  if(du.length)return shown({i:du[0],k:'due'});
   if(dueOnly)return null;
   const nw=newQueue(last);
-  return nw.length?{i:nw[0],k:'new'}:null;
+  if(nw.length)return shown({i:nw[0],k:'new'});
+  /* новых нет: чтобы спринт не остановился, разрешаем повтор из очереди (кроме только что показанной) */
+  const cy2=ks(S.cyc).filter(i=>i!==last);
+  if(cy2.length)return shown({i:cy2[Math.random()*cy2.length|0],k:'rep'});
+  if(dueAll.length)return shown({i:dueAll[0],k:'due'});
+  return null;
  }
  function ok(i,k,h){
   const n=now(),e=get(i);
