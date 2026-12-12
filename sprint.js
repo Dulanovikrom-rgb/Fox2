@@ -1,4 +1,4 @@
-/* FoxSpeak — sprint.js: спринт, таймер, слова, микрофон, подсказка Шепни Лис, тур. */
+﻿/* FoxSpeak — sprint.js: спринт, таймер, слова, микрофон, подсказка Шепни Лис, тур. */
 'use strict';
 const FoxSprint=(()=>{
  let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false,lastURL=null,hintTimer=null;
@@ -134,7 +134,7 @@ const FoxSprint=(()=>{
   }
  }
 
- function render(){
+ function render(){ if(window.lucide) setTimeout(()=>lucide.createIcons(),50);
   hud();
   var fr=el('fr'),bk=el('bk');
   el('cd').classList.remove('f');
@@ -337,3 +337,4 @@ const FoxSprint=(()=>{
  return{open:open,close:close,next:next,tour:tour};
 })();
 window.FoxSprint=FoxSprint;
+
