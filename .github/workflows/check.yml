@@ -68,7 +68,7 @@ jobs:
       - name: Проверка кода (eslint)
         run: npm run lint
       - name: Робот Playwright (smoke)
-        run: npx playwright test tests/smoke.spec.js
+        run: npx playwright test tests/smoke.spec.js tests/progress-order.spec.js
       - name: Отчёт при падении
         if: failure()
         uses: actions/upload-artifact@v4
