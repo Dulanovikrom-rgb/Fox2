@@ -158,7 +158,7 @@ const FoxTrain=(()=>{
      var a=memFlip[0],c=memFlip[1];
      if(a.getAttribute('data-pair')===c.getAttribute('data-pair')&&a!==c){
       setTimeout(function(){a.classList.add('done');c.classList.add('done');a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false;score++;
-       if(score>=4){setTimeout(finish,400)}},350);
+       if(score>=total){setTimeout(finish,400)}},350);
      }else{
       setTimeout(function(){a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false},700);
      }
