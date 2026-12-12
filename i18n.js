@@ -313,6 +313,8 @@ smode:"Режим спринта|Спринт режимы|Sprint rejimi|Реж�
 smn:"Обычный|Гади|Oddiy|Оддӣ|Қалыпты|Кадимки|Normal|Adaty",
 smc:"Спокойный|Тыныч|Tinch|Ором|Байыпты|Тынч|Sakin|Asuda",
 smf:"Скоростной|Тиз|Tezkor|Тез|Жылдам|Тез|Hızlı|Çalt",
+warmup:"Дам больше времени|Күбрәк вакыт бирәм|Ko‘proq vaqt beraman|Вақти бештар медиҳам|Көбірек уақыт беремін|Көбүрөөк убакыт берем|Daha çok süre veriyorum|Köpräk wagt berýärin",
+faster:"Ты справляешься — ускоряемся|Син булдырасың — тизләнәбез|Uddalyapsan — tezlashamiz|Ту уддо мекунӣ — тезтар|Сен үдесің — жылдамдаймыз|Сен үдөсүң — тездейбиз|Başarıyorsun — hızlanıyoruz|Becerdýäň — çaltlaşýarys",
 memwin:"Все пары найдены!|Барлык парлар табылды!|Barcha juftlar topildi!|Ҳама ҷуфтҳо ёфт шуданд!|Барлық жұптар табылды!|Бардык жуптар табылды!|Tüm eşler bulundu!|Ähli jübütler tapyldy!",
 mem_ins:"Открой карту и найди пару EN⇄RU.|Картаны ач һәм EN⇄RU парын тап.|Kartani och va EN⇄RU juftni top.|Кортро кушо ва ҷуфти EN⇄RU-ро ёб.|Картаны аш та, EN⇄RU жұбын тап.|Картаны ач да, EN⇄RU жупун тап.|Kartı aç ve EN⇄RU eşini bul.|Karty aç we EN⇄RU jübütini tap.",
 an_ins:"Собери слово из букв.|Сүзне хәрефләрдән җый.|So‘zni harflardan yig‘.|Калимаро аз ҳарфҳо ҷамъ кун.|Сөзді әріптерден құра.|Сөздү тамгалардан түз.|Kelimeyi harflerden kur.|Sözi harplardan düz.",
