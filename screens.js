@@ -1,8 +1,32 @@
 /* FoxSpeak — screens.js: 5 вкладок, разговор с Лисом, диалоги, сленг, рекорды. */
 'use strict';
 const FoxScreens=(()=>{
- let tab='home',mtab='k1',lvOpen=null;
+ let tab='home',mtab='k1',lvOpen=null,dlgOpen=false;
  function el(id){return document.getElementById(id)}
+ /* Единый набор линейных иконок 24x24 (меню, тренажёры, кнопки) */
+ var UI={
+  home:'<path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/>',
+  mat:'<path d="M12 6c-2-1.500-5-2-9-1v14c4-1 7-.5 9 1 2-1.500 5-2 9-1V5c-4-1-7-.5-9 1zM12 6v14"/>',
+  trn:'<path d="M2 12h3M19 12h3M8 12h8M5 7v10h3V7zM16 7v10h3V7z"/>',
+  set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.100 2.100M19.100 4.9 17 7M7 17l-2.100 2.100"/><circle cx="12" cy="12" r="7"/>',
+  prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  dub:'<path d="M3 9h18v11H3zM3 9l1-4 17 1-.5 3M8 5.300 11 9M14 5.600 17 9"/>',
+  rhy:'<circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/>',
+  listen:'<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v6H4zM16 14h4v6h-4z"/>',
+  memory:'<path d="M4 8h5V6a2 2 0 1 1 4 0v2h5v5h-1a2 2 0 1 0 0 4h1v3H4z"/>',
+  lightning:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  anagram:'<path d="m3 19 5-14 5 14M5 14h6M21 11v8M21 14a3 3 0 1 0 0 2"/>',
+  methods:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.700V16h8v-1.300A7 7 0 0 0 12 2z"/>',
+  say:'<path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  chat:'<path d="M4 4h16v12H9l-5 4zM8 10h.010M12 10h.010M16 10h.010"/>',
+  book:'<path d="M5 4h14v17l-7-4-7 4z"/>',
+  idea:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',
+  play:'<path d="M7 4v16l13-8z"/>',
+  rep:'<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>',
+  go:'<path d="m9 5 7 7-7 7"/>'
+ };
+ function ui(k){return '<svg class="ui ui-'+k+'" viewBox="0 0 24 24" aria-hidden="true">'+UI[k]+'</svg>'}
+ function head(title,extra){return '<header class="top"><h1>'+title+'</h1>'+(extra||'')+'</header>'}
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function rank(){var w=S.words||0;if(w>=3000)return t('r4');if(w>=1200)return t('r3');if(w>=400)return t('r2');return t('r1')}
  function week(){
@@ -22,45 +46,47 @@ const FoxScreens=(()=>{
   var names=N[S.lang]||N.ru;
   var keys=['home','mat','trn','set','prof'];
   var labels=[names[0],names[1],t('trn'),t('set'),names[2]];
-  n.innerHTML=keys.map(function(k,i){return '<button data-t="'+k+'" type="button" class="'+(tab===k?'on':'')+'">'+labels[i]+'</button>'}).join('');
+  n.innerHTML=keys.map(function(k,i){return '<button data-t="'+k+'" type="button" class="'+(tab===k?'on':'')+'">'+ui(k)+'<span>'+labels[i]+'</span></button>'}).join('');
   n.querySelectorAll('button').forEach(function(b){b.onclick=function(){setNav(b.getAttribute('data-t'))}});
  }
- function setNav(k){tab=k;lvOpen=null;render()}
+ function setNav(k){tab=k;lvOpen=null;dlgOpen=false;render()}
  function home(){
   var due=(window.FoxProgress)?FoxProgress.dueWords():0;
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
-  return '<div class="stage">'
+  return head('FoxSpeak','<select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select>')
+   +'<div class="stage">'
+   +'<div class="scn">'
    +'<div class="hero"><b>'+t('heroh')+'</b><p>'+t('heros')+'</p></div>'
-   +'<div class="row sp stg-top"><h1>FoxSpeak</h1><select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select></div>'
-   +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
-   +'<div class="hbar">'
-   +'<div class="hrow sp home-stats">'
+   +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+t('streak')+'</span></div>'
    +'</div>'
-   +(due?'<div class="hrow hrow-rep"><button class="btn g" id="hrep" type="button"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>'+t('rep').replace('{n}',due)+'</button></div>':'')
-   +'<button class="btn hgo" id="hgo" type="button">'+'<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'+((N[S.lang]||N.ru)[3])+'</button>'
+   +'<div class="hbar">'
+   +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+((N[S.lang]||N.ru)[3])+'</button>'
+   +'<button class="btn g" id="talkopen" type="button">'+ui('chat')+t('talkgo')+'</button>'
+   +(due?'<button class="btn g sand" id="hrep" type="button">'+ui('rep')+t('rep').replace('{n}',due)+'</button>':'')
    +'</div></div>';
  }
+ function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button"><span class="spk">'+(window.FoxIcons?FoxIcons.icon('speaker'):'')+'</span>'+esc(s)+'</button>'}
  function mat(){
   var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv'],['sl','sl']];
   /* B62: живая речь с уровня A2 */
   if(['Pre-A1','A0','A1'].indexOf(myLevel())>=0){tabs.pop();if(mtab==='sl')mtab='k1'}
-  var head='<div class="tabs">'+tabs.map(function(x){
+  var bar='<div class="tabs seg-tabs">'+tabs.map(function(x){
    return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>';
   }).join('')+'</div>';
   var body='';
   if(mtab==='k1'){
    /* B25: у каждого местоимения только своя форма */
-   var rows=PR.map(function(p,i){var s=cf(p.charAt(0).toUpperCase()+p.slice(1),CO[i]);return '<button class="pill" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}).join('');
-   var rows2=(typeof PR2!=='undefined')?PR2.map(function(p){return CO2.map(function(c){var s=cf2(p,c);return '<button class="pill" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}).join('')}).join(''):'';
-   body='<h2>'+t('k1')+'</h2><p class="mut">'+t('k1p')+'</p><div class="pills">'+rows+rows2+'</div><h2>'+t('uq')+'</h2><div class="pills">'+QS.map(function(q){return '<button class="pill" data-say="'+esc(q)+'" type="button">'+esc(q)+'</button>'}).join('')+'</div>';
+   var rows=PR.map(function(p,i){var s=cf(p.charAt(0).toUpperCase()+p.slice(1),CO[i]);return ph(s)}).join('');
+   var rows2=(typeof PR2!=='undefined')?PR2.map(function(p){return CO2.map(function(c){return ph(cf2(p,c))}).join('')}).join(''):'';
+   body='<p class="mut">'+t('k1p')+'</p><div class="phr">'+rows+rows2+'</div><h2>'+t('uq')+'</h2><div class="phr">'+QS.map(ph).join('')+'</div>';
   }else if(mtab==='k2'){
    var alpha=(typeof ALPHA_IPA!=='undefined')?ALPHA_IPA:ALPHA;
    var dig=(typeof DIG_IPA!=='undefined')?DIG_IPA:DIG;
-   body='<h2>'+t('k2')+'</h2><p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];/* B61: без транскрипции, с кнопкой звука */var w=a.split(' ').pop(),sp=FoxIcons.icon('speaker');return '<button class="pill" data-say="'+esc(L+', '+w)+'" type="button">'+sp+' '+esc(L+' · '+w)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td><td><button class="pill" data-say="'+esc(d[2])+'" type="button" aria-label="'+esc(d[2])+'">'+FoxIcons.icon('speaker')+'</button></td></tr>'}).join('')+'</table>';
+   body='<p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];/* B61: без транскрипции, с кнопкой звука */var w=a.split(' ').pop(),sp=FoxIcons.icon('speaker');return '<button class="pill" data-say="'+esc(L+', '+w)+'" type="button">'+sp+' '+esc(L+' · '+w)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td><td><button class="pill" data-say="'+esc(d[2])+'" type="button" aria-label="'+esc(d[2])+'">'+FoxIcons.icon('speaker')+'</button></td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
-   body='<h2>'+t('k3')+'</h2><p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
+   body='<p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var ti=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
     var ru=(typeof shT==='function')?shT(i,'rule',c.ru):c.ru;
     var ex=c.r.map(function(r,k){var tr=(typeof shT==='function')?shT(i,'ex'+(k+1),r[0]):r[0];return '<tr><td>'+esc(tr)+'</td><td data-say="'+esc(r[1])+'">'+esc(r[1])+'</td></tr>'}).join('');
@@ -88,27 +114,32 @@ const FoxScreens=(()=>{
     body='<div class="row sp"><h2>'+lvOpen+'</h2><button class="btn g" id="lvb" type="button">'+t('uback')+'</button></div><p class="mut">'+(LVLT[lvOpen]||'')+'</p><table>'+list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+(window.FoxIcons?FoxIcons.icon('speaker','td-ic'):'')+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
    }
   }
-  return head+body;
+  return head(t('k1'))+bar+body;
+ }
+ function row(attr,icon,title,sub){
+  return '<button class="glass rowc" '+attr+' type="button"><span class="ric">'+ui(icon)+'</span><span class="rtx"><b>'+title+'</b>'+(sub?'<span class="mut">'+sub+'</span>':'')+'</span>'+ui('go')+'</button>';
+ }
+ function dialogs(){
+  var dl=(typeof DLG!=='undefined')?DLG:[];
+  return head(t('dlgh'))
+   +'<button class="btn g dback" id="dlgback" type="button">← '+t('uback')+'</button>'
+   +'<p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dl.map(function(d){
+    return '<button class="glass lvc" data-dlg="'+d.id+'" type="button"><span class="dlg-ic">'+(window.FoxIcons?FoxIcons.emoji(d.em):d.em)+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
+   }).join('')+'</div>';
  }
  function trn(){
-  /* WCAG AA: белый текст требует фон с контрастом >=4.5:1 (оранж/зелень темнее). */
-  var cards=[['dub','n1','#C2410C','film','g1s'],['rhy','n2','#047857','music','g2s']];
-  var dl=(typeof DLG!=='undefined')?DLG:[];
-  var dcards=dl.map(function(d){
-   return '<button class="glass lvc" data-dlg="'+d.id+'" type="button" style="font-size:15px"><span class="dlg-ic">'+(window.FoxIcons?FoxIcons.emoji(d.em):d.em)+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
-  }).join('');
-  return '<h2>'+t('talk')+'</h2><p class="mut">'+t('talkp')+'</p>'
-   +'<button class="btn big" id="talkopen" type="button">'+t('talkgo')+'</button>'
-   +'<h2>'+t('trn')+'</h2><div class="trgrid">'+cards.map(function(c){
-   return '<button class="trc" data-g="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[3]):c[3])+'</span><b>'+t(c[1])+'</b><span style="font-size:12px;font-weight:600">'+t(c[4])+'</span></button>';
-  }).join('')
-  /* B57: один список, дубли убраны */
-  +[['listen','speaker','#1E5FB8'],['memory','puzzle','#047857'],['lightning','flame','#DC2626'],['anagram','pen','#7C3AED'],['methods','bulb','#B45309'],['say','mic','#0F766E']].map(function(c){
-    return '<button class="trc" data-train="'+c[0]+'" type="button" style="background:'+c[2]+'"><span class="tre">'+(window.FoxIcons?FoxIcons.icon(c[1]):'')+'</span><b>'+t('tr_'+c[0])+'</b></button>';
-   }).join('')+'</div>'
-   +'<h2>'+t('dlgh')+'</h2><p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dcards+'</div>'
-   +'<h2>'+t('vk')+'</h2><p class="mut">'+t('vkp')+'</p><button class="btn big" id="vopen" type="button">'+t('vk')+'</button>'
-   +'<div style="margin-top:18px"><button class="btn g" id="fbtop" type="button">'+t('sgt')+'</button></div>';
+  if(dlgOpen)return dialogs();
+  var tiles=[['data-g="dub"','dub',t('n1'),'#8B45D9'],['data-g="rhy"','rhy',t('n2'),'#D6336C'],['data-train="listen"','listen',t('tr_listen'),'#0E8F68'],
+   ['data-train="memory"','memory',t('tr_memory'),'#1E6FD0'],['data-train="lightning"','lightning',t('tr_lightning'),'#D98500'],['data-train="anagram"','anagram',t('tr_anagram'),'#7C3AED']];
+  return head(t('trn'))
+   +'<section class="talkc"><div class="talkx"><h2>'+t('talk')+'</h2><p>'+t('talkp')+'</p></div><img src="fox_full.webp" alt="">'
+   +'<button class="play" id="talkopen" type="button" aria-label="'+t('talkgo')+'">'+ui('play')+'</button></section>'
+   +'<div class="trgrid">'+tiles.map(function(c){return '<button class="glass trc" '+c[0]+' type="button" style="--c:'+c[3]+'">'+ui(c[1])+'<b>'+c[2]+'</b></button>'}).join('')+'</div>'
+   +row('id="dlgopen"','chat',t('dlgh'),'')
+   +row('data-train="say"','say',t('tr_say'),'')
+   +row('data-train="methods"','methods',t('tr_methods'),'')
+   +row('id="vopen"','book',t('vk'),'')
+   +row('id="fbtop"','idea',t('sgt'),'');
  }
  /* B81: 5..30 секунд, дальше ∞ (0 = без таймера) */
  function secNow(){return S.timer==null?12:S.timer}
@@ -121,7 +152,7 @@ const FoxScreens=(()=>{
  function settings(){
   var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
   var diffs=[['low','d1'],['mid','d2'],['high','d3'],['auto','d4']];
-  return '<h2>'+t('set')+'</h2>'
+  return head(t('set'))
    +'<div class="glass setc"><h3>'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
    +'<div class="step"><button class="pill" id="tmm" type="button" aria-label="-">−</button><b id="tmv">'+secTxt()+'</b><button class="pill" id="tmp" type="button" aria-label="+">+</button></div>'
    +'<p class="mut" style="margin-top:12px">'+t('dtx')+'</p>'
@@ -147,18 +178,16 @@ const FoxScreens=(()=>{
   var voc=Object.keys(S.vocab||{}).length;
   var mins=Math.round((S.secs||0)/60);
   var rec=(window.FoxRecord)?FoxRecord.panel():'';
-  return '<h2>'+rank()+'</h2>'
-   +'<div class="glass" style="padding:16px;margin-bottom:12px"><div class="row sp"><span class="mut">'+t('mylvl')+'</span><b style="font-size:22px">'+myLevel()+'</b></div><div class="bar" style="margin-top:8px"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut" style="margin-top:6px">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
+  var st=(window.FoxRetention)?FoxRetention.streak():0;
+  function stat(n,l){return '<div class="glass stat"><b>'+n+'</b><div class="mut">'+l+'</div></div>'}
+  return head((N[S.lang]||N.ru)[2])
+   +'<div class="glass lvlcard"><b class="lvl">'+myLevel()+'</b><div class="mut">'+t('mylvl')+' · '+rank()+'</div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
+   +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,t('streak'))+'</div>'
+   +'<div class="glass card2"><div class="row sp"><b>'+t('ach')+'</b><span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></div>'
+   +((window.FoxRetention)?FoxRetention.grid():'')+'</div>'
    +rec
-   +'<div class="grid" style="margin-bottom:12px">'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.words||0)+'</b><div class="mut">'+t('wtotal')+'</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+mins+'</b><div class="mut">'+t('mins')+'</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+voc+'</b><div class="mut">'+t('wvoc')+'</div></div>'
-   +'<div class="glass" style="padding:14px;text-align:center"><b style="font-size:24px">'+(S.today||0)+'</b><div class="mut">'+t('wtoday')+'</div></div></div>'
-   +'<div class="glass" style="padding:14px"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()+'</div>'
-   +'<div class="glass" style="padding:14px;margin-top:12px"><div class="row sp"><span class="mut">'+t('streak')+'</span><b style="font-size:22px">'+((window.FoxRetention)?FoxRetention.streak():0)+'</b></div><div class="row sp" style="margin-top:6px"><span class="mut">'+t('beststreak')+'</span><b>'+((window.FoxRetention)?FoxRetention.best():0)+'</b></div></div>'
-   +'<h2>'+t('ach')+' <span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></h2>'
-   +((window.FoxRetention)?FoxRetention.grid():'')
+   +'<div class="glass card2"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()
+   +'<div class="row sp" style="margin-top:10px"><span class="mut">'+t('wtoday')+'</span><b>'+(S.today||0)+'</b></div><div class="row sp"><span class="mut">'+t('beststreak')+'</span><b>'+((window.FoxRetention)?FoxRetention.best():0)+'</b></div></div>'
    +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">'+t('set')+'</button></div>';
  }
  function bind(){
@@ -172,6 +201,8 @@ const FoxScreens=(()=>{
   document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;render()}});
   document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){lvOpen=b.getAttribute('data-lv');render()}});
   document.querySelectorAll('[data-dlg]').forEach(function(b){b.onclick=function(){if(window.FoxDialog)FoxDialog.open(b.getAttribute('data-dlg'))}});
+  var dop=el('dlgopen');if(dop)dop.onclick=function(){dlgOpen=true;render()};
+  var dbk=el('dlgback');if(dbk)dbk.onclick=function(){dlgOpen=false;render()};
   var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
   document.querySelectorAll('[data-train]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-train'))}});
@@ -230,7 +261,7 @@ const FoxScreens=(()=>{
  var shown='';
  function render(){
   var a=el('app');if(!a)return;
-  var key=tab+'|'+mtab+'|'+lvOpen,same=key===shown,y=a.scrollTop;shown=key;
+  var key=tab+'|'+mtab+'|'+lvOpen+'|'+dlgOpen,same=key===shown,y=a.scrollTop;shown=key;
   var paint=function(){
    var html='';
    if(tab==='home')html=home();
