@@ -79,4 +79,4 @@ jobs:
       - name: tmp actual screenshot
         if: always()
         run: |
-          f=$(find test-results -name 'settings-actual.png' | head -1); [ -n "$f" ] && echo "B64:$(base64 -w0 $f)" || true
+          find test-results playwright-report -type f | head -30; f=$(grep -l . $(find test-results playwright-report -name '*.png') 2>/dev/null | grep -m1 actual); [ -n "$f" ] && echo "B64:$(base64 -w0 $f)" || true
