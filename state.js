@@ -15,6 +15,7 @@ function hist(v){S.hist=(S.hist||[]).concat(v?1:0).slice(-10)}
 const FoxState={
  async init(){
   await DB.open();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   const s=await DB.get('S');
   if(s)Object.assign(S,s);
   else{const n=(navigator.language||'ru').slice(0,2);S.lang=(typeof LN!=='undefined'&&LN[n])?n:'ru'}
