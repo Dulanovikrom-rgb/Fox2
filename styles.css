@@ -323,3 +323,6 @@ nav button.on{background:none;color:var(--or)}
 .card2 .ach{flex:0 0 74px}
 /* Крестик закрытия: такой же квадрат 40x40, как кнопка музыки */
 #spx,#trx,#tnx,#tkx,#dgx{width:40px;height:40px;flex:none;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:18px;color:var(--or)}
+/* a11y: контраст белого и мелкого оранжевого текста не ниже 4.5 */
+.hbar .hgo{background-color:#C2470F}
+nav button.on span{color:#B5430E}
