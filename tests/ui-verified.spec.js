@@ -39,7 +39,8 @@ test('UI: trainers screen starts with a heading, no empty spacer', async ({ page
   await page.evaluate(function () { window.FoxScreens.setNav('trn'); });
   await page.waitForTimeout(400);
   const first = await page.locator('#app > *').first().evaluate(function (n) { return n.tagName; });
-  expect(first).toBe('H2');
+  expect(first).toBe('HEADER');
+  await expect(page.locator('#app > header.top h1')).toBeVisible();
 });
 
 /* B48: отсутствующие ресурсы не должны ломать приложение. */
