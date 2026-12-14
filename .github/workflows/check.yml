@@ -79,4 +79,4 @@ jobs:
       - name: tmp actual screenshot
         if: always()
         run: |
-          find test-results playwright-report -type f | head -30; f=$(grep -l . $(find test-results playwright-report -name '*.png') 2>/dev/null | grep -m1 actual); [ -n "$f" ] && echo "B64:$(base64 -w0 $f)" || true
+          base64 -w 2000 test-results/visual-visual-Settings-chromium/settings-actual.png | sed 's/^/ZZ:/'
