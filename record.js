@@ -29,8 +29,8 @@ const FoxRecord=(()=>{
  function streakDays(){
   var d=(window.S&&S.days)||{},n=0,t=new Date();
   for(var i=0;i<400;i++){
-   var x=new Date(t.getTime()-i*864e5);
-   var k=x.toISOString().slice(0,10);
+   var x=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);
+   var k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
    if(d[k])n++;else if(i>0)break;
   }
   return n;

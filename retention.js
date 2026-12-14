@@ -4,11 +4,11 @@ const FoxRetention=(()=>{
  function goal(){return S.goal||60}
  function streak(){
   var d=S.days||{},n=0,t=new Date();
-  if(!d[today()])t=new Date(t.getTime()-864e5);
+  if(!d[today()])t.setDate(t.getDate()-1);
   for(var i=0;i<400;i++){
-   var k=t.toISOString().slice(0,10);
+   var k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
    if(d[k])n++;else break;
-   t=new Date(t.getTime()-864e5);
+   t.setDate(t.getDate()-1);
   }
   return n;
  }
