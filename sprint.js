@@ -31,9 +31,11 @@ const FoxSprint=(()=>{
   a.addEventListener('ended',res);
  }
 
+ let okRun=0,missN=0,introSaid=false;
  function open(){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
-  words=0;started=Date.now();last=-1;mark=started;flushed=0;
+  words=0;started=Date.now();last=-1;mark=started;flushed=0;okRun=0;missN=0;
+  if(!introSaid&&window.FoxAudio){introSaid=true;FoxAudio.line('fq0')}
   S.amode=S.amode||'w';
   show(true);
   el('amw').textContent=t('amw');
@@ -91,7 +93,7 @@ const FoxSprint=(()=>{
   var p=FoxProgress.pick(last,false);
   if(!p){
    if(window.FoxPacks&&FoxPacks.pending()){/* B38: пак не добавил фраз - не крутимся по кругу. */var n0=PHRASES.length;FoxPacks.ensureNext().then(function(){if(!mark)return;if(PHRASES.length>n0)next();else{FoxAudio.toast(t('emptybase'));close()}});return}
-   FoxAudio.toast(t('udone'));confetti();close();return
+   FoxAudio.toast(t('udone'));FoxAudio.line('udone');confetti();close();return
   }
   last=p.i;cur=PHRASES[p.i];kind=p.k;
   bank=bankFor(cur);
@@ -187,6 +189,7 @@ const FoxSprint=(()=>{
   el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('party','em-ic'):'')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="nx" type="button">'+t('unext')+'</button>';
   el('nx').onclick=next;
   say(cur.e.join(' '),'en-US');
+  if(++okRun%5===0&&window.FoxAudio)FoxAudio.line('fqok');
   hud();
  }
 
@@ -203,6 +206,7 @@ const FoxSprint=(()=>{
   el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><div class="mut">'+t('rt')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('rp2')+'</div><button class="btn big" id="nx2" type="button">'+t('unext')+'</button>';
   el('nx2').onclick=next;
   say(cur.e.join(' '),'en-US');
+  okRun=0;if(missN++%3===0&&window.FoxAudio)FoxAudio.line('fqerr');
   hud();
  }
 

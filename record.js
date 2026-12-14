@@ -84,6 +84,7 @@ const FoxRecord=(()=>{
   if(!box||!m)return;
   var head=newSprint?t('newrecord'):t('yourresult');
   var note=newSprint?t('proud'):(bs>words?t('torecord').replace('{n}',bs-words):t('atrecord'));
+  if(newSprint&&window.FoxAudio){FoxAudio.line('newrecord');FoxAudio.line('proud')}
   box.innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon(newSprint?'trophy':'fox','em-ic'):'')+'</div>'
    +'<h2>'+head+'</h2>'
    +'<div class="note">'+note+'</div>'

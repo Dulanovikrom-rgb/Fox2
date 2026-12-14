@@ -191,7 +191,7 @@ const FoxScreens=(()=>{
    +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">'+t('set')+'</button></div>';
  }
  function bind(){
-  var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render()};
+  var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render();if(window.FoxAudio)FoxAudio.greetLang()};
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};

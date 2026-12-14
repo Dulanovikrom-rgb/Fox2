@@ -71,23 +71,57 @@ function foxSay(key,lang){
 }
 /* Приветствие на языке интерфейса (записанный голос). Первый вход за день — uhi, дальше короткое подбадривание.
    Пробуем при открытии; если телефон не даёт звук без касания, играет при первом касании. */
-let hiBusy=false;
+let hiBusy=false,hiFull=false,voice=null;
+const lip={};
+/* Один и тот же проигрыватель: после первого касания iPhone разрешает ему звучать и при смене языка. */
+function voiceEl(){
+ if(voice)return voice;
+ voice=new Audio();
+ if(window.Fox2D)Fox2D.sync(lip);
+ const end=function(){if(lip.onend)lip.onend();if(window.FoxMusic)FoxMusic.resume()};
+ voice.addEventListener('playing',function(){if(window.FoxMusic)FoxMusic.pause();if(lip.onstart)lip.onstart()});
+ voice.addEventListener('ended',end);voice.addEventListener('pause',end);
+ return voice;
+}
 function hello(){
  if(hiDone||hiBusy||navigator.webdriver||!S.vol)return;
  const d=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
  const first=S.hiDay!==d;
- const a=new Audio('voice/'+(S.lang||'ru')+'-'+(first?'uhi':'fqok')+'.mp3');
+ const a=voiceEl();
+ a.src='voice/'+(S.lang||'ru')+'-'+((first||hiFull)?'uhi':'fqok')+'.mp3';
  a.volume=S.vol;
- const lip={};if(window.Fox2D)Fox2D.sync(lip);
- const end=function(){if(lip.onend)lip.onend();if(window.FoxMusic)FoxMusic.resume()};
- a.addEventListener('playing',function(){if(window.FoxMusic)FoxMusic.pause();if(lip.onstart)lip.onstart()});
- a.addEventListener('ended',end);a.addEventListener('pause',end);
  hiBusy=true;
- const ok=function(){hiDone=true;hiBusy=false;if(first){S.hiDay=d;save()}};
+ const src=a.src;
+ const ok=function(){if(a.src!==src)return;hiDone=true;hiBusy=false;hiFull=false;if(first){S.hiDay=d;save()}};
  const p=a.play();
- if(p&&p.then)p.then(ok,function(){hiBusy=false});else ok();
+ if(p&&p.then)p.then(ok,function(){if(a.src===src)hiBusy=false});else ok();
+}
+/* Выбрали другой язык — Лис сразу здоровается на нём. */
+function greetLang(){
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ hiDone=false;hiBusy=false;hiFull=true;
+ hello();
+}
+/* Остальные записанные фразы Лиса. Ждут, пока договорит диктор, и не перебивают друг друга. */
+let lineQ=[],lineT=0;
+function line(key){
+ if(navigator.webdriver||!S.vol||lineQ.indexOf(key)>=0)return;
+ lineQ.push(key);pump();
+}
+function pump(){
+ if(lineT||!lineQ.length)return;
+ const t0=Date.now();
+ lineT=setInterval(function(){
+  const a=voiceEl();
+  const busy=(window.speechSynthesis&&speechSynthesis.speaking)||hiBusy||(!a.paused&&!a.ended);
+  if(busy&&Date.now()-t0<9000)return;
+  clearInterval(lineT);lineT=0;
+  a.src='voice/'+(S.lang||'ru')+'-'+lineQ.shift()+'.mp3';a.volume=S.vol;
+  const p=a.play();if(p&&p.catch)p.catch(function(){});
+  pump();
+ },300);
 }
 ['touchend','click'].forEach(function(n){document.addEventListener(n,hello,true)});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick()},true);
-const FoxAudio={say:say,hello:hello,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
+const FoxAudio={say:say,hello:hello,greetLang:greetLang,line:line,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
 window.FoxAudio=FoxAudio;

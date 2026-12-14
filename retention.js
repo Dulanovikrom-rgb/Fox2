@@ -44,6 +44,8 @@ const FoxRetention=(()=>{
   {id:'goalday',ic:'target',c:s=>(s.today||0)>=goal()}
  ];
  function check(){
+  if((S.today||0)>=goal()){var gd=new Date().toDateString();if(S.goalVoice!==gd){S.goalVoice=gd;save();if(window.FoxAudio)FoxAudio.line('ugoal')}}
+
   S.ach=S.ach||{};
   var got=[];
   for(var i=0;i<ACH.length;i++){
