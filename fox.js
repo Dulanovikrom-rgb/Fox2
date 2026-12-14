@@ -124,12 +124,7 @@ const FoxChar=(()=>{
    if(!spoke){
     spoke=true;
     setTimeout(function(){
-     if(window.Fox2D&&Fox2D.active()){
-      Fox2D.greet();
-     }else{
-      var st=state();
-      speak(pick(st.k).replace('{n}',String(st.n)));
-     }
+     if(window.FoxAudio)FoxAudio.hello();
      var due=(window.FoxProgress)?FoxProgress.dueWords():0;
      /* B27: приветствие и дубль «Повторить» слева убраны. */
     },400);

@@ -11,7 +11,7 @@ const FoxTrain=(()=>{
  function build(){
   var d=document.createElement('div');
   d.className='ov';d.id='tn2';
-  d.innerHTML='<div class="row sp"><button class="btn g" id="tnx" type="button">'+ic('cross')+'</button><b id="tnt"></b><span class="mut" id="tns"></span></div><div id="tnb"></div>';
+  d.innerHTML='<div class="row sp"><button class="btn g" id="tnx" type="button">&#10005;</button><b id="tnt"></b><span class="mut" id="tns"></span></div><div id="tnb"></div>';
   document.body.appendChild(d);
   el('tnx').onclick=close;
   return d;
@@ -123,14 +123,14 @@ const FoxTrain=(()=>{
   var sayIt=function(){say(p.e.join(' '),'en-US')};
   el('lsplay').onclick=sayIt;
   sayIt();
-  var o=opts(p.ru||P(p),function(){var q=items[Math.random()*items.length|0];return q.ru||P(q)});
+  var o=opts(P(p),function(){var q=items[Math.random()*items.length|0];return P(q)});
   el('lsopts').innerHTML=o.map(function(x,i){return '<button class="pill" data-i="'+i+'" type="button" style="width:100%;margin:5px 0">'+esc(x)+'</button>'}).join('');
   el('lsopts').querySelectorAll('button').forEach(function(b){
    b.onclick=function(){
-    var ok=b.textContent===(p.ru||P(p));
+    var ok=b.textContent===(P(p));
     el('lsopts').querySelectorAll('button').forEach(function(x){x.disabled=true});
     b.classList.add(ok?'sel':'wrong');
-    if(ok){score++;FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no);el('lsopts').querySelectorAll('button').forEach(function(x){if(x.textContent===(p.ru||P(p)))x.classList.add('right')})}
+    if(ok){score++;FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no);el('lsopts').querySelectorAll('button').forEach(function(x){if(x.textContent===(P(p)))x.classList.add('right')})}
     el('lsres').innerHTML='<div class="note">'+esc(p.e.join(' '))+'</div><div class="mut">'+t('ls_recall')+'</div>'
      +'<button class="btn big" id="lsnext" type="button">'+t('unext')+'</button>';
     sayIt();

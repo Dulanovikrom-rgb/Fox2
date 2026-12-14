@@ -321,3 +321,5 @@ nav button.on{background:none;color:var(--or)}
 .stat b{font-size:30px}
 .card2 .achgrid{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
 .card2 .ach{flex:0 0 74px}
+/* Крестик закрытия: такой же квадрат 40x40, как кнопка музыки */
+#spx,#trx,#tnx,#tkx,#dgx{width:40px;height:40px;flex:none;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:18px;color:var(--or)}

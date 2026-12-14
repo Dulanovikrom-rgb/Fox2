@@ -69,19 +69,25 @@ function foxSay(key,lang){
   const p=a.play();if(p&&p.catch)p.catch(fb);
  }catch(e){try{say(t(key),lang||'ru-RU','cheer')}catch(x){}}
 }
-const HL={ru:'ru-RU',tt:'tt-RU',uz:'uz-UZ',tg:'tg-TJ',kk:'kk-KZ',ky:'ky-KG',tr:'tr-TR',tk:'tk-TM'};
+/* Приветствие на языке интерфейса (записанный голос). Первый вход за день — uhi, дальше короткое подбадривание.
+   Пробуем при открытии; если телефон не даёт звук без касания, играет при первом касании. */
+let hiBusy=false;
 function hello(){
- if(hiDone||navigator.webdriver||!S.vol)return;
- try{
-  const d=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
-  if(S.hiDay===d){hiDone=true;return}
-  const lg=HL[S.lang]||'ru-RU';
-  const txt=(typeof t==='function')?t('uhi'):'';
-  if(!txt)return;
-  S.hiDay=d;save();hiDone=true;
-  foxSay('uhi',lg);
- }catch(e){}
+ if(hiDone||hiBusy||navigator.webdriver||!S.vol)return;
+ const d=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
+ const first=S.hiDay!==d;
+ const a=new Audio('voice/'+(S.lang||'ru')+'-'+(first?'uhi':'fqok')+'.mp3');
+ a.volume=S.vol;
+ const lip={};if(window.Fox2D)Fox2D.sync(lip);
+ const end=function(){if(lip.onend)lip.onend();if(window.FoxMusic)FoxMusic.resume()};
+ a.addEventListener('playing',function(){if(window.FoxMusic)FoxMusic.pause();if(lip.onstart)lip.onstart()});
+ a.addEventListener('ended',end);a.addEventListener('pause',end);
+ hiBusy=true;
+ const ok=function(){hiDone=true;hiBusy=false;if(first){S.hiDay=d;save()}};
+ const p=a.play();
+ if(p&&p.then)p.then(ok,function(){hiBusy=false});else ok();
 }
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick();hello()},true);
+['touchend','click'].forEach(function(n){document.addEventListener(n,hello,true)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick()},true);
 const FoxAudio={say:say,hello:hello,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
 window.FoxAudio=FoxAudio;

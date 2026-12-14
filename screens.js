@@ -124,7 +124,7 @@ const FoxScreens=(()=>{
   return head(t('dlgh'))
    +'<button class="btn g dback" id="dlgback" type="button">← '+t('uback')+'</button>'
    +'<p class="mut">'+t('dlgp')+'</p><div class="lvgrid">'+dl.map(function(d){
-    return '<button class="glass lvc" data-dlg="'+d.id+'" type="button"><span class="dlg-ic">'+(window.FoxIcons?FoxIcons.emoji(d.em):d.em)+'</span><b>'+esc(d.name)+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
+    return '<button class="glass lvc" data-dlg="'+d.id+'" type="button"><span class="dlg-ic">'+(window.FoxIcons?FoxIcons.emoji(d.em):d.em)+'</span><b>'+esc(dlgName(d))+'</b><span class="mut">'+d.lvl+' · '+d.lines.length+' '+t('lines')+'</span></button>';
    }).join('')+'</div>';
  }
  function trn(){

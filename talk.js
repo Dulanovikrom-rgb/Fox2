@@ -21,6 +21,21 @@ const FoxTalk=(()=>{
    {q:'Please stop here.',ru:'Остановите здесь.',want:['please','stop','here'],alt:['stop','here'],tip:'Скажи: Please stop here.'}
   ]}
  };
+ /* Перевод вопросов и слова подсказки на остальные 7 языков (порядок: meet, work, taxi) */
+ const TQ={"tt": ["Сәлам! Синең исемең ничек?", "Танышуыбызга шатмын. Син кайдан?", "Син нәрсә эшлисең?", "Сиңа инглиз теле ошыймы?", "Хәерле иртә. Очрашуга әзерсеңме?", "Миңа файлны җибәрә аласыңмы?", "Кайчан бетерәсең?", "Әйдә, тәнәфес ясыйк.", "Исәнмесез. Кая барабыз?", "Күпме тора?", "Чек кирәкме?", "Монда туктатыгыз."], "uz": ["Salom! Isming nima?", "Tanishganimdan xursandman. Qayerdansan?", "Nima ish qilasan?", "Ingliz tili senga yoqadimi?", "Xayrli tong. Uchrashuvga tayyormisan?", "Menga faylni yubora olasanmi?", "Qachon tugatasan?", "Kel, tanaffus qilamiz.", "Assalomu alaykum. Qayerga boramiz?", "Qancha turadi?", "Chek kerakmi?", "Shu yerda to‘xtating."], "tg": ["Салом! Номи ту чист?", "Аз шиносоӣ шодам. Ту аз куҷоӣ?", "Ту чӣ кор мекунӣ?", "Забони англисӣ ба ту маъқул аст?", "Субҳ ба хайр. Ба вохӯрӣ тайёрӣ?", "Метавонӣ файлро фиристӣ?", "Кай тамом мекунӣ?", "Биё, танаффус мекунем.", "Салом. Куҷо меравем?", "Нархаш чанд?", "Чек лозим аст?", "Дар ҳамин ҷо нигоҳ доред."], "kk": ["Сәлем! Сенің атың кім?", "Танысқаныма қуаныштымын. Сен қайдансың?", "Немен айналысасың?", "Саған ағылшын тілі ұнай ма?", "Қайырлы таң. Кездесуге дайынсың ба?", "Файлды жібере аласың ба?", "Қашан бітіресің?", "Кел, үзіліс жасайық.", "Сәлеметсіз бе. Қайда барамыз?", "Бағасы қанша?", "Чек керек пе?", "Осы жерге тоқтатыңыз."], "ky": ["Салам! Атың ким?", "Таанышканыма кубанычтамын. Кайдансың?", "Эмне иш кыласың?", "Сага англис тили жагабы?", "Кутман таң. Жолугушууга даярсыңбы?", "Файлды жибере аласыңбы?", "Качан бүтөсүң?", "Кел, тыныгуу кылалы.", "Саламатсызбы. Кайда барабыз?", "Канча турат?", "Чек керекпи?", "Ушул жерге токтотуңуз."], "tr": ["Merhaba! Adın ne?", "Tanıştığımıza memnun oldum. Nerelisin?", "Ne iş yapıyorsun?", "İngilizceyi seviyor musun?", "Günaydın. Toplantıya hazır mısın?", "Dosyayı gönderebilir misin?", "Ne zaman bitireceksin?", "Hadi bir mola verelim.", "Merhaba. Nereye gidiyoruz?", "Ne kadar?", "Fiş ister misiniz?", "Burada durun lütfen."], "tk": ["Salam! Adyň näme?", "Tanyşanyma şat. Sen nireden?", "Näme iş edýärsiň?", "Iňlis dili saňa ýaraýarmy?", "Ertiriňiz haýyrly. Duşuşyga taýýarmyň?", "Faýly iberip bilersiňmi?", "Haçan gutararsyň?", "Geliň, arakesme edeliň.", "Salam. Nirä gidýäris?", "Bahasy näçe?", "Çek gerekmi?", "Şu ýerde saklaň."]};
+ const TW={"tt": ["Әйт", "Сора", "яки"], "uz": ["Ayt", "So‘ra", "yoki"], "tg": ["Бигӯ", "Пурс", "ё"], "kk": ["Айт", "Сұра", "немесе"], "ky": ["Айт", "Сура", "же"], "tr": ["Söyle", "Sor", "veya"], "tk": ["Aýt", "Sora", "ýa-da"]};
+ const ORDER=['meet','work','taxi'];
+ function lang(){return (typeof S!=='undefined'&&S.lang)||'ru'}
+ function qtr(st){
+  var a=TQ[lang()];if(!a)return st.ru;
+  var n=0;for(var i=0;i<ORDER.length;i++){var s=SC[ORDER[i]].steps,j=s.indexOf(st);if(j>=0)return a[n+j]||st.ru;n+=s.length}
+  return st.ru;
+ }
+ function tipTr(st){
+  var w=TW[lang()];if(!w)return st.tip;
+  var ask=st.tip.indexOf('Спроси:')===0;
+  return w[ask?1:0]+': '+st.tip.replace(/^[^:]+:\s*/,'').replace(' или ',' '+w[2]+' ');
+ }
  let key=null,idx=0,tries=0,rec=null,listening=false,done=0;
 
  function el(id){return document.getElementById(id)}
@@ -79,7 +94,7 @@ const FoxTalk=(()=>{
   el('tks').textContent=(idx+1)+' / '+sc.steps.length;
   el('tkb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.emoji(sc.em):sc.em)+'</div>'
    +'<h2>'+esc(st.q)+'</h2>'
-   +'<div class="note">'+esc(st.ru)+'</div>'
+   +'<div class="note">'+esc(qtr(st))+'</div>'
    +'<div id="tkh" class="mut"></div>'
    +'<button class="btn g" id="tkr" type="button">'+t('repeatq')+'</button>'
    +'<button class="btn big abtn" id="tkm" type="button">'+t('answer')+'</button>'
@@ -92,8 +107,8 @@ const FoxTalk=(()=>{
 
  function hint(st){
   var h=el('tkh');
-  if(h)h.innerHTML='<div class="ins">'+esc(st.tip)+'</div>';
-  if(window.FoxChar&&FoxChar.speak)FoxChar.speak(st.tip);
+  if(h)h.innerHTML='<div class="ins">'+esc(tipTr(st))+'</div>';
+  if(window.FoxChar&&FoxChar.speak)FoxChar.speak(tipTr(st));
  }
 
  function listen(){

@@ -65,7 +65,7 @@ const FoxDialog=(()=>{
  function paint(){
   var line=cur.lines[idx];
   var mine=(line.who==='you');
-  el('dgt').textContent=cur.name;
+  el('dgt').textContent=dlgName(cur);
   el('dgs').textContent=(idx+1)+' / '+cur.lines.length;
   var who=mine?t('you'):roleName(line.who);
   var hist='';
@@ -109,7 +109,7 @@ const FoxDialog=(()=>{
  let qidx=0,qscore=0;
  function quiz(){
   qidx=0;qscore=0;
-  el('dgt').textContent=cur.name;el('dgs').textContent=t('quiz');
+  el('dgt').textContent=dlgName(cur);el('dgs').textContent=t('quiz');
   quizStep();
  }
  function quizStep(){
@@ -202,7 +202,7 @@ const FoxDialog=(()=>{
   stopAuto();stopRec();
   var mineCount=0;
   for(var i=0;i<cur.lines.length;i++){if(cur.lines[i].who==='you')mineCount++}
-  el('dgt').textContent=cur.name;
+  el('dgt').textContent=dlgName(cur);
   el('dgs').textContent='';
   el('dgb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('film','em-ic'):'')+'</div><h2>'+t('dlgdone')+'</h2>'
    +'<div class="note">'+t('saidn').replace('{a}',score).replace('{b}',mineCount)+'</div>'
