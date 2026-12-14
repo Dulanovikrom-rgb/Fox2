@@ -115,7 +115,12 @@ const FoxSprint=(()=>{
   el('tt').textContent=left+'s';
   timer=setInterval(function(){
    left-=0.1;
-   if(left<=0){stopTimer();miss(true);return}
+   if(left<=0){
+    stopTimer();
+    /* слова уже выбраны - карточку не переворачиваем, ждём «Проверить» */
+    if(picked.length>0){el('tb').style.width='0%';el('tt').textContent='0s';return}
+    miss(true);return
+   }
    el('tb').style.width=Math.max(0,left/limit*100)+'%';
    el('tt').textContent=Math.ceil(left)+'s';
   },100);
@@ -165,6 +170,7 @@ const FoxSprint=(()=>{
       b.classList.add('sel');picked.push(w);
      }
      el('ans').textContent=picked.join(' ');
+     if(timer&&limit>0)left=limit;
      hap(8);
     };
    });
