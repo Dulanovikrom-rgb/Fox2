@@ -85,6 +85,7 @@ const FoxSprint=(()=>{
   el('amm').classList.toggle('sel',m==='m');
   el('amw').setAttribute('aria-pressed',m==='w'?'true':'false');
   el('amm').setAttribute('aria-pressed',m==='m'?'true':'false');
+  picked=[];
   if(cur){render();startTimer()}
  }
 
