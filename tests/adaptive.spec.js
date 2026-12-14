@@ -13,7 +13,7 @@ async function untilChange(page,limitMs){
 test('B87: adaptive offset lengthens the round and misses raise it',async({page})=>{
   test.setTimeout(120000);
   await openApp(page);
-  await page.evaluate(function(){S.smode='normal';S.timer=6;S.adapt=0;window.FoxSprint.open()});
+  await page.evaluate(function(){S.amode='m';S.smode='normal';S.timer=6;S.adapt=0;window.FoxSprint.open()});
   await page.waitForTimeout(800);
   const base=await untilChange(page,16000);
   const adaptAfterMiss=await page.evaluate(function(){return S.adapt||0});

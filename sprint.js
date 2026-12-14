@@ -85,7 +85,7 @@ const FoxSprint=(()=>{
   el('amm').classList.toggle('sel',m==='m');
   el('amw').setAttribute('aria-pressed',m==='w'?'true':'false');
   el('amm').setAttribute('aria-pressed',m==='m'?'true':'false');
-  if(cur)render();
+  if(cur){render();startTimer()}
  }
 
  function next(){
@@ -102,27 +102,29 @@ const FoxSprint=(()=>{
  if(S.smode==='calm')limit=0;else if(S.smode==='fast')limit=Math.max(4,Math.round(limit/2));
  if(limit>0)limit=Math.max(5,Math.min(30,limit+(S.adapt||0)));
   render();
-  if(limit>0)startTimer();
+  left=limit;
+  startTimer();
  }
 
  let adapt=0,missRun=0,hitRun=0;
  /* B87: явная адаптивная рамка после серии промахов или попаданий. */
  function b87bad(){missRun++;hitRun=0;adapt=Math.min(12,(S.adapt||0)+3);S.adapt=adapt;if(left>0)left+=3;if(missRun>=2){missRun=0;if(window.FoxAudio)FoxAudio.toast(t('warmup'))}}
  function b87ok(){hitRun++;missRun=0;if(hitRun>=5){hitRun=0;adapt=Math.max(-6,(S.adapt||0)-2);S.adapt=adapt;if(window.FoxAudio)FoxAudio.toast(t('faster'))}}
+ /* Отсчёт только в режиме микрофона; в «Словах» таймера нет. Продолжает с остатка left. */
  function startTimer(){
-  left=limit;
-  el('tb').style.width='100%';
-  el('tt').textContent=left+'s';
-  timer=setInterval(function(){
-   left-=0.1;
-   if(left<=0){
-    stopTimer();
-    /* слова уже выбраны - карточку не переворачиваем, ждём «Проверить» */
-    if(picked.length>0){el('tb').style.width='0%';el('tt').textContent='0s';return}
-    miss(true);return
-   }
+  stopTimer();
+  var on=limit>0&&S.amode==='m';
+  el('tt').style.display=el('tb').parentNode.style.display=on?'':'none';
+  if(!on)return;
+  function paint(){
    el('tb').style.width=Math.max(0,left/limit*100)+'%';
    el('tt').textContent=Math.ceil(left)+'s';
+  }
+  paint();
+  timer=setInterval(function(){
+   left-=0.1;
+   if(left<=0){stopTimer();miss(true);return}
+   paint();
   },100);
  }
  function stopTimer(){if(timer){clearInterval(timer);timer=null}}
@@ -170,7 +172,6 @@ const FoxSprint=(()=>{
       b.classList.add('sel');picked.push(w);
      }
      el('ans').textContent=picked.join(' ');
-     if(timer&&limit>0)left=limit;
      hap(8);
     };
    });
@@ -276,7 +277,7 @@ const FoxSprint=(()=>{
  function closeHint(){
   stopHint();
   el('sh').classList.remove('on');
-  if(limit>0&&el('cd').className.indexOf('f')<0)startTimer();
+  if(el('cd').className.indexOf('f')<0)startTimer();
  }
 
  function toggleRec(){
@@ -324,7 +325,7 @@ const FoxSprint=(()=>{
   playMine(url,el('myhost'));
   el('rf').onclick=function(){say(cur.e.join(' '),'en-US')};
   el('ok2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();win()};
-  el('no2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();render();if(limit>0)startTimer()};
+  el('no2').onclick=function(){if(window.FoxMusic)FoxMusic.resume();render();left=limit;startTimer()};
  }
 
  function tour(done){

@@ -47,12 +47,12 @@ test('B54: mode pills switch and calm sprint never auto-advances',async({page})=
 test('B55: fast sprint advances noticeably sooner than normal',async({page})=>{
   test.setTimeout(90000);
   await openApp(page);
-  await page.evaluate(function(){S.smode='normal';S.secs=8;window.FoxSprint.open()});
+  await page.evaluate(function(){S.amode='m';S.smode='normal';S.secs=8;window.FoxSprint.open()});
   await page.waitForTimeout(900);
   const normal=await untilChange(page,14000);
   await page.click('#spx');
   await page.waitForTimeout(400);
-  await page.evaluate(function(){S.smode='fast';S.secs=8;window.FoxSprint.open()});
+  await page.evaluate(function(){S.amode='m';S.smode='fast';S.secs=8;window.FoxSprint.open()});
   await page.waitForTimeout(900);
   const fast=await untilChange(page,14000);
   await page.click('#spx');
