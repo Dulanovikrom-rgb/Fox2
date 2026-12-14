@@ -326,4 +326,4 @@ nav button.on{background:none;color:var(--or)}
 /* a11y: контраст белого и мелкого оранжевого текста не ниже 4.5 */
 .hbar .hgo{background-color:#C2470F}
 nav button.on span{color:#B5430E}
-.setc .btn:not(.g){background-color:#C2470F}
+#app .pill.sel{background:#C2470F;border-color:#C2470F}
