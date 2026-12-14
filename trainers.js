@@ -96,7 +96,7 @@ const FoxTrain=(()=>{
    +'<button class="btn g" id="tnout" type="button">'+t('exit')+'</button>';
   el('tnagain').onclick=function(){start(mode)};
   el('tnout').onclick=close;
-  S.today=(S.today||0)+score*2;S.trDone=(S.trDone||0)+1;save();
+  S.today=(S.today||0)+score*2;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
   if(window.FoxRetention)FoxRetention.check();
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
  }
