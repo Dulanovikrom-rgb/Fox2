@@ -211,7 +211,7 @@ const FoxDialog=(()=>{
    +'<button class="btn g" id="dgout" type="button">'+t('exit')+'</button>';
   el('dgagain').onclick=function(){open(cur.id)};
   el('dgout').onclick=close;
-  S.today=(S.today||0)+score*2;save();
+  S.today=(S.today||0)+score*2;S.days=S.days||{};S.days[today()]=S.today;save();
   if(score>=mineCount&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',score*2);
  }
