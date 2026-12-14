@@ -76,3 +76,7 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+      - name: tmp actual screenshot
+        if: always()
+        run: |
+          f=$(find test-results -name 'settings-actual.png' | head -1); [ -n "$f" ] && echo "B64:$(base64 -w0 $f)" || true
