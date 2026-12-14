@@ -1,7 +1,7 @@
 /* FoxSpeak — sprint.js: спринт, таймер, слова, микрофон, подсказка Шепни Лис, тур. */
 'use strict';
 const FoxSprint=(()=>{
- let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false,lastURL=null,hintTimer=null;
+ let cur=null,kind='new',picked=[],bank=[],timer=null,left=0,limit=12,started=0,words=0,rec=null,chunks=[],recOn=false,last=-1,hintUsed=false,failed=false,lastURL=null,hintTimer=null;
 
  function el(id){return document.getElementById(id)}
  function show(on){var e=el('sp');if(e)e.classList.toggle('on',!!on)}
@@ -80,7 +80,7 @@ const FoxSprint=(()=>{
  }
 
  function setMode(m){
-  S.amode=m;save();
+  S.amode=m;left=limit;save();
   el('amw').classList.toggle('sel',m==='w');
   el('amm').classList.toggle('sel',m==='m');
   el('amw').setAttribute('aria-pressed',m==='w'?'true':'false');
@@ -90,7 +90,7 @@ const FoxSprint=(()=>{
  }
 
  function next(){
-  stopTimer();stopRec();stopHint();hintUsed=false;picked=[];
+  stopTimer();stopRec();stopHint();hintUsed=false;failed=false;picked=[];
   var p=FoxProgress.pick(last,false);
   if(!p){
    if(window.FoxPacks&&FoxPacks.pending()){/* B38: пак не добавил фраз - не крутимся по кругу. */var n0=PHRASES.length;FoxPacks.ensureNext().then(function(){if(!mark)return;if(PHRASES.length>n0)next();else{FoxAudio.toast(t('emptybase'));close()}});return}
@@ -188,14 +188,15 @@ const FoxSprint=(()=>{
  function win(){
   stopTimer();stopRec();
   hist(1);
-  FoxProgress.ok(last,kind,hintUsed);b87ok();
+  /* после ошибки верный повтор не снимает фразу с очереди */
+  FoxProgress.ok(last,kind,hintUsed||failed);if(!failed)b87ok();
   words+=cur.e.length;
   flush();
   hap(30);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
   el('cd').classList.add('f');
   el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('party','em-ic'):'')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('fqok')+'</div><button class="btn big" id="nx" type="button">'+t('unext')+'</button>';
-  el('nx').onclick=next;
+  el('nx').onclick=function(){FoxAudio.hush();next()};
   say(cur.e.join(' '),'en-US');
   if(++okRun%5===0&&window.FoxAudio)FoxAudio.line('fqok');
   hud();
@@ -203,16 +204,19 @@ const FoxSprint=(()=>{
 
  function miss(timeout){
   stopTimer();stopRec();
-  hist(0);
-  FoxProgress.bad(last);b87bad();
-  var c=S.cyc[last]||0;
-  if(c<1){S.cyc[last]=c+1}else{delete S.cyc[last]}
-  save();
+  if(!failed){
+   failed=true;
+   hist(0);
+   var c=S.cyc[last]||0;
+   FoxProgress.bad(last);b87bad();
+   if(c<1){S.cyc[last]=c+1}else{delete S.cyc[last]}
+   save();
+  }
   hap([20,40,20]);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
   el('cd').classList.add('f');
-  el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><div class="mut">'+t('rt')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('rp2')+'</div><button class="btn big" id="nx2" type="button">'+t('unext')+'</button>';
-  el('nx2').onclick=next;
+  el('bk').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><div class="mut">'+t('rt')+'</div><h2>'+esc(cur.e.join(' '))+'</h2><div class="note">'+t('rp2')+'</div>';
+  FoxAudio.choice(el('bk'),'',function(){picked=[];left=limit;render();startTimer()},next);
   say(cur.e.join(' '),'en-US');
   okRun=0;if(missN++%3===0&&window.FoxAudio)FoxAudio.line('fqerr');
   hud();

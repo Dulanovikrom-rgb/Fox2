@@ -206,7 +206,7 @@ const FoxTalk=(()=>{
   el('tka').disabled=true;
   say(praise,'en-US');
   el('tkn').onclick=function(){
-   idx++;
+   FoxAudio.hush();idx++;
    if(idx>=SC[key].steps.length){finish();return}
    ask();
   };
@@ -229,8 +229,17 @@ const FoxTalk=(()=>{
   else{msg=t('fixword').replace('{w}',one)}
   var h=el('tkh');
   if(h)h.innerHTML='<div class="mut">'+t('yousaid')+' '+esc(text)+'</div><div class="ins">'+esc(msg)+'</div>';
+  /* после двух промахов образец виден сразу, без отложенного таймера */
+  var tip=tries>=2?'<div class="ins">'+esc(tipTr(st))+'</div>':'';
+  if(h){
+   h.innerHTML+=tip;
+   FoxAudio.choice(h,'',function(){stopListen();h.innerHTML=tip},function(){
+    stopListen();tries=0;idx++;
+    if(idx>=SC[key].steps.length){finish();return}
+    ask();
+   });
+  }
   if(window.FoxChar&&FoxChar.speak)FoxChar.speak(msg);
-  if(tries>=2){setTimeout(function(){hint(st)},1800)}
  }
 
  function finish(){

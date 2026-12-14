@@ -106,9 +106,9 @@ const FoxDialog=(()=>{
   if(idx>=cur.lines.length){quiz();return}
   paint();
  }
- let qidx=0,qscore=0;
+ let qidx=0,qscore=0,qbad=-1;
  function quiz(){
-  qidx=0;qscore=0;
+  qidx=0;qscore=0;qbad=-1;
   el('dgt').textContent=dlgName(cur);el('dgs').textContent=t('quiz');
   quizStep();
  }
@@ -128,9 +128,12 @@ const FoxDialog=(()=>{
     var ok=b.textContent===correct;
     el('qzo').querySelectorAll('button').forEach(function(x){x.disabled=true});
     b.classList.add(ok?'sel':'wrong');
-    if(ok){qscore++;FoxAudio.sfx(FoxAudio.SND.ok)}else{FoxAudio.sfx(FoxAudio.SND.no);el('qzo').querySelectorAll('button').forEach(function(x){if(x.textContent===correct)x.classList.add('right')})}
-    qidx++;
-    setTimeout(quizStep,800);
+    var go=function(){qidx++;quizStep()};
+    if(ok){if(qbad!==qidx)qscore++;FoxAudio.sfx(FoxAudio.SND.ok);setTimeout(go,800);return}
+    qbad=qidx;FoxAudio.sfx(FoxAudio.SND.no);
+    el('qzo').querySelectorAll('button').forEach(function(x){if(x.textContent===correct)x.classList.add('right')});
+    FoxAudio.choice(el('dgb'),'',quizStep,go);
+    say(line.en,'en-US');
    };
   });
  }

@@ -123,5 +123,19 @@ function pump(){
 }
 ['touchend','click'].forEach(function(n){document.addEventListener(n,hello,true)});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick()},true);
-const FoxAudio={say:say,hello:hello,greetLang:greetLang,line:line,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
+/* Уход с карточки: всё, что относилось к ней (диктор и отложенные фразы Лиса), замолкает. */
+function hush(){
+ lineQ=[];if(lineT){clearInterval(lineT);lineT=0}
+ if(voice&&!voice.paused)voice.pause();
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+}
+/* Два действия после ошибки: «Повторить» и «Дальше». */
+function choice(host,msg,retry,next){
+ const d=document.createElement('div');d.className='fail';
+ d.innerHTML=msg+'<div class="row" style="gap:8px;margin-top:10px"><button class="btn g redo" style="flex:1" type="button">'+t('redo')+'</button><button class="btn go" style="flex:1" type="button">'+t('unext')+'</button></div>';
+ host.appendChild(d);
+ d.querySelector('.redo').onclick=()=>{hush();retry()};
+ d.querySelector('.go').onclick=()=>{hush();next()};
+}
+const FoxAudio={hush:hush,choice:choice,say:say,hello:hello,greetLang:greetLang,line:line,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
 window.FoxAudio=FoxAudio;

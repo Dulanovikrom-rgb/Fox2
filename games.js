@@ -52,7 +52,7 @@ const FoxGames=(()=>{
 
  function start(m){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
-  mode=m;idx=0;score=0;
+  mode=m;idx=0;score=0;trlBad=-1;
   open();
   el('trx').onclick=close;
   if(m==='dub')dub();
@@ -170,6 +170,7 @@ const FoxGames=(()=>{
   if(b){b.innerHTML=(window.FoxIcons?FoxIcons.icon('mic'):'')+' '+t('recme');b.classList.remove('rec')}
  }
 
+ var trlBad=-1; /* номер задания, где уже ошиблись */
  function trl(){
   head(t('n4'),(idx+1)+' / '+total);
   var i=(trlOff+idx*3+1)%PHRASES.length;
@@ -189,18 +190,15 @@ const FoxGames=(()=>{
     var all=el('to').querySelectorAll('button');
     all.forEach(function(x){x.disabled=true});
     if(k===i){
-     score++;b.classList.add('sel');
+     if(trlBad!==idx)score++;b.classList.add('sel');
      if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
      setTimeout(function(){step(trl)},900);
     }else{
      b.classList.add('wrong');
      all.forEach(function(x){if(+x.getAttribute('data-k')===i)x.classList.add('right')});
      if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
-     var fb=document.createElement('div');
-     fb.innerHTML='<div class="mut">'+t('rt')+'</div><div class="note">'+esc(P(p))+'</div>'
-      +'<button class="btn big" id="tnx" type="button">'+t('unext')+'</button>';
-     el('trb').appendChild(fb);
-     el('tnx').onclick=function(){step(trl)};
+     if(trlBad!==idx){trlBad=idx;FoxProgress.miss(p)}
+     FoxAudio.choice(el('trb'),'<div class="mut">'+t('rt')+'</div><div class="note">'+esc(P(p))+'</div>',trl,function(){step(trl)});
     }
    };
   });
