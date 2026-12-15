@@ -44,7 +44,7 @@ const FoxRecord=(()=>{
 
  function shareText(){
   var b=best('sprint');
-  if(b>0)return t('sharetext').replace('{n}',b);
+  if(b>0)return ruN(t('sharetext').replace('{n}',b));
   return t('sharedefault');
  }
 
@@ -83,7 +83,7 @@ const FoxRecord=(()=>{
   var box=el('mb'),m=el('md');
   if(!box||!m)return;
   var head=newSprint?t('newrecord'):t('yourresult');
-  var note=newSprint?t('proud'):(bs>words?t('torecord').replace('{n}',bs-words):t('atrecord'));
+  var note=newSprint?t('proud'):(bs>words?ruN(t('torecord').replace('{n}',bs-words)):t('atrecord'));
   if(newSprint&&window.FoxAudio){FoxAudio.line('newrecord');FoxAudio.line('proud')}
   box.innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon(newSprint?'trophy':'fox','em-ic'):'')+'</div>'
    +'<h2>'+head+'</h2>'
@@ -116,7 +116,7 @@ const FoxRecord=(()=>{
    +'<div class="grid" style="margin-top:10px">'
    +'<div style="text-align:center"><b style="font-size:22px">'+a.sprint+'</b><div class="mut">'+t('wsprint')+'</div></div>'
    +'<div style="text-align:center"><b style="font-size:22px">'+a.wpm+'</b><div class="mut">'+t('wpm2')+'</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.streak+'</b><div class="mut">'+t('streak')+'</div></div>'
+   +'<div style="text-align:center"><b style="font-size:22px">'+a.streak+'</b><div class="mut">'+streakWord(a.streak)+'</div></div>'
    +'<div style="text-align:center"><b style="font-size:22px">'+a.talk+'</b><div class="mut">'+t('talkanswers')+'</div></div>'
    +'</div>'
    +'<button class="btn g" id="rcinv2" type="button" style="margin-top:12px;width:100%">'+t('invite')+'</button>'

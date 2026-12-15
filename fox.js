@@ -2,7 +2,7 @@
 'use strict';
 const FoxChar=(()=>{
  const R={
-  A:{ru:['{n} слов ждут повтора. Займёт пару минут.','Повторим {n} слов? Я рядом.','Твои {n} слов заскучали.'],
+  A:{ru:['Ждут повтора: {n} слов. Займёт пару минут.','Повторим {n} слов? Я рядом.','Заскучали без тебя: {n} слов.'],
      tt:['{n} сүз кабатлау көтә.','{n} сүзне кабатлыйкмы?','{n} сүзең сагынды.'],
      uz:['{n} ta so‘z takror kutmoqda.','{n} ta so‘zni takrorlaymizmi?','{n} ta so‘zing sog‘indi.'],
      tg:['{n} калима такрорро интизор аст.','{n} калимаро такрор мекунем?','{n} калимаат дилтанг шуд.'],
@@ -145,7 +145,7 @@ const FoxChar=(()=>{
   try{
    if(kind==='win'){
     hop();
-    var txt=pick('E').replace('{n}',String(n||0));
+    var txt=ruN(pick('E').replace('{n}',String(n||0)));
     speak(txt);
     bubble(txt,5000);
     if(window.FoxAudio)FoxAudio.confetti();

@@ -59,12 +59,12 @@ const FoxScreens=(()=>{
    +'<div class="hero"><b>'+t('heroh')+'</b><p>'+t('heros')+'</p></div>'
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
    +'<div class="fxbubble glass" id="fxb"></div>'
-   +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+t('streak')+'</span></div>'
+   +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+streakWord((window.FoxRetention)?FoxRetention.streak():0)+'</span></div>'
    +'</div>'
    +'<div class="hbar">'
    +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+((N[S.lang]||N.ru)[3])+'</button>'
    +'<button class="btn g" id="talkopen" type="button">'+ui('chat')+t('talkgo')+'</button>'
-   +(due?'<button class="btn g sand" id="hrep" type="button">'+ui('rep')+t('rep').replace('{n}',due)+'</button>':'')
+   +(due?'<button class="btn g sand" id="hrep" type="button">'+ui('rep')+ruN(t('rep').replace('{n}',due))+'</button>':'')
    +'</div></div>';
  }
  function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button"><span class="spk">'+(window.FoxIcons?FoxIcons.icon('speaker'):'')+'</span>'+esc(s)+'</button>'}
@@ -189,7 +189,7 @@ const FoxScreens=(()=>{
   function stat(n,l){return '<div class="glass stat"><b>'+n+'</b><div class="mut">'+l+'</div></div>'}
   return head((N[S.lang]||N.ru)[2])
    +'<div class="glass lvlcard"><b class="lvl">'+myLevel()+'</b><div class="mut">'+t('mylvl')+' · '+rank()+'</div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
-   +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,t('streak'))+'</div>'
+   +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,streakWord(st))+'</div>'
    +weakBox()
    +'<div class="glass card2"><div class="row sp"><b>'+t('ach')+'</b><span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></div>'
    +((window.FoxRetention)?FoxRetention.grid():'')+'</div>'

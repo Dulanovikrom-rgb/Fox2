@@ -34,21 +34,38 @@ const FoxExtras=(()=>{
   m.onclick=function(e){if(e.target===m)m.classList.remove('on')};
  }
 
+ /* Элементы группы: фразы из тренажёров ('p'+индекс) и свои слова (ключ S.vocab). */
+ function items(tab){
+  var g=window.FoxProgress?FoxProgress.groups():{learn:[],done:[],base:[]};
+  return g[tab].map(function(i){var p=PHRASES[i];return {k:'p'+i,p:i,en:p.e.join(' '),tr:P(p)}})
+   .concat(keys(tab).map(function(k){var w=S.vocab[k];return {k:k,en:w.en,tr:w.tr,own:w.own}}));
+ }
+
  function paintVoc(){
   var box=el('vsh');
   var tabs=[['learn','v1'],['done','v2'],['base','v3']];
-  var list=keys(vtab);
-  var rows=list.map(function(k){
-   var w=S.vocab[k];
-   return '<tr><td data-vs="'+esc(w.en)+'"><b>'+esc(w.en)+'</b></td><td data-vk="'+k+'">'+esc(w.tr)+(w.own?' <span class="mut">*</span>':'')+'</td></tr>';
+  var trFirst=S.mwdir==='tr';
+  var list=items(vtab);
+  var rows=list.map(function(w){
+   var a=esc(w.en),b=esc(w.tr)+(w.own?' <span class="mut">*</span>':'');
+   return '<tr><td data-vk="'+w.k+'"><b>'+(trFirst&&w.tr?b:a)+'</b><div class="mut">'+(trFirst&&w.tr?a:b)+'</div></td>'
+    +'<td style="width:1%"><button class="btn g" data-vs="'+a.replace(/"/g,'&quot;')+'" type="button" aria-label="'+a.replace(/"/g,'&quot;')+'">'+(window.FoxIcons?FoxIcons.icon('speaker'):'&#128266;')+'</button></td></tr>';
   }).join('');
-  box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+t('vk')+'</h2><button class="btn g" id="vx" type="button">&#10005;</button></div>'
-   +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+keys(x[0]).length+')</button>'}).join('')+'</div>'
-   +'<table>'+(rows||'')+'</table>'
-   +'<div class="row" style="gap:8px;margin-top:12px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
+  var code=String(S.lang).toUpperCase();
+  var langs=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
+  box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+t('mwords')+'</h2><button class="btn g" id="vx" type="button">&#10005;</button></div>'
+   +'<div class="row" style="gap:8px;margin-bottom:10px"><button class="btn g" id="vdir" type="button" style="flex:1">'+(trFirst?code+' &#8594; EN':'EN &#8594; '+code)+'</button><select id="vlng" style="flex:1">'+langs+'</select></div>'
+   +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+items(x[0]).length+')</button>'}).join('')+'</div>'
+   +'<table>'+(rows||'<tr><td class="mut">'+t('vempty')+'</td></tr>')+'</table>'
+   +'<h3 style="margin-top:14px">'+t('va')+'</h3>'
+   +'<div class="row" style="gap:8px;margin-top:8px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
    +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn g" style="flex:1" id="vauto" type="button">Auto</button><button class="btn" style="flex:1" id="vadd" type="button">'+t('vadd')+'</button></div>'
+   +'<textarea id="vbulk" rows="3" placeholder="'+t('vbulk')+'" style="width:100%;margin-top:10px"></textarea>'
+   +'<button class="btn g" id="vbulkadd" type="button" style="width:100%;margin-top:8px">'+t('vadd')+'</button>'
    +'<p class="mut" style="margin-top:8px;font-size:12px">'+t('vwarn')+'</p>';
-  el('vx').onclick=function(){el('vm').classList.remove('on')};
+  el('vx').onclick=function(){el('vm').classList.remove('on');if(window.FoxScreens)FoxScreens.render()};
+  el('vdir').onclick=function(){S.mwdir=trFirst?'en':'tr';save();paintVoc()};
+  el('vlng').onchange=function(){S.lang=this.value;save();if(window.FoxScreens)FoxScreens.render();paintVoc()};
   box.querySelectorAll('[data-vt]').forEach(function(b){
    b.onclick=function(){vtab=b.getAttribute('data-vt');paintVoc()};
   });
@@ -59,7 +76,23 @@ const FoxExtras=(()=>{
    b.onclick=function(){vsheet(b.getAttribute('data-vk'))};
   });
   el('vadd').onclick=addWord;
+  el('vbulkadd').onclick=addList;
   el('vauto').onclick=autoTr;
+ }
+
+ /* Список: по одному в строке, «слово - перевод» (перевод необязателен). */
+ function addList(){
+  var n=0;
+  String(el('vbulk').value||'').split('\n').forEach(function(line,i){
+   var m=line.split(/\s+[-–—=]\s*|\s*[–—=;\t]\s*/);
+   var en=valid(m[0]);if(!en)return;
+   S.vocab['u'+Date.now()+'_'+i]={en:en.toLowerCase(),tr:m.slice(1).join(' ').trim().slice(0,60),st:'learn',n:0,l:Date.now(),own:1};
+   n++;
+  });
+  if(!n){FoxAudio.toast(t('ven'));return}
+  save();vtab='learn';
+  FoxAudio.sfx(FoxAudio.SND.ok);
+  paintVoc();
  }
 
  function valid(s){
@@ -108,7 +141,8 @@ const FoxExtras=(()=>{
  }
 
  function vsheet(k){
-  var w=S.vocab[k];
+  var pi=k.charAt(0)==='p'?+k.slice(1):-1;
+  var w=pi>=0?(PHRASES[pi]&&{en:PHRASES[pi].e.join(' '),tr:P(PHRASES[pi])}):S.vocab[k];
   if(!w)return;
   var box=el('vsh');
   box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+esc(w.en)+'</h2><button class="btn g" id="vb2" type="button">'+t('uback')+'</button></div>'
@@ -124,7 +158,8 @@ const FoxExtras=(()=>{
   box.querySelectorAll('[data-va]').forEach(function(b){
    b.onclick=function(){
     var a=b.getAttribute('data-va');
-    if(a==='del'){delete S.vocab[k]}
+    if(pi>=0){FoxProgress.move(pi,a)}
+    else if(a==='del'){delete S.vocab[k]}
     else if(a==='rep'){w.n=(w.n||0)+1;w.st='learn'}
     else{w.st=a}
     save();paintVoc();

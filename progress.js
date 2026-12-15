@@ -26,8 +26,8 @@ const FoxProgress=(()=>{
     if(old[i]!=null&&pos[old[i]]!==undefined&&pos[old[i]]!==i){shift=true;break}
    }
    if(shift){
-    S.bak12={learned:S.learned,cyc:S.cyc,sr:S.sr,weak:S.weak,pids:old};
-    ['learned','cyc','sr','weak'].forEach(function(fld){
+    S.bak12={learned:S.learned,cyc:S.cyc,sr:S.sr,weak:S.weak,base:S.base,pids:old};
+    ['learned','cyc','sr','weak','base'].forEach(function(fld){
      var src=S[fld]||{},dst={};
      Object.keys(src).forEach(function(k){
       var id=old[+k],t=(id!=null&&pos[id]!==undefined)?pos[id]:+k;
@@ -39,7 +39,7 @@ const FoxProgress=(()=>{
   }
   S.pids=cur;save();
  }
- function init(){S.sr=S.sr||{};S.weak=S.weak||{};rebind();ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
+ function init(){S.sr=S.sr||{};S.weak=S.weak||{};S.base=S.base||{};rebind();ks(S.learned).forEach(k=>{if(!S.sr[k])S.sr[k]={s:1,d:now()+GAP[1]}})}
  /* B14/B39: выучено = первый верный ответ (или старая отметка learned). */
  const isDone=i=>!!(S.learned[i]||(S.sr[i]&&S.sr[i].s>=1));
  function doneCount(){var n=0;for(var i=0;i<PHRASES.length;i++){if(isDone(i))n++}return n}
@@ -103,7 +103,7 @@ const FoxProgress=(()=>{
   }
   const cy=ks(S.cyc).filter(i=>!blocked(i));
   if(cy.length)return shown({i:cy[Math.random()*cy.length|0],k:'rep'});
-  const dueAll=ks(S.sr).filter(i=>i!==last&&!(i in S.cyc)&&S.sr[i].d<=n&&PHRASES[i]).sort((a,b)=>S.sr[a].d-S.sr[b].d);
+  const dueAll=ks(S.sr).filter(i=>i!==last&&!(i in S.cyc)&&!(S.base&&S.base[i])&&S.sr[i].d<=n&&PHRASES[i]).sort((a,b)=>S.sr[a].d-S.sr[b].d);
   const du=dueAll.filter(i=>recent.indexOf(i)<0);
   if(du.length)return shown({i:du[0],k:'due'});
   if(dueOnly)return null;
@@ -132,17 +132,44 @@ const FoxProgress=(()=>{
   e.iv=ivl(e,e.s);
   e.d=n+e.iv;delete S.cyc[i];S.sr[i]=e;
  }
- function bad(i){const e=get(i);if(e.e==null)e.e=2.5;e.e=Math.max(1.3,e.e-0.2);e.s=Math.max(0,e.s-1);e.d=now();S.sr[i]=e;S.weak[i]=0;if(!(i in S.cyc))S.cyc[i]=0}
+ function bad(i){const e=get(i);if(e.e==null)e.e=2.5;e.e=Math.max(1.3,e.e-0.2);e.s=Math.max(0,e.s-1);e.d=now();S.sr[i]=e;S.weak[i]=0;if(S.base)delete S.base[i];if(!(i in S.cyc))S.cyc[i]=0}
  /* Ошибка в тренажёре: фраза уходит в очередь повторения. */
  function miss(p){var i=PHRASES.indexOf(p);if(i>=0){bad(i);save()}}
  /* Верный ответ в тренажёре двигает только слабую фразу. */
  function good(p){var i=PHRASES.indexOf(p);if(i>=0&&S.weak[i]!=null){ok(i,'weak');save()}}
+ /* «Мои слова»: фразы из S.sr / S.cyc / S.learned по трём группам. */
+ function groups(){
+  var out={learn:[],done:[],base:[]},seen={};
+  [S.weak,S.cyc,S.sr,S.learned,S.base].forEach(function(o){
+   ks(o||{}).forEach(function(i){
+    if(seen[i]||!PHRASES[i])return;seen[i]=1;
+    if(S.base&&S.base[i])out.base.push(i);
+    else if(i in S.cyc||(S.weak&&S.weak[i]!=null)||!isDone(i))out.learn.push(i);
+    else out.done.push(i);
+   });
+  });
+  return out;
+ }
+ function move(i,to){
+  if(!PHRASES[i])return;
+  if(to==='rep'){bad(i)}
+  else{
+   delete S.cyc[i];delete S.weak[i];delete S.base[i];
+   if(to==='del'){delete S.sr[i];delete S.learned[i]}
+   else{
+    var e=get(i);if(e.e==null)e.e=2.5;
+    e.s=Math.max(e.s,1);e.iv=ivl(e,e.s);e.d=now()+e.iv;S.sr[i]=e;S.learned[i]=1;
+    if(to==='base')S.base[i]=1;
+   }
+  }
+  save();
+ }
  function dueWords(){
   if(typeof PHRASES==='undefined')return 0;
-  const n=now(),ids=new Set(ks(S.sr||{}).filter(i=>S.sr[i].d<=n&&PHRASES[i]));
+  const n=now(),ids=new Set(ks(S.sr||{}).filter(i=>S.sr[i].d<=n&&PHRASES[i]&&!(S.base&&S.base[i])));
   ks(S.cyc||{}).forEach(i=>{if(PHRASES[i])ids.add(i)});
   let w=0;ids.forEach(i=>w+=PHRASES[i].e.length);return w;
  }
- return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,miss:miss,good:good,weakList:weakList,NEED:NEED,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
+ return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,miss:miss,good:good,groups:groups,move:move,weakList:weakList,NEED:NEED,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
 })();
 window.FoxProgress=FoxProgress;

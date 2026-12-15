@@ -53,7 +53,10 @@ function sfx(list){try{AC();ac.resume&&ac.resume();const T=ac.currentTime;list.f
 const SND={on:[[660,.09,0],[880,.13,.1]],off:[[880,.09,0],[660,.13,.1]],ok:[[660,.1,0],[880,.1,.1],[1320,.24,.2]],no:[[330,.18,0,'triangle'],[247,.24,.17,'triangle']]};
 function toast(msg,ms){const e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.append(e);setTimeout(()=>e.remove(),ms||2200)}
 function drop(msg,voice){toast(msg,3800);if(voice)say(voice)}
-function confetti(){for(let i=0;i<28;i++){const e=document.createElement('span');e.className='cf';if(window.FoxIcons){e.innerHTML=FoxIcons.icon(['star','paw','fox','heart'][i%4]);}else{e.textContent=['\u{1F389}','\u2728','\u{1F98A}','\u2B50'][i%4];}e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
+function clearConfetti(){const b=document.getElementById('cfbox');if(b)b.remove()}
+function confetti(){clearConfetti();const box=document.createElement('div');box.id='cfbox';document.body.append(box);for(let i=0;i<28;i++){const e=document.createElement('span');e.className='cf';if(window.FoxIcons){e.innerHTML=FoxIcons.icon(['star','paw','fox','heart'][i%4]);}else{e.textContent=['\u{1F389}','\u2728','\u{1F98A}','\u2B50'][i%4];}e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.6+'s';box.append(e)}setTimeout(()=>{if(box.isConnected)box.remove()},2800)}
+document.addEventListener('pointerdown',clearConfetti,true);
+document.addEventListener('visibilitychange',clearConfetti);
 /* Daily spoken greeting on first tap - iOS only allows speech after a gesture. */
 let hiDone=false;
 /* Fox lines are pre-generated neural mp3 (voice/<lang>-<key>.mp3); fallback to system TTS. */
@@ -137,5 +140,5 @@ function choice(host,msg,retry,next){
  d.querySelector('.redo').onclick=()=>{hush();retry()};
  d.querySelector('.go').onclick=()=>{hush();next()};
 }
-const FoxAudio={hush:hush,choice:choice,say:say,hello:hello,greetLang:greetLang,line:line,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,AC:AC};
+const FoxAudio={hush:hush,choice:choice,say:say,hello:hello,greetLang:greetLang,line:line,foxSay:foxSay,hap:hap,tick:tick,beep:beep,sfx:sfx,SND:SND,toast:toast,drop:drop,confetti:confetti,clearConfetti:clearConfetti,AC:AC};
 window.FoxAudio=FoxAudio;

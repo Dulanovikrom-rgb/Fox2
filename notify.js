@@ -37,7 +37,7 @@ const FoxNotify=(()=>{
    document.body.appendChild(m);
   }
   var dw=(window.FoxProgress)?FoxProgress.dueWords():0;
-  var body=dw>0?t('ntfwords').replace('{n}',dw):t('ntfbody');
+  var body=dw>0?ruN(t('ntfwords').replace('{n}',dw)):t('ntfbody');
   if(window.FoxAudio)FoxAudio.line(dw>0?'ucal':'ntfbody');
   el('ntfb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><h2>'+t('ntftitle')+'</h2>'
    +'<div class="note">'+body+'</div>'

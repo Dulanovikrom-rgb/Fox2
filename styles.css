@@ -74,8 +74,10 @@ nav button.on{color:var(--on-or);background:light-dark(#C2410C,#FF8A3D)}
 .drop{position:fixed;left:16px;right:16px;top:0;z-index:30;transform:translateY(-130%);transition:transform .6s cubic-bezier(.34,1.56,.64,1);padding:10px 14px;display:flex;gap:10px;align-items:center;margin-top:env(safe-area-inset-top)}
 .drop.on{transform:translateY(8px)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--tx);padding:10px 16px;border-radius:var(--r);z-index:40;font-size:14px;max-width:88vw;text-align:center;box-shadow:var(--shadow)}
-.cf{position:fixed;top:-20px;z-index:50;font-size:24px;animation:fall 2s ease-in forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#cfbox{position:fixed;left:0;right:0;top:0;height:34vh;overflow:hidden;pointer-events:none;z-index:50}
+.cf{position:absolute;top:-30px;font-size:24px;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes fall{70%{opacity:1}to{transform:translateY(36vh) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#cfbox{display:none}}
 .tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding:2px;margin-right:48px}
 .tabs .pill{white-space:nowrap}
 table{width:100%;border-collapse:collapse}

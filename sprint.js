@@ -88,6 +88,8 @@ const FoxSprint=(()=>{
  function close(){
   stopTimer();stopRec();stopHint();el('sh').classList.remove('on');
   if(window.FoxMusic)FoxMusic.resume();
+  if(window.FoxAudio){FoxAudio.hush();if(FoxAudio.clearConfetti)FoxAudio.clearConfetti()}
+  el('bk').innerHTML='';el('cd').classList.remove('f');picked=[];queue=null;
   show(false);
   flush();mark=0;
   if(window.FoxRetention)FoxRetention.check();
@@ -151,10 +153,11 @@ const FoxSprint=(()=>{
   var wpm=0;
   var mins=(Date.now()-started)/60000;
   if(mins>0)wpm=Math.round(words/mins);
-  el('hud').textContent=words+' '+t('wd')+' · '+wpm+' wpm';
+  var lb=el('lvbadge');
+  if(queue){el('hud').textContent=t('weak');el('cal').textContent='';if(lb)lb.textContent='';return}
+  el('hud').textContent=ruN(words+' '+t('wd'))+' · '+wpm+' wpm';
   var c=S.cyc&&S.cyc[last];
   el('cal').textContent=(c!==undefined)?t('rcnt').replace('%n',String(c+1)):'';
-  var lb=el('lvbadge');
   if(lb&&window.FoxProgress&&FoxProgress.levelInfo){
    var li=FoxProgress.levelInfo();
    lb.textContent=li.lvl+' · '+t('lvlphrase')+' '+li.done+'/'+li.total;
