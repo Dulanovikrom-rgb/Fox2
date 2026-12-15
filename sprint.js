@@ -32,8 +32,12 @@ const FoxSprint=(()=>{
  }
 
  let okRun=0,missN=0,introSaid=false;
- function open(){
+ /* queue: мини-раунд по слабым фразам (каждая по разу); slips: были ли ошибки в этом заходе. */
+ let queue=null,slips=false;
+ function open(mode){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
+  queue=mode==='weak'?FoxProgress.weakList():null;slips=false;
+  if(queue&&!queue.length)queue=null;
   words=0;started=Date.now();last=-1;mark=started;flushed=0;okRun=0;missN=0;
   if(!introSaid&&window.FoxAudio){introSaid=true;FoxAudio.line('fq0')}
   S.amode=S.amode||'w';
@@ -44,7 +48,7 @@ const FoxSprint=(()=>{
   el('vb').innerHTML=(window.FoxIcons?FoxIcons.icon('speaker'):'');
   el('shx').textContent=t('ok');
   setMode(S.amode);
-  el('spx').onclick=close;
+  el('spx').onclick=leave;
   el('hb').onclick=hint;
   el('vb').onclick=function(){if(cur)say(cur.e.join(' '),'en-US')};
   el('amw').onclick=function(){setMode('w')};
@@ -69,6 +73,18 @@ const FoxSprint=(()=>{
  });
  window.addEventListener('pagehide',flush);
 
+ /* Выход крестиком после ошибок: сначала предлагаем добить слабые фразы. */
+ function leave(){
+  var n=FoxProgress.weakList().length;
+  if(!slips||queue||!n){close();return}
+  slips=false;
+  stopTimer();stopRec();stopHint();el('sh').classList.remove('on');FoxAudio.hush();
+  el('cd').classList.add('f');
+  el('bk').innerHTML='<h2>'+t('weak')+': '+n+'</h2><button class="btn big" id="wkgo" type="button">'+t('weakgo')+'</button><button class="btn g" id="wkno" type="button" style="width:100%;margin-top:8px">'+t('exit')+'</button>';
+  el('wkgo').onclick=function(){flush();open('weak')};
+  el('wkno').onclick=close;
+ }
+
  function close(){
   stopTimer();stopRec();stopHint();el('sh').classList.remove('on');
   if(window.FoxMusic)FoxMusic.resume();
@@ -91,7 +107,8 @@ const FoxSprint=(()=>{
 
  function next(){
   stopTimer();stopRec();stopHint();hintUsed=false;failed=false;picked=[];
-  var p=FoxProgress.pick(last,false);
+  if(queue&&!queue.length){close();return}
+  var p=queue?{i:queue.shift(),k:'weak'}:FoxProgress.pick(last,false);
   if(!p){
    if(window.FoxPacks&&FoxPacks.pending()){/* B38: пак не добавил фраз - не крутимся по кругу. */var n0=PHRASES.length;FoxPacks.ensureNext().then(function(){if(!mark)return;if(PHRASES.length>n0)next();else{FoxAudio.toast(t('emptybase'));close()}});return}
    FoxAudio.toast(t('udone'));FoxAudio.line('udone');confetti();close();return
@@ -205,7 +222,7 @@ const FoxSprint=(()=>{
  function miss(timeout){
   stopTimer();stopRec();
   if(!failed){
-   failed=true;
+   failed=true;slips=true;
    hist(0);
    var c=S.cyc[last]||0;
    FoxProgress.bad(last);b87bad();

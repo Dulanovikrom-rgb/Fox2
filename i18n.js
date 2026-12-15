@@ -111,6 +111,8 @@ ut3:"3/4 · Лис озвучит ассоциацию вслух — листа
 ut4:"4/4 · Выход сверху. Задание будет повторяться, пока не выучишь.|4/4 · Чыгу өстә. Бирем өйрәнгәнче кабатланачак.|4/4 · Chiqish yuqorida. Topshiriq o‘rganmaguningcha takrorlanadi.|4/4 · Баромад дар боло. Супориш то омӯхтанат такрор мешавад.|4/4 · Шығу жоғарыда. Тапсырма жаттап алғанша қайталанады.|4/4 · Чыгуу жогоруда. Тапшырма үйрөнгөнчө кайталанат.|4/4 · Çıkış üstte. Görev öğrenene kadar tekrarlanır.|4/4 · Çykyş ýokarda. Ýumuş öwrenýänçäň gaýtalanar.",
 ustep:"Шаг|Адым|Qadam|Қадам|Қадам|Кадам|Adım|Ädim",
 redo:"Повторить|Кабатлау|Qayta urinish|Такрор кардан|Қайталау|Кайталоо|Tekrarla|Gaýtala",
+weak:"Слабые места|Зәгыйфь урыннар|Zaif joylar|Ҷойҳои суст|Әлсіз тұстар|Алсыз жерлер|Zayıf noktalar|Gowşak ýerler",
+weakgo:"Повторить слабые|Зәгыйфьләрне кабатлау|Zaiflarni takrorlash|Сустҳоро такрор кардан|Әлсіздерін қайталау|Алсыздарын кайталоо|Zayıfları tekrarla|Gowşaklaryny gaýtala",
 unext:"Дальше|Алга|Keyingi|Баъдӣ|Әрі қарай|Андан ары|İleri|Indiki",
 ugo:"Поехали|Киттек|Qani ketdik|Рафтем|Кеттік|Кеттик|Başlayalım|Başladyk",
 udone:"Все фразы выучены!|Барлык фразалар өйрәнелде!|Barcha iboralar o‘rganildi!|Ҳамаи ибораҳо омӯхта шуданд!|Барлық фразалар үйренілді!|Бардык фразалар үйрөнүлдү!|Tüm cümleler öğrenildi!|Ähli sözlemler öwrenildi!",

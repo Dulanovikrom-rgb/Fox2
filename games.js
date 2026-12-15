@@ -190,7 +190,7 @@ const FoxGames=(()=>{
     var all=el('to').querySelectorAll('button');
     all.forEach(function(x){x.disabled=true});
     if(k===i){
-     if(trlBad!==idx)score++;b.classList.add('sel');
+     if(trlBad!==idx){score++;FoxProgress.good(p)}b.classList.add('sel');
      if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
      setTimeout(function(){step(trl)},900);
     }else{

@@ -58,7 +58,7 @@ const FoxTrain=(()=>{
     var old=el('tnb').querySelector('.fail');if(old)old.remove();
     el('ysres').innerHTML='<div class="mut">\u00ab'+esc(best.heard)+'\u00bb</div><div class="ysw">'+want.map(function(w,i){return '<span class="'+(best.hit[i]?'ok':'no')+'">'+esc(w)+'</span>'}).join('')+'</div><h2>'+best.c+' / '+want.length+'</h2>';
     var all=best.c===want.length;
-    if(all&&!done){done=true;point(p)}
+    if(all&&!done){done=true;solid(p)}
     FoxAudio.sfx(all?FoxAudio.SND.ok:FoxAudio.SND.no);
     el('ysnext').style.display=all?'':'none';
     if(!all){fail(p);FoxAudio.choice(el('tnb'),'',function(){stopAll();sayCheck(p)},function(){stopAll();step()})}
@@ -78,7 +78,9 @@ const FoxTrain=(()=>{
  function sample(n){
   var pool=PHRASES.map((p,i)=>i);
   for(var i=pool.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=pool[i];pool[i]=pool[j];pool[j]=t}
-  return pool.slice(0,n).map(i=>PHRASES[i]);
+  /* сначала слабые фразы, потом случайные */
+  var weak=FoxProgress.weakList().slice(0,n);
+  return weak.concat(pool.filter(i=>weak.indexOf(i)<0)).slice(0,n).map(i=>PHRASES[i]);
  }
  function start(m){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
@@ -94,6 +96,8 @@ const FoxTrain=(()=>{
  var failed=null;
  function fail(p){if(failed!==p){failed=p;FoxProgress.miss(p)}}
  function point(p){if(failed!==p)score++}
+ /* Верный ответ без ошибки: ещё и шаг в серии слабой фразы. */
+ function solid(p){if(failed!==p){score++;FoxProgress.good(p)}}
  function wrong(p,lock,retry,next){
   fail(p);FoxAudio.sfx(FoxAudio.SND.no);
   el('tnb').querySelectorAll(lock).forEach(function(x){x.disabled=true});
@@ -106,7 +110,9 @@ const FoxTrain=(()=>{
   head(t('tr_'+mode),'');
   el('tnb').innerHTML='<div class="em">'+ic('trophy','em-ic')+'</div>'+(mode==='memory'&&score>=total?'<h2 style="margin:0 0 4px">'+t('memwin')+'</h2>':'')+'<h2>'+score+' / '+total+'</h2>'
    +'<button class="btn big" id="tnagain" type="button">'+t('aretry')+'</button>'
+   +(FoxProgress.weakList().length?'<button class="btn g" id="tnweak" type="button">'+t('weakgo')+' ('+FoxProgress.weakList().length+')</button>':'')
    +'<button class="btn g" id="tnout" type="button">'+t('exit')+'</button>';
+  if(el('tnweak'))el('tnweak').onclick=function(){close();FoxSprint.open('weak')};
   el('tnagain').onclick=function(){start(mode)};
   el('tnout').onclick=close;
   S.today=(S.today||0)+score*2;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
@@ -143,7 +149,7 @@ const FoxTrain=(()=>{
     var ok=b.textContent===(P(p));
     el('lsopts').querySelectorAll('button').forEach(function(x){x.disabled=true});
     b.classList.add(ok?'sel':'wrong');
-    if(ok){point(p);FoxAudio.sfx(FoxAudio.SND.ok)}else{fail(p);FoxAudio.sfx(FoxAudio.SND.no);el('lsopts').querySelectorAll('button').forEach(function(x){if(x.textContent===(P(p)))x.classList.add('right')})}
+    if(ok){solid(p);FoxAudio.sfx(FoxAudio.SND.ok)}else{fail(p);FoxAudio.sfx(FoxAudio.SND.no);el('lsopts').querySelectorAll('button').forEach(function(x){if(x.textContent===(P(p)))x.classList.add('right')})}
     el('lsres').innerHTML='<div class="note">'+esc(p.e.join(' '))+'</div><div class="mut">'+t('ls_recall')+'</div>'
      +(ok?'<button class="btn big" id="lsnext" type="button">'+t('unext')+'</button>':'');
     if(!ok){sayIt();FoxAudio.choice(el('lsres'),'',function(){listen(p)},step);return}
@@ -202,7 +208,7 @@ const FoxTrain=(()=>{
   el('lgo').querySelectorAll('button').forEach(function(b){
    b.onclick=function(){
     var go=function(){failed=null;idx=(idx+1)%items.length;light(items[idx])};
-    if(b.textContent===p.e.join(' ')){point(p);FoxAudio.sfx(FoxAudio.SND.ok);go();return}
+    if(b.textContent===p.e.join(' ')){solid(p);FoxAudio.sfx(FoxAudio.SND.ok);go();return}
     clearInterval(timer);timer=null;
     b.classList.add('wrong');
     el('lgo').querySelectorAll('button').forEach(function(x){if(x.textContent===p.e.join(' '))x.classList.add('right')});
@@ -298,7 +304,7 @@ const FoxTrain=(()=>{
     var ok=b.textContent===p.e.join(' ');
     el('mpo').querySelectorAll('button').forEach(function(x){x.disabled=true});
     b.classList.add(ok?'sel':'wrong');
-    if(ok){point(p);FoxAudio.sfx(FoxAudio.SND.ok);say(p.e.join(' '),'en-US');setTimeout(subNext,900)}
+    if(ok){solid(p);FoxAudio.sfx(FoxAudio.SND.ok);say(p.e.join(' '),'en-US');setTimeout(subNext,900)}
     else{el('mpo').querySelectorAll('button').forEach(function(x){if(x.textContent===p.e.join(' '))x.classList.add('right')});wrong(p,'#mpo button',function(){mPicture(p)},subNext)}
    };
   });
@@ -323,7 +329,7 @@ const FoxTrain=(()=>{
   });
   el('chck').onclick=function(){
    var built=pick.map(function(k){return chunks[+el('chl').querySelector('[data-k="'+k+'"]').getAttribute('data-ci')]}).join(' ');
-   if(built===p.e.join(' ')){el('chck').disabled=true;point(p);FoxAudio.sfx(FoxAudio.SND.ok);say(p.e.join(' '),'en-US');setTimeout(subNext,600)}
+   if(built===p.e.join(' ')){el('chck').disabled=true;solid(p);FoxAudio.sfx(FoxAudio.SND.ok);say(p.e.join(' '),'en-US');setTimeout(subNext,600)}
    else wrong(p,'#chl button,#chck',function(){mChunks(p)},subNext);
   };
  }

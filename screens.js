@@ -172,6 +172,13 @@ const FoxScreens=(()=>{
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
  }
+ function weakBox(){
+  var w=window.FoxProgress&&typeof PHRASES!=='undefined'?FoxProgress.weakList():[];
+  if(!w.length)return '';
+  return '<div class="glass card2" id="weakbox"><div class="row sp"><b>'+t('weak')+'</b><span class="mut">'+w.length+'</span></div>'
+   +w.map(function(i){var p=PHRASES[i];return ph(p.e.join(' '))+'<div class="mut">'+esc(P(p))+' · '+S.weak[i]+'/'+FoxProgress.NEED+'</div>'}).join('')
+   +'<button class="btn big" id="wkrep" type="button">'+t('weakgo')+'</button></div>';
+ }
  function prof(){
   var done=(window.FoxProgress&&typeof PHRASES!=='undefined')?FoxProgress.doneCount():0;
   var total=(typeof PHRASES!=='undefined')?PHRASES.length:0;
@@ -183,6 +190,7 @@ const FoxScreens=(()=>{
   return head((N[S.lang]||N.ru)[2])
    +'<div class="glass lvlcard"><b class="lvl">'+myLevel()+'</b><div class="mut">'+t('mylvl')+' · '+rank()+'</div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
    +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,t('streak'))+'</div>'
+   +weakBox()
    +'<div class="glass card2"><div class="row sp"><b>'+t('ach')+'</b><span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></div>'
    +((window.FoxRetention)?FoxRetention.grid():'')+'</div>'
    +rec
@@ -191,6 +199,7 @@ const FoxScreens=(()=>{
    +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">'+t('set')+'</button></div>';
  }
  function bind(){
+  var wk=el('wkrep');if(wk)wk.onclick=function(){if(window.FoxSprint)FoxSprint.open('weak')};
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render();if(window.FoxAudio)FoxAudio.greetLang()};
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
