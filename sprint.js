@@ -33,10 +33,12 @@ const FoxSprint=(()=>{
 
  let okRun=0,missN=0,introSaid=false;
  /* queue: мини-раунд по слабым фразам (каждая по разу); slips: были ли ошибки в этом заходе. */
- let queue=null,slips=false;
- function open(mode){
+ let queue=null,slips=false,topic='';
+ /* mode: 'weak' — слабые места; 'topic' — фразы из шпаргалки (list, title). */
+ function open(mode,list,title){
   if(typeof PHRASES==='undefined'||!PHRASES.length){FoxAudio.toast(t('emptybase'));return}
-  queue=mode==='weak'?FoxProgress.weakList():null;slips=false;
+  queue=mode==='weak'?FoxProgress.weakList():(mode==='topic'&&list?list.slice():null);slips=false;
+  topic=mode==='topic'?title:'';
   if(queue&&!queue.length)queue=null;
   words=0;started=Date.now();last=-1;mark=started;flushed=0;okRun=0;missN=0;
   if(!introSaid&&window.FoxAudio){introSaid=true;FoxAudio.line('fq0')}
@@ -76,7 +78,7 @@ const FoxSprint=(()=>{
  /* Выход крестиком после ошибок: сначала предлагаем добить слабые фразы. */
  function leave(){
   var n=FoxProgress.weakList().length;
-  if(!slips||queue||!n){close();return}
+  if(!slips||(queue&&!topic)||!n){close();return}
   slips=false;
   stopTimer();stopRec();stopHint();el('sh').classList.remove('on');FoxAudio.hush();
   el('cd').classList.add('f');
@@ -89,7 +91,7 @@ const FoxSprint=(()=>{
   stopTimer();stopRec();stopHint();el('sh').classList.remove('on');
   if(window.FoxMusic)FoxMusic.resume();
   if(window.FoxAudio){FoxAudio.hush();if(FoxAudio.clearConfetti)FoxAudio.clearConfetti()}
-  el('bk').innerHTML='';el('cd').classList.remove('f');picked=[];queue=null;
+  el('bk').innerHTML='';el('cd').classList.remove('f');picked=[];queue=null;topic='';
   show(false);
   flush();mark=0;
   if(window.FoxRetention)FoxRetention.check();
@@ -110,7 +112,7 @@ const FoxSprint=(()=>{
  function next(){
   stopTimer();stopRec();stopHint();hintUsed=false;failed=false;picked=[];
   if(queue&&!queue.length){close();return}
-  var p=queue?{i:queue.shift(),k:'weak'}:FoxProgress.pick(last,false);
+  var p=queue?{i:queue.shift(),k:topic?'new':'weak'}:FoxProgress.pick(last,false);
   if(!p){
    if(window.FoxPacks&&FoxPacks.pending()){/* B38: пак не добавил фраз - не крутимся по кругу. */var n0=PHRASES.length;FoxPacks.ensureNext().then(function(){if(!mark)return;if(PHRASES.length>n0)next();else{FoxAudio.toast(t('emptybase'));close()}});return}
    FoxAudio.toast(t('udone'));FoxAudio.line('udone');confetti();close();return
@@ -154,7 +156,7 @@ const FoxSprint=(()=>{
   var mins=(Date.now()-started)/60000;
   if(mins>0)wpm=Math.round(words/mins);
   var lb=el('lvbadge');
-  if(queue){el('hud').textContent=t('weak');el('cal').textContent='';if(lb)lb.textContent='';return}
+  if(queue){el('hud').textContent=topic||t('weak');el('cal').textContent='';if(lb)lb.textContent='';return}
   el('hud').textContent=ruN(words+' '+t('wd'))+' · '+wpm+' wpm';
   var c=S.cyc&&S.cyc[last];
   el('cal').textContent=(c!==undefined)?t('rcnt').replace('%n',String(c+1)):'';

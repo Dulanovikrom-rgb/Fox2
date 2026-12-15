@@ -86,7 +86,7 @@ const FoxScreens=(()=>{
    var dig=(typeof DIG_IPA!=='undefined')?DIG_IPA:DIG;
    body='<p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];/* B61: без транскрипции, с кнопкой звука */var w=a.split(' ').pop(),sp=FoxIcons.icon('speaker');return '<button class="pill" data-say="'+esc(L+', '+w)+'" type="button">'+sp+' '+esc(L+' · '+w)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td><td><button class="pill" data-say="'+esc(d[2])+'" type="button" aria-label="'+esc(d[2])+'">'+FoxIcons.icon('speaker')+'</button></td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
-   body='<p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
+   body=(window.FoxGuide?FoxGuide.html():'')+'<p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var ti=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
     var ru=(typeof shT==='function')?shT(i,'rule',c.ru):c.ru;
     var ex=c.r.map(function(r,k){var tr=(typeof shT==='function')?shT(i,'ex'+(k+1),r[0]):r[0];return '<tr><td>'+esc(tr)+'</td><td data-say="'+esc(r[1])+'">'+esc(r[1])+'</td></tr>'}).join('');
@@ -215,6 +215,7 @@ const FoxScreens=(()=>{
   var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
   document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
   document.querySelectorAll('[data-train]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-train'))}});
+  if(window.FoxGuide)FoxGuide.bind();
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
  document.querySelectorAll('[data-myt]').forEach(function(b){b.onclick=function(){myTrDialog(+b.getAttribute('data-myt'))}});
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');var all=document.querySelectorAll('[data-q="'+i+'"]');all.forEach(function(x){x.classList.remove('sel','wrong','right')});if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{b.classList.add('wrong');all.forEach(function(x){if(+x.getAttribute('data-k')===CH2[i].q[2])x.classList.add('right')});FoxAudio.sfx(FoxAudio.SND.no)}}});
