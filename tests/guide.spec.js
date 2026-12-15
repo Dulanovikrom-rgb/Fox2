@@ -12,6 +12,6 @@ test('Материалы: 10 блоков + контроль памяти, пр�
   await page.locator('details.gd summary').first().click();
   await page.click('[data-gd="0"]');
   await expect(page.locator('#sp.on')).toHaveCount(1);
-  await expect(page.locator('#hud')).toHaveText('noT или no');
+  await expect(page.locator('#hud')).toHaveText('Отрицание: not и no');
   expect(errors).toEqual([]);
 });

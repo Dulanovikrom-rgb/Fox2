@@ -141,11 +141,14 @@ const FoxScreens=(()=>{
    +row('id="vopen"','book',t('vk'),'')
    +row('id="fbtop"','idea',t('sgt'),'');
  }
- /* B81: 5..30 секунд, дальше ∞ (0 = без таймера) */
+ /* Таймер: 12–20 секунд, дальше ∞ (0 = без таймера); только для микрофона и тренажёров. */
  function secNow(){return S.timer==null?12:S.timer}
  function secTxt(){return secNow()?secNow()+' c':'∞'}
  function stepSec(d){
-  var v=secNow()||31;v=Math.max(5,Math.min(31,v+d));S.timer=v>30?0:v;save();el('tmv').textContent=secTxt();
+  var L=[12,13,14,15,16,17,18,19,20,0],c=secNow(),i=L.indexOf(c);
+  if(i<0)i=c>0&&c<12?0:c>20?L.length-1:0;
+  else i=Math.max(0,Math.min(L.length-1,i+d));
+  S.timer=L[i];save();el('tmv').textContent=secTxt();
  }
  function x(v){return (+v).toFixed(1)+'×'}
  function pc(v){return Math.round(v*100)+'%'}
@@ -167,7 +170,14 @@ const FoxScreens=(()=>{
    +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'</div><div class="glass setc"><h3>'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
-   +'</div><div class="glass setc"><h3>'+t('bell')+'</h3><button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
+   +'</div><div class="glass setc"><h3>'+t('ints')+'</h3><p class="mut">'+t('intp')+'</p>'
+   +'<div class="pills">'+['i1','i2','i3','i4','i5','i6','i7','i8'].map(function(k){return '<button class="pill'+((S.interests||[]).indexOf(k)>=0?' sel':'')+'" data-int="'+k+'" type="button">'+t(k)+'</button>'}).join('')+'</div>'
+   +'<button class="pill'+(S.freeOrder?' sel':'')+'" id="freeord" type="button" style="margin-top:10px">'+t('freeord')+'</button><p class="mut">'+t('freeordp')+'</p>'
+   +'</div><div class="glass setc"><h3>'+t('bell')+'</h3><p class="mut">'+t('rdays')+'</p>'
+   +'<div class="pills">'+[1,2,3,4,5,6,0].map(function(d){var a=S.remindDays,on=!a||!a.length||a.indexOf(d)>=0;return '<button class="pill'+(on?' sel':'')+'" data-rd="'+d+'" type="button">'+t('wd'+d)+'</button>'}).join('')+'</div>'
+   +'<button class="pill'+(S.ntfWords!==false?' sel':'')+'" id="rwords" type="button" style="margin-top:10px">'+t('rwords')+'</button>'
+   +'<p class="mut">'+t('iosnote')+'</p>'
+   +'<button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
    +'</div><div class="glass setc"><h3>'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
@@ -232,6 +242,16 @@ const FoxScreens=(()=>{
   var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;el('ppv').textContent=x(pp.value);fillTrack(pp);save()};
   var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;el('vvv').textContent=pc(vv.value);fillTrack(vv);save()};
   var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
+  document.querySelectorAll('[data-int]').forEach(function(b){b.onclick=function(){
+   var a=S.interests||[],k=b.getAttribute('data-int'),i=a.indexOf(k);
+   if(i>=0)a.splice(i,1);else if(a.length<8)a.push(k);
+   S.interests=a;b.classList.toggle('sel',i<0);save()}});
+  var fo=el('freeord');if(fo)fo.onclick=function(){S.freeOrder=!S.freeOrder;fo.classList.toggle('sel',!!S.freeOrder);save()};
+  document.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){
+   var all=[0,1,2,3,4,5,6],a=(S.remindDays&&S.remindDays.length)?S.remindDays.slice():all.slice(),d=+b.getAttribute('data-rd'),i=a.indexOf(d);
+   if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(d);
+   S.remindDays=a.length===7?[]:a;b.classList.toggle('sel',a.indexOf(d)>=0);S.ntfDay='';save()}});
+  var rw=el('rwords');if(rw)rw.onclick=function(){S.ntfWords=S.ntfWords===false;rw.classList.toggle('sel',S.ntfWords!==false);save()};
   var ic=el('icsb');if(ic)ic.onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};

@@ -62,13 +62,23 @@ const FoxProgress=(()=>{
   return S.curLvl;
  }
  function levelInfo(){var l=curLvl(),d=lvlDone(l);return {lvl:l,done:d.done,total:d.total};}
+ /* Интересы: группы тем (S.interests — до 8 ключей); S.freeOrder — темы без привязки к уровню. */
+ const IMAP={i1:['home','daily','routine','food','cafe','housing','everyday','family'],i2:['work','interview','tech','bank','study'],i3:['transport','travel','directions','navigation','place'],i4:['shopping','restaurant','needs'],i5:['people','greeting','feelings','questions','basics'],i6:['health','care','help','emergency','support'],i7:['migrant-arrival','admin','housing','bank'],i8:['time','weather','now','plans','past','hobby','sport']};
+ function interestSet(){var s={},a=S.interests||[];a.forEach(k=>(IMAP[k]||[]).forEach(x=>{s[x]=1}));return a.length?s:null}
  function newQueue(last){
-  var l=curLvl(),nw=[],i;
+  var l=curLvl(),nw=[],i,ints=interestSet();
+  if(S.freeOrder){
+   var all=[];
+   for(i=0;i<PHRASES.length;i++){if(i===last||(i in S.sr)||S.learned[i])continue;if(!ints||ints[PHRASES[i].topic])all.push(i)}
+   all.sort(function(a,b){return LVL.indexOf(PHRASES[a].lvl)-LVL.indexOf(PHRASES[b].lvl)||PHRASES[a].id-PHRASES[b].id});
+   if(all.length)return all;
+  }
   for(i=0;i<PHRASES.length;i++){
    if(i===last||(i in S.sr)||S.learned[i])continue;
    if(PHRASES[i].lvl===l)nw.push(i);
   }
   nw.sort(function(a,b){return PHRASES[a].id-PHRASES[b].id});
+  if(ints){var nf=nw.filter(function(i){return ints[PHRASES[i].topic]});if(nf.length)nw=nf}
   if(nw.length)return nw;
   var idx=LVL.indexOf(l);
   /* B67: уровень - подсказка, не замок. Обходим все уровни по близости, а не только вверх. */
@@ -170,6 +180,6 @@ const FoxProgress=(()=>{
   ks(S.cyc||{}).forEach(i=>{if(PHRASES[i])ids.add(i)});
   let w=0;ids.forEach(i=>w+=PHRASES[i].e.length);return w;
  }
- return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,miss:miss,good:good,groups:groups,move:move,weakList:weakList,NEED:NEED,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
+ return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,miss:miss,good:good,groups:groups,IMAP:IMAP,move:move,weakList:weakList,NEED:NEED,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
 })();
 window.FoxProgress=FoxProgress;

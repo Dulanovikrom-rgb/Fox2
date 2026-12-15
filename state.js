@@ -24,3 +24,6 @@ const FoxState={
  }
 };
 window.FoxState=FoxState;
+
+/* Напоминания: дни недели (пусто = каждый день). */
+function remindDayOk(){var d=S.remindDays;return !d||!d.length||d.indexOf(new Date().getDay())>=0}

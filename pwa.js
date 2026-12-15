@@ -37,6 +37,7 @@ const FoxPWA=(()=>{
   var fire=function(){
    if((S.today||0)>0)return;
    if(S.ntfDay===today())return;
+   if(!remindDayOk())return;
    notify();
   };
   if(target<=now)fire();
@@ -45,7 +46,7 @@ const FoxPWA=(()=>{
  function notify(){
   S.ntfDay=today();save();
   var due=(window.FoxProgress)?FoxProgress.dueWords():0;
-  var body=due>0?ruN(t('ntfwords').replace('{n}',due)):t('ntfbody');
+  var body=(due>0&&S.ntfWords!==false)?ruN(t('ntfwords').replace('{n}',due)):t('ntfbody');
   if(reg&&reg.showNotification){reg.showNotification('FoxSpeak',{body:body,icon:'icon.svg',tag:'fox-reminder'})}
   else if(Notification.permission==='granted'){new Notification('FoxSpeak',{body:body})}
  }

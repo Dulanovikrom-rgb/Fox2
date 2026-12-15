@@ -21,6 +21,7 @@ const FoxNotify=(()=>{
  }
  function check(){
   if(S.ntfDay===today())return;
+  if(!remindDayOk())return;
   if(!timeReached())return;
   if((S.today||0)>0)return;
   if(S.ntfSnooze&&Date.now()<S.ntfSnooze)return;
@@ -37,7 +38,7 @@ const FoxNotify=(()=>{
    document.body.appendChild(m);
   }
   var dw=(window.FoxProgress)?FoxProgress.dueWords():0;
-  var body=dw>0?ruN(t('ntfwords').replace('{n}',dw)):t('ntfbody');
+  var body=(dw>0&&S.ntfWords!==false)?ruN(t('ntfwords').replace('{n}',dw)):t('ntfbody');
   if(window.FoxAudio)FoxAudio.line(dw>0?'ucal':'ntfbody');
   el('ntfb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><h2>'+t('ntftitle')+'</h2>'
    +'<div class="note">'+body+'</div>'
