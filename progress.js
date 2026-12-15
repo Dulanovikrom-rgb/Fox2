@@ -125,8 +125,10 @@ const FoxProgress=(()=>{
   if(dueAll.length)return shown({i:dueAll[0],k:'due'});
   return null;
  }
+ function stat(i,right,isNew){if(window.FoxStats&&PHRASES[i])FoxStats.add(PHRASES[i].lvl,right,isNew)}
  function ok(i,k,h){
   const n=now(),e=get(i);
+  stat(i,!h,k==='new'&&!h&&!S.learned[i]);
   if(e.e==null)e.e=2.5;
   if(S.weak[i]!=null){
    /* ответ с подсказкой или после ошибки серию не двигает */
@@ -142,11 +144,11 @@ const FoxProgress=(()=>{
   e.iv=ivl(e,e.s);
   e.d=n+e.iv;delete S.cyc[i];S.sr[i]=e;
  }
- function bad(i){const e=get(i);if(e.e==null)e.e=2.5;e.e=Math.max(1.3,e.e-0.2);e.s=Math.max(0,e.s-1);e.d=now();S.sr[i]=e;S.weak[i]=0;if(S.base)delete S.base[i];if(!(i in S.cyc))S.cyc[i]=0}
+ function bad(i){stat(i,false);const e=get(i);if(e.e==null)e.e=2.5;e.e=Math.max(1.3,e.e-0.2);e.s=Math.max(0,e.s-1);e.d=now();S.sr[i]=e;S.weak[i]=0;if(S.base)delete S.base[i];if(!(i in S.cyc))S.cyc[i]=0}
  /* Ошибка в тренажёре: фраза уходит в очередь повторения. */
  function miss(p){var i=PHRASES.indexOf(p);if(i>=0){bad(i);save()}}
  /* Верный ответ в тренажёре двигает только слабую фразу. */
- function good(p){var i=PHRASES.indexOf(p);if(i>=0&&S.weak[i]!=null){ok(i,'weak');save()}}
+ function good(p){var i=PHRASES.indexOf(p);if(i<0)return;if(S.weak[i]!=null){ok(i,'weak');save()}else{stat(i,true);save()}}
  /* «Мои слова»: фразы из S.sr / S.cyc / S.learned по трём группам. */
  function groups(){
   var out={learn:[],done:[],base:[]},seen={};

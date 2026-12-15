@@ -178,6 +178,10 @@ const FoxScreens=(()=>{
    +'<button class="pill'+(S.ntfWords!==false?' sel':'')+'" id="rwords" type="button" style="margin-top:10px">'+t('rwords')+'</button>'
    +'<p class="mut">'+t('iosnote')+'</p>'
    +'<button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
+   +'</div><div class="glass setc"><h3>'+t('abouth')+'</h3>'
+   +'<button class="btn g" id="reptour" type="button">'+t('tourgo')+'</button>'
+   +'<button class="btn g" id="repbug" type="button" style="margin-top:8px">'+t('bugrep')+'</button>'
+   +'<p class="mut" style="margin-top:10px"><a href="privacy.html" target="_blank" rel="noopener">'+t('privacy')+'</a> · <a href="terms.html" target="_blank" rel="noopener">'+t('terms')+'</a></p>'
    +'</div><div class="glass setc"><h3>'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
@@ -203,7 +207,7 @@ const FoxScreens=(()=>{
    +weakBox()
    +'<div class="glass card2"><div class="row sp"><b>'+t('ach')+'</b><span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></div>'
    +((window.FoxRetention)?FoxRetention.grid():'')+'</div>'
-   +rec
+   +rec+(window.FoxStats?FoxStats.html():'')
    +'<div class="glass card2"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()
    +'<div class="row sp" style="margin-top:10px"><span class="mut">'+t('wtoday')+'</span><b>'+(S.today||0)+'</b></div><div class="row sp"><span class="mut">'+t('beststreak')+'</span><b>'+((window.FoxRetention)?FoxRetention.best():0)+'</b></div></div>'
    +'<div style="margin-top:14px"><button class="btn g" id="goset" type="button">'+t('set')+'</button></div>';
@@ -252,6 +256,11 @@ const FoxScreens=(()=>{
    if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(d);
    S.remindDays=a.length===7?[]:a;b.classList.toggle('sel',a.indexOf(d)>=0);S.ntfDay='';save()}});
   var rw=el('rwords');if(rw)rw.onclick=function(){S.ntfWords=S.ntfWords===false;rw.classList.toggle('sel',S.ntfWords!==false);save()};
+  var rt=el('reptour');if(rt)rt.onclick=function(){if(window.FoxOnb)FoxOnb.open()};
+  var rb=el('repbug');if(rb)rb.onclick=function(){
+   var body='Что случилось:\n\n\nКак повторить:\n\n\n---\nЯзык: '+S.lang+' · Уровень: '+(S.curLvl||'')+'\n'+navigator.userAgent;
+   window.open('https://github.com/Dulanovikrom-rgb/Fox2/issues/new?title='+encodeURIComponent('Ошибка: ')+'&body='+encodeURIComponent(body),'_blank','noopener');
+  };
   var ic=el('icsb');if(ic)ic.onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};
