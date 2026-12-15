@@ -73,6 +73,8 @@ test('игра «перевод»: ошибка, повтор того же за
   for(let k=0;k<3;k++){
     await page.locator('#to .pill').nth(k).click();
     if(await page.locator('.fail').count())break;
+    /* верный ответ листает задание через 900 мс: ждём, чтобы таймер не сработал позже */
+    await page.waitForTimeout(1100);
     await page.evaluate(function(){window.FoxGames.start('trl')});
   }
   await stays(page,'#trb');
