@@ -13,6 +13,7 @@ test('Мои слова: группы, действия, список',async({pa
   await page.click('#vsh [data-vk="p0"]');
   await page.click('[data-va="del"]');
   await expect(page.locator('#vsh [data-vk="p0"]')).toHaveCount(0);
+  await page.click('#vmode');
   await page.fill('#vbulk','umbrella - зонт\nred apple = яблоко\n123');
   await page.click('#vbulkadd');
   await expect(page.locator('#vsh')).toContainText('red apple');

@@ -40,7 +40,7 @@ const FoxSprint=(()=>{
   queue=mode==='weak'?FoxProgress.weakList():(mode==='topic'&&list?list.slice():null);slips=false;
   topic=mode==='topic'?title:'';
   if(queue&&!queue.length)queue=null;
-  words=0;started=Date.now();last=-1;mark=started;flushed=0;okRun=0;missN=0;
+  words=0;started=Date.now();ses=window.FoxRecord?FoxRecord.session():null;last=-1;mark=started;flushed=0;okRun=0;missN=0;
   if(!introSaid&&window.FoxAudio){introSaid=true;FoxAudio.line('fq0')}
   S.amode=S.amode||'w';
   show(true);
@@ -60,7 +60,7 @@ const FoxSprint=(()=>{
  }
 
  /* B13: слова и время пишутся по ходу спринта, а не только при выходе крестиком. */
- let mark=0,flushed=0;
+ let mark=0,flushed=0,ses=null,shownAt=0,recAt=0,recMs=0;
  function flush(){
   if(!mark)return;
   var secs=Math.round((Date.now()-mark)/1000);mark=Date.now();
@@ -72,12 +72,11 @@ const FoxSprint=(()=>{
   record();
   save();
  }
- /* Рекорды: темп в слов/мин; короткий заход не считаем, иначе первые секунды дают выброс. */
+ /* Рекорды пишутся только за заход от 30 секунд. */
  function record(){
-  if(!window.FoxRecord||!words)return;
+  if(!ses||!ses.long())return;
   FoxRecord.submit('sprint',words);
-  var mins=(Date.now()-started)/60000;
-  if(mins>=0.5)FoxRecord.submit('wpm',words/mins);
+  ses.commit();
  }
  document.addEventListener('visibilitychange',function(){
   if(document.hidden)flush();else if(mark)mark=Date.now();
@@ -126,7 +125,7 @@ const FoxSprint=(()=>{
    if(window.FoxPacks&&FoxPacks.pending()){/* B38: пак не добавил фраз - не крутимся по кругу. */var n0=PHRASES.length;FoxPacks.ensureNext().then(function(){if(!mark)return;if(PHRASES.length>n0)next();else{FoxAudio.toast(t('emptybase'));close()}});return}
    FoxAudio.toast(t('udone'));FoxAudio.line('udone');confetti();close();return
   }
-  last=p.i;cur=PHRASES[p.i];kind=p.k;
+  last=p.i;cur=PHRASES[p.i];kind=p.k;shownAt=Date.now();recMs=0;
   bank=bankFor(cur);
   limit=S.timer==null?12:S.timer;
  /* B54/B55: спокойный без таймера, скоростной вдвое короче. */
@@ -222,6 +221,7 @@ const FoxSprint=(()=>{
   /* после ошибки верный повтор не снимает фразу с очереди */
   FoxProgress.ok(last,kind,hintUsed||failed);if(!failed)b87ok();
   words+=cur.e.length;
+  if(ses){if(S.amode==='m')ses.add('speech',cur.e.length,recMs);else ses.add('build',cur.e.length,Date.now()-shownAt)}
   flush();
   hap(30);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
@@ -326,6 +326,7 @@ const FoxSprint=(()=>{
    rec=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream);
    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
    rec.onstop=function(){
+    recMs=Date.now()-recAt;
     stream.getTracks().forEach(function(tr){tr.stop()});
     var type=(rec&&rec.mimeType)||mt||'audio/mp4';
     var blob=new Blob(chunks,{type:type});
@@ -333,7 +334,7 @@ const FoxSprint=(()=>{
     lastURL=URL.createObjectURL(blob);
     selfAssess(lastURL);
    };
-   rec.start();recOn=true;
+   rec.start();recOn=true;recAt=Date.now();
    var b=el('rb');
    if(b){b.textContent=t('abs');b.classList.add('rec')}
    el('cal').textContent=t('ainr');

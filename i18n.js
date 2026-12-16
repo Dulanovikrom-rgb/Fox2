@@ -4,6 +4,18 @@ const LN={ru:'Русский',tt:'Татарча',uz:'O‘zbekcha',tg:'Тоҷи�
 const LK=Object.keys(LN);
 const N={ru:["Главная","Материалы","Профиль","Голосовой Спринт"],tt:["Баш бит","Материаллар","Профиль","Тавыш спринты"],uz:["Bosh sahifa","Materiallar","Profil","Ovozli Sprint"],tg:["Асосӣ","Маводҳо","Профил","Спринти овозӣ"],kk:["Басты бет","Материалдар","Профиль","Дауыстық спринт"],ky:["Башкы бет","Материалдар","Профиль","Үн спринти"],tr:["Ana sayfa","Materyaller","Profil","Sesli Sprint"],tk:["Baş sahypa","Materiallar","Profil","Ses sprinti"]};
 const D={
+speech:"Речь|Сөйләм|Nutq|Нутқ|Сөйлеу|Сүйлөө|Konuşma|Gepleşik",
+speechp:"Микрофон и разговор",
+build:"Сборка («Слова»)",
+buildp:"Фразы из готовых слов, без речевого ранга",
+notyet:"пока нет|әлегә юк|hozircha yo‘q|ҳоло нест|әзірге жоқ|азырынча жок|henüz yok|heniz ýok",
+gdtab:"Основы",
+memtab:"Контроль памяти",
+intall:"Все темы",
+tocal:"Добавить в календарь",
+vautotr:"перевести автоматически",
+vmany:"Добавить списком",
+vone:"По одному слову",
 wph:"слов в спринте|сүз спринтта|sprintda so‘z|калима дар спринт|спринттегі сөз|спринттеги сөз|sprintte kelime|sprintde söz",
 wd:"слов|сүз|so‘z|калима|сөз|сөз|kelime|söz",
 bell:"Напоминание о занятии|Дәрес турында искәртү|Dars haqida eslatma|Ёдоварии дарс|Сабақ туралы еске салу|Сабак жөнүндө эскертүү|Ders hatırlatması|Sapak barada ýatlama",
@@ -316,8 +328,6 @@ torecord:"До рекорда не хватило: {n} слов. Ещё захо
 atrecord:"Ровно на уровне рекорда.|Рекорд дәрәҗәсендә.|Aynan rekord darajasida.|Айнан дар сатҳи рекорд.|Дәл рекорд деңгейінде.|Так рекорд деңгээлинде.|Tam rekor seviyesinde.|Edil rekord derejesinde.",
 wnow:"слов сейчас|хәзерге сүз|hozirgi so‘z|калимаи ҳоло|қазіргі сөз|азыркы сөз|şimdi kelime|häzirki söz",
 recwords:"рекорд слов|сүз рекорды|so‘z rekordi|рекорди калима|сөз рекорды|сөз рекорду|kelime rekoru|söz rekordy",
-wpmnow:"слов/мин (wpm) сейчас|сүз/мин (wpm) хәзер|so‘z/daq (wpm) hozir|калима/дақ (wpm) ҳоло|сөз/мин (wpm) қазір|сөз/мүн (wpm) азыр|kelime/dk (wpm) şimdi|söz/min (wpm) häzir",
-recwpm:"рекорд, слов/мин (wpm)|рекорд, сүз/мин (wpm)|rekord, so‘z/daq (wpm)|рекорд, калима/дақ (wpm)|рекорд, сөз/мин (wpm)|рекорд, сөз/мүн (wpm)|rekor, kelime/dk (wpm)|rekord, söz/min (wpm)",
 beatrecord:"Побить рекорд|Рекордны узу|Rekordni yangilash|Шикастани рекорд|Рекордты жаңарту|Рекордду жаңыртуу|Rekoru geç|Rekordy geçmek",
 close:"Закрыть|Ябу|Yopish|Пӯшидан|Жабу|Жабуу|Kapat|Ýapmak",
 copymanual:"Скопируй текст вручную:|Текстны үзең күчер:|Matnni o‘zing ko‘chir:|Матнро худат нусха кун:|Мәтінді өзің көшір:|Текстти өзүң көчүр:|Metni kendin kopyala:|Teksty özüň göçür:",

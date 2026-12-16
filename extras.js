@@ -6,7 +6,7 @@ const FoxExtras=(()=>{
   {en:'learn',tr:'учить',st:'base'},{en:'word',tr:'слово',st:'base'},
   {en:'today',tr:'сегодня',st:'base'},{en:'friend',tr:'друг',st:'base'}
  ];
- let vtab='learn';
+ let vtab='learn',bulk=false;
 
  function el(id){return document.getElementById(id)}
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -35,10 +35,17 @@ const FoxExtras=(()=>{
  }
 
  /* Элементы группы: фразы из тренажёров ('p'+индекс) и свои слова (ключ S.vocab). */
+ function same(s){return String(s||'').toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim()}
  function items(tab){
   var g=window.FoxProgress?FoxProgress.groups():{learn:[],done:[],base:[]};
-  return g[tab].map(function(i){var p=PHRASES[i];return {k:'p'+i,p:i,en:p.e.join(' '),tr:P(p)}})
-   .concat(keys(tab).map(function(k){var w=S.vocab[k];return {k:k,en:w.en,tr:w.tr,own:w.own}}));
+  /* Одно слово — одна строка на весь словарь: сначала свои, потом фразы; «учу» важнее «выучено» и «базы». */
+  var seen={},out=[];
+  ['learn','done','base'].forEach(function(x){
+   keys(x).map(function(k){var w=S.vocab[k];return {k:k,en:w.en,tr:w.tr,own:w.own}})
+    .concat(g[x].map(function(i){var p=PHRASES[i];return {k:'p'+i,p:i,en:p.e.join(' '),tr:P(p)}}))
+    .forEach(function(w){var id=same(w.en);if(seen[id])return;seen[id]=1;if(x===tab)out.push(w)});
+  });
+  return out;
  }
 
  function paintVoc(){
@@ -58,10 +65,12 @@ const FoxExtras=(()=>{
    +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+items(x[0]).length+')</button>'}).join('')+'</div>'
    +'<table>'+(rows||'<tr><td class="mut">'+t('vempty')+'</td></tr>')+'</table>'
    +'<h3 style="margin-top:14px">'+t('va')+'</h3>'
-   +'<div class="row" style="gap:8px;margin-top:8px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
-   +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn g" style="flex:1" id="vauto" type="button">Auto</button><button class="btn" style="flex:1" id="vadd" type="button">'+t('vadd')+'</button></div>'
-   +'<textarea id="vbulk" rows="3" placeholder="'+t('vbulk')+'" style="width:100%;margin-top:10px"></textarea>'
-   +'<button class="btn g" id="vbulkadd" type="button" style="width:100%;margin-top:8px">'+t('vadd')+'</button>'
+   +(bulk
+     ?'<textarea id="vbulk" rows="3" placeholder="'+t('vbulk')+'" style="width:100%;margin-top:8px"></textarea>'
+     :'<div class="row" style="gap:8px;margin-top:8px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
+      +'<button class="sgt-s" id="vauto" type="button">'+t('vautotr')+'</button>')
+   +'<button class="btn" id="'+(bulk?'vbulkadd':'vadd')+'" type="button" style="width:100%;margin-top:8px">'+t('vadd')+'</button>'
+   +'<button class="sgt-s" id="vmode" type="button" aria-pressed="'+bulk+'">'+t(bulk?'vone':'vmany')+'</button>'
    +'<p class="mut" style="margin-top:8px;font-size:12px">'+t('vwarn')+'</p>';
   el('vx').onclick=function(){el('vm').classList.remove('on');if(window.FoxScreens)FoxScreens.render()};
   el('vdir').onclick=function(){S.mwdir=trFirst?'en':'tr';save();paintVoc()};
@@ -75,20 +84,20 @@ const FoxExtras=(()=>{
   box.querySelectorAll('[data-vk]').forEach(function(b){
    b.onclick=function(){vsheet(b.getAttribute('data-vk'))};
   });
-  el('vadd').onclick=addWord;
-  el('vbulkadd').onclick=addList;
-  el('vauto').onclick=autoTr;
+  el('vmode').onclick=function(){bulk=!bulk;paintVoc()};
+  if(bulk)el('vbulkadd').onclick=addList;
+  else{el('vadd').onclick=addWord;el('vauto').onclick=autoTr}
  }
 
  /* Список или текст: «слово - перевод» по одному в строке; слова через запятую; обычный абзац → слова из него. */
  function addList(){
   var n=0,have={},raw=String(el('vbulk').value||'');
   S.vocab=S.vocab||{};
-  Object.keys(S.vocab).forEach(function(k){var w=S.vocab[k];if(w&&w.en)have[w.en]=1});
+  Object.keys(S.vocab).forEach(function(k){var w=S.vocab[k];if(w&&w.en)have[same(w.en)]=1});
   function put(en,tr){
    if(n>=60)return;
    var w=valid(en);if(!w)return;
-   w=w.toLowerCase();if(have[w])return;have[w]=1;
+   w=w.toLowerCase();if(have[same(w)])return;have[same(w)]=1;
    S.vocab['u'+Date.now()+'_'+n]={en:w,tr:String(tr||'').trim().slice(0,60),st:'learn',n:0,l:Date.now(),own:1};
    n++;
   }
@@ -119,6 +128,9 @@ const FoxExtras=(()=>{
   var en=valid(el('vi1').value);
   var tr=String(el('vi2').value||'').trim().slice(0,60);
   if(!en){FoxAudio.toast(t('ven'));return}
+  S.vocab=S.vocab||{};
+  var old=Object.keys(S.vocab).filter(function(k){return same(S.vocab[k].en)===same(en)})[0];
+  if(old){if(tr)S.vocab[old].tr=tr;S.vocab[old].st='learn';save();vtab='learn';paintVoc();return}
   var k='u'+Date.now();
   S.vocab[k]={en:en.toLowerCase(),tr:tr||'',st:'learn',n:0,l:Date.now(),own:1};
   save();
@@ -180,17 +192,9 @@ const FoxExtras=(()=>{
   });
  }
 
+ /* Файл календаря на выбранное в настройках время. */
  function ics(){
-  var box=el('mb'),m=el('md');
-  if(!box||!m)return;
-  box.innerHTML='<h2>'+t('bell')+'</h2><p class="mut">'+t('daily')+'</p><input type="time" id="icst" value="'+(S.remindAt||'19:00')+'">'
-   +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" id="icok" type="button">OK</button><button class="btn g" style="flex:1" id="icno" type="button">'+t('uback')+'</button></div>';
-  m.classList.add('on');
-  m.onclick=function(e){if(e.target===m)m.classList.remove('on')};
-  el('icno').onclick=function(){m.classList.remove('on')};
-  el('icok').onclick=function(){
-   var v=el('icst').value||'19:00';
-   S.remindAt=v;S.ntfDay='';save();
+   var v=S.remindAt||'19:00';
    /* B65: той же кнопкой включаем и уведомления */
    if('Notification' in window&&window.FoxPWA)FoxPWA.askNotif();
    var hh=v.split(':')[0],mm=v.split(':')[1];
@@ -208,9 +212,7 @@ const FoxExtras=(()=>{
    var a=document.createElement('a');
    a.href=URL.createObjectURL(blob);a.download='foxspeak.ics';
    document.body.appendChild(a);a.click();a.remove();
-   m.classList.remove('on');
    FoxAudio.toast(t('usaved'));
-  };
  }
  function pad(n){return (n<10?'0':'')+n}
 

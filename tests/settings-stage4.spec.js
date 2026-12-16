@@ -9,9 +9,13 @@ test('Этап 4: таймер 12–20/∞, интересы, порядок т�
   await expect(page.locator('#tmv')).toHaveText('∞');
   await page.click('#tmm');
   await expect(page.locator('#tmv')).toHaveText('20 c');
+  await page.click('#intopen');
   await page.click('[data-int="i2"]');
   await page.click('#freeord');
+  await page.click('#shx2');
+  await page.click('#icsb');
   await page.click('[data-rd="0"]');
+  await page.click('#shx2');
   const r=await page.evaluate(function(){
     const q=FoxProgress.pick(-1,false);
     const topics=FoxProgress.IMAP.i2;

@@ -69,9 +69,10 @@ const FoxScreens=(()=>{
    +(due?'<button class="btn g sand" id="hrep" type="button">'+ui('rep')+ruN(t('rep').replace('{n}',due))+'</button>':'')
    +'</div></div>';
  }
- function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button"><span class="spk">'+(window.FoxIcons?FoxIcons.icon('speaker'):'')+'</span>'+esc(s)+'</button>'}
+ function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}
  function mat(){
-  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['lv','lv'],['sl','sl']];
+  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['gd','gdtab'],['mem','memtab'],['lv','lv'],['sl','sl']];
+  if(!window.FoxGuide)tabs.splice(3,2);
   /* B62: живая речь с уровня A2 */
   if(['Pre-A1','A0','A1'].indexOf(myLevel())>=0){tabs.pop();if(mtab==='sl')mtab='k1'}
   var bar='<div class="tabs seg-tabs">'+tabs.map(function(x){
@@ -86,9 +87,9 @@ const FoxScreens=(()=>{
   }else if(mtab==='k2'){
    var alpha=(typeof ALPHA_IPA!=='undefined')?ALPHA_IPA:ALPHA;
    var dig=(typeof DIG_IPA!=='undefined')?DIG_IPA:DIG;
-   body='<p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];/* B61: без транскрипции, с кнопкой звука */var w=a.split(' ').pop(),sp=FoxIcons.icon('speaker');return '<button class="pill" data-say="'+esc(L+', '+w)+'" type="button">'+sp+' '+esc(L+' · '+w)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td><td><button class="pill" data-say="'+esc(d[2])+'" type="button" aria-label="'+esc(d[2])+'">'+FoxIcons.icon('speaker')+'</button></td></tr>'}).join('')+'</table>';
+   body='<p class="mut">'+t('k2p')+'</p><div class="kb">'+alpha.map(function(a){var L=a.split(' ')[0];/* B61: без транскрипции, с кнопкой звука */var w=a.split(' ').pop();return '<button class="pill" data-say="'+esc(L+', '+w)+'" type="button">'+esc(L+' · '+w)+'</button>'}).join('')+'</div><h2>'+t('usnd')+'</h2><table>'+dig.map(function(d){return '<tr><td data-say="'+esc(d[2])+'">'+d[0]+'</td><td data-say="'+esc(d[2])+'">'+d[2]+'</td></tr>'}).join('')+'</table>';
   }else if(mtab==='k3'){
-   body=(window.FoxGuide?FoxGuide.html():'')+'<p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
+   body='<p class="mut">'+t('ush27')+'</p>'+CH2.map(function(c,i){
     var ti=(typeof shT==='function')?shT(i,'title',c.ti):c.ti;
     var ru=(typeof shT==='function')?shT(i,'rule',c.ru):c.ru;
     var ex=c.r.map(function(r,k){var tr=(typeof shT==='function')?shT(i,'ex'+(k+1),r[0]):r[0];return '<tr><td>'+esc(tr)+'</td><td data-say="'+esc(r[1])+'">'+esc(r[1])+'</td></tr>'}).join('');
@@ -96,6 +97,10 @@ const FoxScreens=(()=>{
     var qa='<div class="mut" style="margin-top:8px">'+esc(qz)+'</div><div class="pills">'+c.q[1].map(function(o,k){return '<button class="pill" data-q="'+i+'" data-k="'+k+'" type="button">'+esc(o)+'</button>'}).join('')+'</div>';
     return '<details class="glass" style="padding:12px;margin-bottom:8px"><summary><b>'+esc(ti)+'</b></summary><p>'+esc(ru)+'</p><table>'+ex+'</table>'+qa+'</details>';
    }).join('');
+  }else if(mtab==='gd'){
+   body=FoxGuide.html('base');
+  }else if(mtab==='mem'){
+   body=FoxGuide.html('mem');
   }else if(mtab==='sl'){
    var sl=(typeof SLANG!=='undefined')?SLANG:[];
    body='<h2>'+t('slh')+'</h2><p class="mut">'+t('slp')+'</p>'
@@ -113,7 +118,7 @@ const FoxScreens=(()=>{
     }).join('')+'</div>';
    }else{
     var list=[];for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].lvl===lvOpen)list.push(i)}
-    body='<div class="row sp"><h2>'+lvOpen+'</h2><button class="btn g" id="lvb" type="button">'+t('uback')+'</button></div><p class="mut">'+(LVLT[lvOpen]||'')+'</p><table>'+list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+(window.FoxIcons?FoxIcons.icon('speaker','td-ic'):'')+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
+    body='<div class="row sp"><h2>'+lvOpen+'</h2><button class="btn g" id="lvb" type="button">'+t('uback')+'</button></div><p class="mut">'+(LVLT[lvOpen]||'')+'</p><table>'+list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
    }
   }
   return head(t('k1'))+bar+body;
@@ -154,6 +159,50 @@ const FoxScreens=(()=>{
  }
  function x(v){return (+v).toFixed(1)+'×'}
  function pc(v){return Math.round(v*100)+'%'}
+ function intSum(){
+  var a=S.interests||[];
+  return a.length?a.map(function(k){return t(k)}).join(', '):t('intall');
+ }
+ function remSum(){
+  var d=S.remindDays;
+  return (S.remindAt||'19:00')+' · '+(!d||!d.length?t('daily'):[1,2,3,4,5,6,0].filter(function(x){return d.indexOf(x)>=0}).map(function(x){return t('wd'+x)}).join(', '));
+ }
+ /* Шторка настроек: общее окно #md, после закрытия строки перерисовываются. */
+ function sheet(title,body){
+  var box=el('mb'),m=el('md');if(!box||!m)return;
+  box.innerHTML='<h2>'+title+'</h2>'+body+'<button class="btn big" id="shx2" type="button" style="margin-top:12px">'+t('donebtn')+'</button>';
+  m.classList.add('on');
+  var close=function(){m.classList.remove('on');render()};
+  el('shx2').onclick=close;
+  m.onclick=function(e){if(e.target===m)close()};
+ }
+ function openInts(){
+  sheet(t('ints'),'<p class="mut">'+t('intp')+'</p>'
+   +'<div class="pills">'+['i1','i2','i3','i4','i5','i6','i7','i8'].map(function(k){return '<button class="pill'+((S.interests||[]).indexOf(k)>=0?' sel':'')+'" data-int="'+k+'" type="button">'+t(k)+'</button>'}).join('')+'</div>'
+   +'<button class="pill'+(S.freeOrder?' sel':'')+'" id="freeord" type="button" style="margin-top:10px">'+t('freeord')+'</button><p class="mut">'+t('freeordp')+'</p>');
+  document.querySelectorAll('[data-int]').forEach(function(b){b.onclick=function(){
+   var a=S.interests||[],k=b.getAttribute('data-int'),i=a.indexOf(k);
+   if(i>=0)a.splice(i,1);else if(a.length<8)a.push(k);
+   S.interests=a;b.classList.toggle('sel',i<0);save()}});
+  var fo=el('freeord');fo.onclick=function(){S.freeOrder=!S.freeOrder;fo.classList.toggle('sel',!!S.freeOrder);save()};
+ }
+ function openRemind(){
+  sheet(t('bell'),'<input type="time" id="icst" aria-label="'+t('bell')+'" value="'+(S.remindAt||'19:00')+'">'
+   +'<p class="mut">'+t('rdays')+'</p>'
+   +'<div class="pills">'+[1,2,3,4,5,6,0].map(function(d){var a=S.remindDays,on=!a||!a.length||a.indexOf(d)>=0;return '<button class="pill'+(on?' sel':'')+'" data-rd="'+d+'" type="button">'+t('wd'+d)+'</button>'}).join('')+'</div>'
+   +'<button class="pill'+(S.ntfWords!==false?' sel':'')+'" id="rwords" type="button" style="margin-top:10px">'+t('rwords')+'</button>'
+   +'<p class="mut">'+t('iosnote')+'</p>'
+   +'<button class="btn g" id="icok" type="button">'+t('tocal')+'</button>');
+  var tm=el('icst');
+  /* время сохраняется сразу при выборе, а не только по кнопке */
+  tm.oninput=tm.onchange=function(){if(!tm.value)return;S.remindAt=tm.value;S.ntfDay='';save()};
+  el('icok').onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
+  document.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){
+   var all=[0,1,2,3,4,5,6],a=(S.remindDays&&S.remindDays.length)?S.remindDays.slice():all.slice(),d=+b.getAttribute('data-rd'),i=a.indexOf(d);
+   if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(d);
+   S.remindDays=a.length===7?[]:a;b.classList.toggle('sel',a.indexOf(d)>=0);S.ntfDay='';save()}});
+  var rw=el('rwords');rw.onclick=function(){S.ntfWords=S.ntfWords===false;rw.classList.toggle('sel',S.ntfWords!==false);save()};
+ }
  function settings(){
   var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
   var diffs=[['low','d1'],['mid','d2'],['high','d3'],['auto','d4']];
@@ -171,16 +220,11 @@ const FoxScreens=(()=>{
    +'<label class="mut slab" for="vv"><span>'+t('vl')+'</span><b id="vvv">'+pc(S.vol==null?1:S.vol)+'</b></label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol==null?1:S.vol)+'">'
    +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'</div><div class="glass setc"><h3>'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
-   +'<button class="btn g" id="mtoggle" type="button">'+(S.lofi?t('voff'):t('von'))+'</button>'
-   +'</div><div class="glass setc"><h3>'+t('ints')+'</h3><p class="mut">'+t('intp')+'</p>'
-   +'<div class="pills">'+['i1','i2','i3','i4','i5','i6','i7','i8'].map(function(k){return '<button class="pill'+((S.interests||[]).indexOf(k)>=0?' sel':'')+'" data-int="'+k+'" type="button">'+t(k)+'</button>'}).join('')+'</div>'
-   +'<button class="pill'+(S.freeOrder?' sel':'')+'" id="freeord" type="button" style="margin-top:10px">'+t('freeord')+'</button><p class="mut">'+t('freeordp')+'</p>'
-   +'</div><div class="glass setc"><h3>'+t('bell')+'</h3><p class="mut">'+t('rdays')+'</p>'
-   +'<div class="pills">'+[1,2,3,4,5,6,0].map(function(d){var a=S.remindDays,on=!a||!a.length||a.indexOf(d)>=0;return '<button class="pill'+(on?' sel':'')+'" data-rd="'+d+'" type="button">'+t('wd'+d)+'</button>'}).join('')+'</div>'
-   +'<button class="pill'+(S.ntfWords!==false?' sel':'')+'" id="rwords" type="button" style="margin-top:10px">'+t('rwords')+'</button>'
-   +'<p class="mut">'+t('iosnote')+'</p>'
-   +'<button class="btn g" id="icsb" type="button">'+t('bell')+'</button>'
-   +'</div><div class="glass setc"><h3>'+t('abouth')+'</h3>'
+   +'<button class="btn g" id="mtoggle" type="button">'+(window.FoxMusic&&FoxMusic.on()?t('voff'):t('von'))+'</button>'
+   +'</div>'
+   +row('id="intopen"','idea',t('ints'),intSum())
+   +row('id="icsb"','say',t('bell'),remSum())
+   +'<div class="glass setc"><h3>'+t('abouth')+'</h3>'
    +'<button class="btn g" id="reptour" type="button">'+t('tourgo')+'</button>'
    +'<button class="btn g" id="repbug" type="button" style="margin-top:8px">'+t('bugrep')+'</button>'
    +'<p class="mut" style="margin-top:10px"><a href="privacy.html" target="_blank" rel="noopener">'+t('privacy')+'</a> · <a href="terms.html" target="_blank" rel="noopener">'+t('terms')+'</a></p>'
@@ -198,6 +242,7 @@ const FoxScreens=(()=>{
  function prof(){
   var done=(window.FoxProgress&&typeof PHRASES!=='undefined')?FoxProgress.doneCount():0;
   var total=(typeof PHRASES!=='undefined')?PHRASES.length:0;
+  if(window.FoxRetention)FoxRetention.sync();
   var voc=Object.keys(S.vocab||{}).length;
   var mins=Math.round((S.secs||0)/60);
   var rec=(window.FoxRecord)?FoxRecord.panel():'';
@@ -218,7 +263,7 @@ const FoxScreens=(()=>{
   var wk=el('wkrep');if(wk)wk.onclick=function(){if(window.FoxSprint)FoxSprint.open('weak')};
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render();if(window.FoxAudio)FoxAudio.greetLang()};
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
-  var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
+  var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open(window.FoxProgress&&FoxProgress.weakList().length?'weak':undefined)};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
   var fo=el('feedopen');if(fo)fo.onclick=function(){FoxStories.open()};
   if(window.FoxPlan)FoxPlan.bind();
@@ -243,29 +288,20 @@ const FoxScreens=(()=>{
   var tm=el('tmm');if(tm)tm.onclick=function(){stepSec(-1)};
   var tq=el('tmp');if(tq)tq.onclick=function(){stepSec(1)};
   document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));document.querySelectorAll('[data-tr]').forEach(function(x){x.classList.toggle('sel',x===b)})}});
-  var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();mt.textContent=S.lofi?t('voff'):t('von')};
+  var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();mt.textContent=FoxMusic.on()?t('voff'):t('von')};
   function fillTrack(r){if(!r)return;var mn=+r.min||0,mx=+r.max||100,v=+r.value;var p=mx>mn?((v-mn)/(mx-mn))*100:0;r.style.setProperty('--fill',p.toFixed(1)+'%')}
   ['rr','pp','vv'].forEach(function(id){var r=el(id);if(r)fillTrack(r)});
   var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;el('rrv').textContent=x(rr.value);fillTrack(rr);save()};
   var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;el('ppv').textContent=x(pp.value);fillTrack(pp);save()};
   var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;el('vvv').textContent=pc(vv.value);fillTrack(vv);save()};
   var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
-  document.querySelectorAll('[data-int]').forEach(function(b){b.onclick=function(){
-   var a=S.interests||[],k=b.getAttribute('data-int'),i=a.indexOf(k);
-   if(i>=0)a.splice(i,1);else if(a.length<8)a.push(k);
-   S.interests=a;b.classList.toggle('sel',i<0);save()}});
-  var fo=el('freeord');if(fo)fo.onclick=function(){S.freeOrder=!S.freeOrder;fo.classList.toggle('sel',!!S.freeOrder);save()};
-  document.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){
-   var all=[0,1,2,3,4,5,6],a=(S.remindDays&&S.remindDays.length)?S.remindDays.slice():all.slice(),d=+b.getAttribute('data-rd'),i=a.indexOf(d);
-   if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(d);
-   S.remindDays=a.length===7?[]:a;b.classList.toggle('sel',a.indexOf(d)>=0);S.ntfDay='';save()}});
-  var rw=el('rwords');if(rw)rw.onclick=function(){S.ntfWords=S.ntfWords===false;rw.classList.toggle('sel',S.ntfWords!==false);save()};
+  var io=el('intopen');if(io)io.onclick=openInts;
   var rt=el('reptour');if(rt)rt.onclick=function(){if(window.FoxOnb)FoxOnb.open()};
   var rb=el('repbug');if(rb)rb.onclick=function(){
    var body='Что случилось:\n\n\nКак повторить:\n\n\n---\nЯзык: '+S.lang+' · Уровень: '+(S.curLvl||'')+'\n'+navigator.userAgent;
    window.open('https://github.com/Dulanovikrom-rgb/Fox2/issues/new?title='+encodeURIComponent('Ошибка: ')+'&body='+encodeURIComponent(body),'_blank','noopener');
   };
-  var ic=el('icsb');if(ic)ic.onclick=function(){if(window.FoxExtras)FoxExtras.ics()};
+  var ic=el('icsb');if(ic)ic.onclick=openRemind;
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};
   if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();

@@ -88,6 +88,7 @@ test('Этап 7: «Забыл слово» — родной язык → анг
 test('Этап 7: «+ Добавить слова» — список, запятые и обычный текст',async({page})=>{
   const errors=await openApp(page);
   await page.evaluate(function(){window.FoxExtras.voc()});
+  await page.click('#vmode');
   await page.fill('#vbulk','umbrella - зонт\napple, orange, banana\nI like to drink tea in the morning with my friends');
   await page.click('#vbulkadd');
   const en=await page.evaluate(function(){return Object.keys(S.vocab).map(function(k){return S.vocab[k].en})});

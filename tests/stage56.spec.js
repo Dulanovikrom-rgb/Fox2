@@ -4,7 +4,7 @@ const {openApp,dismissOverlays}=require('./helpers');
 test('Этап 5: статистика и ранги',async({page})=>{
   const errors=await openApp(page);
   await dismissOverlays(page);
-  await page.evaluate(function(){FoxProgress.ok(0,'new',false);FoxProgress.bad(1);FoxProgress.good(PHRASES[2]);FoxRecord.submit('wpm',75);FoxScreens.setNav('prof')});
+  await page.evaluate(function(){FoxProgress.ok(0,'new',false);FoxProgress.bad(1);FoxProgress.good(PHRASES[2]);FoxRecord.submit('speech',75);FoxScreens.setNav('prof')});
   const st=await page.evaluate(function(){return S.stat.tot});
   expect(st).toEqual({t:3,r:2,w:1,n:1});
   await expect(page.locator('#app')).toContainText('Беглый');

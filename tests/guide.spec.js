@@ -5,8 +5,10 @@ test('Материалы: 10 блоков + контроль памяти, пр�
   const errors=await openApp(page);
   await dismissOverlays(page);
   await page.evaluate(function(){window.FoxScreens.setNav('mat')});
-  await page.click('[data-m="k3"]');
-  await expect(page.locator('details.gd')).toHaveCount(11);
+  await page.click('[data-m="mem"]');
+  await expect(page.locator('details.gd')).toHaveCount(1);
+  await page.click('[data-m="gd"]');
+  await expect(page.locator('details.gd')).toHaveCount(10);
   const n=await page.evaluate(function(){return Array.from({length:FoxGuide.count},function(_,i){return FoxGuide.phrases(i).length})});
   expect(n.filter(function(x){return x>0}).length).toBe(10);
   await page.locator('details.gd summary').first().click();

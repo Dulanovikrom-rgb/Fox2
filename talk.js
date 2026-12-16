@@ -87,7 +87,7 @@ const FoxTalk=(()=>{
   menu();
  }
  function close(){
-  stopListen();
+  stopListen();record();ses=null;
   try{speechSynthesis.cancel()}catch(e){}
   if(window.FoxMusic)FoxMusic.resume();
   var e=el('tk');if(e)e.classList.remove('on');
@@ -117,8 +117,15 @@ const FoxTalk=(()=>{
   });
  }
 
+ let ses=null,heardAt=0;
+ /* Рекорды разговора: темп речи и число ответов, заход от 30 секунд. */
+ function record(){
+  if(!ses||!ses.long())return;
+  ses.commit();
+  FoxRecord.submit('talk',done);
+ }
  function start(k){
-  key=k;idx=0;tries=0;done=0;
+  key=k;idx=0;tries=0;done=0;ses=window.FoxRecord?FoxRecord.session():null;
   ask();
  }
 
@@ -158,6 +165,7 @@ const FoxTalk=(()=>{
   rec.maxAlternatives=3;
   rec.continuous=false;
   rec.onstart=function(){
+   heardAt=Date.now();
    listening=true;
    var b=el('tkm');
    if(b){b.textContent=t('listening');b.classList.add('rec')}
@@ -186,6 +194,7 @@ const FoxTalk=(()=>{
      if(i===0)best=txt;
     }
    }catch(e){}
+   if(ses)ses.add('speech',words(best).length,Date.now()-heardAt);
    judge(best,alts);
   };
   try{rec.start()}catch(e){
@@ -280,7 +289,7 @@ const FoxTalk=(()=>{
  }
 
  function finish(){
-  stopListen();
+  stopListen();record();ses=null;
   var total=SC[key].steps.length;
   el('tkt').textContent=t('sc'+key);
   el('tks').textContent='';

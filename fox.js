@@ -124,7 +124,6 @@ const FoxChar=(()=>{
    if(!spoke){
     spoke=true;
     setTimeout(function(){
-     if(window.FoxAudio)FoxAudio.hello();
      var due=(window.FoxProgress)?FoxProgress.dueWords():0;
      /* B27: приветствие и дубль «Повторить» слева убраны. */
     },400);

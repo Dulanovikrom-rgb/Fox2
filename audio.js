@@ -57,7 +57,7 @@ function clearConfetti(){const b=document.getElementById('cfbox');if(b)b.remove(
 function confetti(){clearConfetti();const box=document.createElement('div');box.id='cfbox';document.body.append(box);for(let i=0;i<28;i++){const e=document.createElement('span');e.className='cf';if(window.FoxIcons){e.innerHTML=FoxIcons.icon(['star','paw','fox','heart'][i%4]);}else{e.textContent=['\u{1F389}','\u2728','\u{1F98A}','\u2B50'][i%4];}e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.6+'s';box.append(e)}setTimeout(()=>{if(box.isConnected)box.remove()},2800)}
 document.addEventListener('pointerdown',clearConfetti,true);
 document.addEventListener('visibilitychange',clearConfetti);
-/* Daily spoken greeting on first tap - iOS only allows speech after a gesture. */
+/* Приветствие голосом — только по явному действию (смена языка): без автозвука на первом касании. */
 let hiDone=false;
 /* Fox lines are pre-generated neural mp3 (voice/<lang>-<key>.mp3); fallback to system TTS. */
 function foxSay(key,lang){
@@ -124,7 +124,6 @@ function pump(){
   pump();
  },300);
 }
-['touchend','click'].forEach(function(n){document.addEventListener(n,hello,true)});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,.pill,#nav button'))tick()},true);
 /* Уход с карточки: всё, что относилось к ней (диктор и отложенные фразы Лиса), замолкает. */
 function hush(){

@@ -343,3 +343,31 @@ nav button.on span{color:#B5430E}
 .hfbox{margin-top:6px}
 .hfin{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);box-sizing:border-box}
 .hfres{margin-top:6px}
+
+/* Профиль: компактные цифры. */
+.stats .stat{aspect-ratio:auto;padding:10px 8px;border-radius:16px}
+.stats .stat b{font-size:20px}
+.lvlcard .lvl{font-size:26px}
+.recgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.recn{font-size:18px}
+.recno{font-size:11px}
+.spd{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+.spd .mut{font-size:12px}
+.spd-ic{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.rankn{font-weight:800;margin-top:6px}
+.ranks{gap:6px;margin-top:6px}
+.ranks .pill{padding:4px 8px;font-size:11px}
+#weakbox .ph{margin-top:8px;padding:8px 12px;font-size:14px}
+/* Главная: без наездов — на низком экране прокручивается, а не накладывается. */
+.stage{overflow-x:hidden;overflow-y:auto}
+.stage>*{flex-shrink:0}
+.stage .scn{flex:1 0 auto;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:8px}
+.stage .hero{position:relative;top:0;padding-top:12px;width:50%}
+.hero b{font-size:20px}
+.scn .chip{position:relative;bottom:0;margin-bottom:4px}
+.plan{margin:0}
+.plan .row.sp{flex-wrap:wrap;gap:6px}
+.plan .pills{display:flex;gap:6px;margin:0}
+.plan .pill{padding:6px 12px;font-size:13px}
+.plsteps{list-style:none;margin:0;padding:0;flex-direction:column;gap:2px;font-size:13px;color:var(--mut)}
+.plst.done{color:var(--tx)}

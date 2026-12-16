@@ -50,13 +50,15 @@ const FoxGuide=(()=>{
   return '<details class="glass gd" style="padding:12px;margin-bottom:8px"><summary><b>'+title+'</b></summary>'+body
    +'<div class="row" style="gap:8px;margin-top:10px">'+(n!==''?'<button class="btn g" data-gl="'+n+'" type="button" style="flex:1">'+t('listen')+'</button>':'')+'<button class="btn" '+attr+' type="button" style="flex:1">'+t('train')+'</button></div></details>';
  }
- function html(){
-  return '<h2>Основы Pre-A1</h2>'+B.map(function(b,n){
+ /* part: 'base' — 10 тем, 'mem' — контроль памяти, без аргумента — всё. */
+ function html(part){
+  var base=part==='mem'?'':'<h2>Основы Pre-A1</h2>'+B.map(function(b,n){
    return box(esc(b.t),'<p>'+hl(b.r)+'</p><table>'+b.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td data-say="'+esc(plain(r[1]).toLowerCase())+'">'+hl(r[1])+'</td></tr>'}).join('')+'</table>'
     +b.x.map(function(x){return '<div style="margin-top:6px">&#10060; <s>'+esc(x[0])+'</s><br>&#9989; '+hl(x[1])+'</div>'}).join('')
     +'<p class="mut" style="margin-top:8px">'+hl(b.say)+'</p>','data-gd="'+n+'"');
-  }).join('')
-  +box('Контроль памяти',
+  }).join('');
+  if(part==='base')return base;
+  return base+box('Контроль памяти',
    '<p><b class="hl">Активная речь, а не узнавание:</b> фразу собираешь и произносишь сам, без подглядывания.</p>'
    +'<p><b>Ловушка памяти:</b> увидел ответ — кажется, что знаешь. Проверка одна: скажи сам.</p>'
    +'<p>Ошибся — фраза попадает в «Слабые места» и возвращается, пока не ответишь верно 3 раза подряд.</p>','data-gd="mem"');

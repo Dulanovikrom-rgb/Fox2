@@ -2,7 +2,7 @@
 'use strict';
 const FoxRecord=(()=>{
  const KEY='fox_records_v1';
- let R={sprint:0,wpm:0,streak:0,talk:0};
+ let R={sprint:0,speech:0,build:0,streak:0,talk:0};
 
  function load(){
   try{
@@ -24,18 +24,26 @@ const FoxRecord=(()=>{
   return false;
  }
  function best(kind){load();return R[kind]||0}
- function all(){load();return {sprint:R.sprint,wpm:R.wpm,streak:R.streak,talk:R.talk}}
+ function all(){load();return {sprint:R.sprint,speech:R.speech,build:R.build,streak:R.streak,talk:R.talk}}
 
- function streakDays(){
-  var d=(window.S&&S.days)||{},n=0,t=new Date();
-  for(var i=0;i<400;i++){
-   var x=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);
-   var k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
-   if(d[k])n++;else if(i>0)break;
-  }
-  return n;
+ /* Лучшая серия дней берётся из того же расчёта, что и стрик на главной. */
+ function syncStreak(){
+  if(window.FoxRetention)submit('streak',Math.max(FoxRetention.streak(),FoxRetention.best()));
  }
- function syncStreak(){submit('streak',streakDays())}
+
+ /* Один заход: speech — речь в микрофон, build — сборка фразы из слов. Короче 30 секунд не считается. */
+ const MIN=30000;
+ function session(){
+  var t0=Date.now(),a={speech:{w:0,ms:0},build:{w:0,ms:0}};
+  return{
+   add:function(kind,words,ms){if(words>0&&ms>0){a[kind].w+=words;a[kind].ms+=Math.min(ms,120000)}},
+   long:function(){return Date.now()-t0>=MIN},
+   commit:function(){
+    if(!this.long())return;
+    Object.keys(a).forEach(function(k){if(a[k].w>=5&&a[k].ms>=3000)submit(k,a[k].w/(a[k].ms/60000))});
+   }
+  };
+ }
 
  function siteURL(){
   var u=location.origin+location.pathname;
@@ -75,50 +83,21 @@ const FoxRecord=(()=>{
   el('shclose').onclick=function(){m.classList.remove('on')};
  }
 
- function show(words,wpm){
-  syncStreak();
-  var newSprint=submit('sprint',words);
-  var newWpm=submit('wpm',wpm);
-  var bs=best('sprint'),bw=best('wpm'),st=best('streak');
-  var box=el('mb'),m=el('md');
-  if(!box||!m)return;
-  var head=newSprint?t('newrecord'):t('yourresult');
-  var note=newSprint?t('proud'):(bs>words?ruN(t('torecord').replace('{n}',bs-words)):t('atrecord'));
-  if(newSprint&&window.FoxAudio){FoxAudio.line('newrecord');FoxAudio.line('proud')}
-  box.innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon(newSprint?'trophy':'fox','em-ic'):'')+'</div>'
-   +'<h2>'+head+'</h2>'
-   +'<div class="note">'+note+'</div>'
-   +'<div class="grid" style="margin:14px 0">'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+words+'</b><div class="mut">'+t('wnow')+'</div></div>'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+bs+'</b><div class="mut">'+t('recwords')+'</div></div>'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+wpm+'</b><div class="mut">'+t('wpmnow')+'</div></div>'
-   +'<div class="glass" style="padding:12px"><b style="font-size:22px">'+bw+'</b><div class="mut">'+t('recwpm')+'</div></div>'
-   +'</div>'
-   +'<div class="mut" style="margin-bottom:12px">'+t('streak')+': '+st+'</div>'
-   +'<button class="btn big" id="rcagain" type="button">'+t('beatrecord')+'</button>'
-   +'<button class="btn g" id="rcinv" type="button" style="margin-top:10px;width:100%">'+t('invite')+'</button>'
-   +'<button class="sgt-s" id="rcclose" type="button">'+t('close')+'</button>';
-  m.classList.add('on');
-  el('rcagain').onclick=function(){
-   m.classList.remove('on');
-   if(window.FoxSprint)FoxSprint.open();
-  };
-  el('rcinv').onclick=invite;
-  el('rcclose').onclick=function(){m.classList.remove('on')};
-  if(newSprint&&window.FoxAudio)FoxAudio.confetti();
+ function cell(n,l){
+  return '<div style="text-align:center"><b class="recn">'+(n||'—')+'</b><div class="mut">'+l+'</div>'+(n?'':'<div class="mut recno">'+t('notyet')+'</div>')+'</div>';
  }
-
+ function speedRow(kind,icon,n,extra){
+  return '<div class="spd" id="rec-'+kind+'"><div class="row sp"><b>'+(window.FoxIcons?FoxIcons.icon(icon,'spd-ic'):'')+t(kind)+'</b><span>'+(n?'<b class="recn">'+n+'</b> <span class="mut">'+t('wpm2')+'</span>':'<span class="mut">'+t('notyet')+'</span>')+'</span></div>'
+   +'<div class="mut">'+t(kind+'p')+'</div>'+(extra||'')+'</div>';
+ }
  function panel(){
   syncStreak();
   var a=all();
-  return '<div class="glass" style="padding:14px;margin-bottom:12px">'
+  return '<div class="glass card2" id="records">'
    +'<div class="row sp"><b>'+t('records')+'</b><span class="mut">'+t('beatthem')+'</span></div>'
-   +'<div class="grid" style="margin-top:10px">'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.sprint+'</b><div class="mut">'+t('wsprint')+'</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.wpm+'</b><div class="mut">'+t('wpm2')+'</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.streak+'</b><div class="mut">'+streakWord(a.streak)+'</div></div>'
-   +'<div style="text-align:center"><b style="font-size:22px">'+a.talk+'</b><div class="mut">'+t('talkanswers')+'</div></div>'
-   +'</div>'
+   +'<div class="recgrid">'+cell(a.sprint,t('wsprint'))+cell(a.streak,t('beststreak'))+cell(a.talk,t('talkanswers'))+'</div>'
+   +speedRow('speech','mic',a.speech,(window.FoxStats?FoxStats.ranks(a.speech):''))
+   +speedRow('build','game',a.build)
    +'<button class="btn g" id="rcinv2" type="button" style="margin-top:12px;width:100%">'+t('invite')+'</button>'
    +'</div>';
  }
@@ -129,6 +108,6 @@ const FoxRecord=(()=>{
 
  function init(){load();syncStreak()}
 
- return{init:init,submit:submit,best:best,all:all,show:show,invite:invite,panel:panel,bindPanel:bindPanel,syncStreak:syncStreak};
+ return{init:init,submit:submit,best:best,all:all,session:session,invite:invite,panel:panel,bindPanel:bindPanel,syncStreak:syncStreak};
 })();
 window.FoxRecord=FoxRecord;

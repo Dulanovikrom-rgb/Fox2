@@ -40,7 +40,7 @@ const FoxRetention=(()=>{
   {id:'early',ic:'sun',c:()=>new Date().getHours()<8&&(S.today||0)>0},
   {id:'trainer',ic:'game',c:s=>(s.trDone||0)>=10},
   {id:'talker',ic:'mic',c:s=>(s.talkDone||0)>=1},
-  {id:'collector',ic:'bag',c:s=>Object.keys(s.vocab||{}).length>=20},
+  {id:'collector',ic:'bag',c:s=>Object.values(s.vocab||{}).filter(w=>!w.b).length>=20},
   {id:'goalday',ic:'target',c:s=>(s.today||0)>=goal()}
  ];
  function check(){
@@ -63,6 +63,16 @@ const FoxRetention=(()=>{
   }
   return got;
  }
+ /* Достижения по уже накопленным данным, без салюта. Зависящие от часа суток здесь не открываем. */
+ function sync(){
+  S.ach=S.ach||{};var n=0;
+  ACH.forEach(function(a){
+   if(S.ach[a.id]||a.id==='night'||a.id==='early')return;
+   var ok=false;try{ok=a.c(S)}catch(e){}
+   if(ok){S.ach[a.id]=Date.now();n++}
+  });
+  if(n)save();
+ }
  function unlocked(){return Object.keys(S.ach||{}).length}
  function grid(){
   S.ach=S.ach||{};
@@ -71,6 +81,6 @@ const FoxRetention=(()=>{
    return '<div class="ach glass'+(on?' on':'')+'" title="'+t('ach_'+a.id)+'">'+(window.FoxIcons?FoxIcons.icon(a.ic):'')+'<span>'+t('ach_'+a.id)+'</span></div>';
   }).join('')+'</div>';
  }
- return{goal:goal,streak:streak,best:best,goalPct:goalPct,ring:ring,check:check,unlocked:unlocked,grid:grid,ACH:ACH};
+ return{goal:goal,streak:streak,best:best,goalPct:goalPct,ring:ring,check:check,sync:sync,unlocked:unlocked,grid:grid,ACH:ACH};
 })();
 window.FoxRetention=FoxRetention;
