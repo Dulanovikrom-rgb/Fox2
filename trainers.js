@@ -1,5 +1,5 @@
 /* FoxSpeak — trainers.js: новые тренажёры и лаборатория 6 методик Лиса.
-   listen (Pimsleur-аудирование), memory (пары), lightning (скорость), anagram (слоги/буквы),
+   listen (аудирование), memory (пары), lightning (скорость), anagram (слоги/буквы),
    methods (6 интерактивных методик: explain, listen-repeat, shadow, picture, chunks, build). */
 'use strict';
 const FoxTrain=(()=>{
@@ -115,6 +115,7 @@ const FoxTrain=(()=>{
   if(el('tnweak'))el('tnweak').onclick=function(){close();FoxSprint.open('weak')};
   el('tnagain').onclick=function(){start(mode)};
   el('tnout').onclick=close;
+  if(window.FoxPlan)FoxPlan.add(90);
   S.today=(S.today||0)+score*2;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
   if(window.FoxRetention)FoxRetention.check();
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
@@ -133,7 +134,7 @@ const FoxTrain=(()=>{
   else if(mode==='anagram')anagram(p);
   else if(mode==='lightning')light(p);
  }
- /* ---- Pimsleur: audio-only -> meaning, then recall ---- */
+ /* ---- audio-only -> meaning, then recall ---- */
  function listen(p){
   el('tnb').innerHTML='<div class="ins">'+t('ls_ins')+'</div>'
    +'<button class="btn big" id="lsplay" type="button">'+ic('speaker')+' '+t('listen')+'</button>'
@@ -166,7 +167,7 @@ const FoxTrain=(()=>{
   pairs.forEach(function(p,i){cards.push({pair:i,txt:p.e.join(' '),lang:'en'});cards.push({pair:i,txt:P(p),lang:'ru'})});
   /* B01: tmp, не t — var t всплывал бы на всю функцию и перекрывал i18n t(). */
   for(var i=cards.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var tmp=cards[i];cards[i]=cards[j];cards[j]=tmp}
-  memFlip=[];memLock=false;score=0;
+  memFlip=[];memLock=false;score=0;var memMiss={};
   el('tnb').innerHTML='<div class="ins">'+t('mem_ins')+'</div><div class="memgrid" id="memg">'+cards.map(function(c,i){return '<button class="memcard glass" data-i="'+i+'" data-pair="'+c.pair+'" type="button"><span>'+esc(c.txt)+'</span></button>'}).join('')+'</div>';
   el('memg').querySelectorAll('.memcard').forEach(function(b){
    b.onclick=function(){
@@ -174,15 +175,18 @@ const FoxTrain=(()=>{
     /* B90: тап во время анимации получает отклик, а не молча теряется. */
     if(memLock){b.classList.add('nudge');setTimeout(function(){b.classList.remove('nudge')},260);if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);return}
     if(b.classList.contains('open'))return;
+    b._was=b.getAttribute('data-seen')==='1';b.setAttribute('data-seen','1');
     b.classList.add('open');
     memFlip.push(b);
     if(memFlip.length===2){
      memLock=true;
      var a=memFlip[0],c=memFlip[1];
      if(a.getAttribute('data-pair')===c.getAttribute('data-pair')&&a!==c){
-      setTimeout(function(){a.classList.add('done');c.classList.add('done');a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false;score++;
+      setTimeout(function(){a.classList.add('done');c.classList.add('done');var pi=+a.getAttribute('data-pair');if(!memMiss[pi])FoxProgress.good(pairs[pi]);a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false;score++;
        if(score>=total){setTimeout(finish,400)}},350);
      }else{
+      /* Ошибка в паре из уже виденных карточек: слово забыто → «Слабые места». */
+      [a,c].forEach(function(x){var pi=+x.getAttribute('data-pair');if(x._was&&!memMiss[pi]&&pairs[pi]){memMiss[pi]=1;FoxProgress.miss(pairs[pi])}});
       setTimeout(function(){a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false},700);
      }
     }
@@ -238,7 +242,7 @@ const FoxTrain=(()=>{
   });
   el('anck').onclick=function(){
    var built=anagPick.map(function(i){return letters[i]}).join('');
-   if(built===anagTarget){el('anck').disabled=true;point(p);FoxAudio.sfx(FoxAudio.SND.ok);say(p.e.join(' '),'en-US');setTimeout(step,600)}
+   if(built===anagTarget){el('anck').disabled=true;solid(p);FoxAudio.sfx(FoxAudio.SND.ok);say(p.e.join(' '),'en-US');setTimeout(step,600)}
    else{el('anb').classList.add('shake');wrong(p,'#anl button,#anck',function(){anagram(p)},step)}
   };
  }
@@ -358,7 +362,7 @@ const FoxTrain=(()=>{
   el('bdck').onclick=function(){
    var built=pick.map(function(i){return bank[i]}).join(' ');
    var norm=function(s){return s.toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim()};
-   if(norm(built)===norm(target.join(' '))){el('bdck').disabled=true;point(p);FoxAudio.sfx(FoxAudio.SND.ok);say(target.join(' '),'en-US');setTimeout(subNext,600)}
+   if(norm(built)===norm(target.join(' '))){el('bdck').disabled=true;solid(p);FoxAudio.sfx(FoxAudio.SND.ok);say(target.join(' '),'en-US');setTimeout(subNext,600)}
    else{
     /* правильный ответ здесь - изменённая фраза, а не исходная */
     wrong({e:target},'#bdl button,#bdck',function(){mBuild(p)},subNext);

@@ -66,6 +66,7 @@ const FoxSprint=(()=>{
   var secs=Math.round((Date.now()-mark)/1000);mark=Date.now();
   var add=words-flushed;flushed=words;
   S.secs=(S.secs||0)+secs;S.words=(S.words||0)+add;
+  if(window.FoxPlan)FoxPlan.add(secs);
   S.today=(S.today||0)+add;
   S.days=S.days||{};S.days[today()]=S.today;
   save();

@@ -21,6 +21,40 @@ const FoxTalk=(()=>{
    {q:'Please stop here.',ru:'Остановите здесь.',want:['please','stop','here'],alt:['stop','here'],tip:'Скажи: Please stop here.'}
   ]}
  };
+ /* Образцы ответов: идут в «Слабые места» (как фразы) и связывают разговор со спринтом. */
+ const OLD_ANS={
+  meet:[['My name is Ikrom.','Меня зовут Икром.'],['I am from Russia.','Я из России.'],['I work with computers.','Я работаю с компьютерами.'],['Yes, I like English.','Да, мне нравится английский.']],
+  work:[['Yes, I am ready.','Да, я готов.'],['Yes, I can send it now.','Да, могу отправить сейчас.'],['I will finish today.','Я закончу сегодня.'],['Good idea. Let us take a break.','Хорошая идея. Давай сделаем перерыв.']],
+  taxi:[['I want to go to the center.','Я хочу поехать в центр.'],['How much is it?','Сколько это стоит?'],['Yes, please.','Да, пожалуйста.'],['Please stop here.','Остановите здесь, пожалуйста.']]
+ };
+ Object.keys(OLD_ANS).forEach(function(k){SC[k].steps.forEach(function(s,i){s.ans=OLD_ANS[k][i]})});
+ /* Короткие сценарии по темам: тот же формат, переводы вопросов — на русском. */
+ Object.assign(SC,{
+  shop:{name:'Магазин',em:'🛍️',steps:[
+   {q:'Hello. Can I help you?',ru:'Здравствуйте. Могу помочь?',want:['i','want','buy'],alt:['looking','need','jacket'],tip:'Скажи: I want to buy a jacket.',ans:['I want to buy a jacket.','Я хочу купить куртку.']},
+   {q:'What size do you need?',ru:'Какой размер нужен?',want:['my','size','is'],alt:['medium','small','large','size'],tip:'Скажи: My size is medium.',ans:['My size is medium.','Мой размер средний.']},
+   {q:'Do you want to try it on?',ru:'Хотите примерить?',want:['yes','please','try'],alt:['yes','please','sure','okay'],tip:'Скажи: Yes, please.',ans:['Yes, please.','Да, пожалуйста.']},
+   {q:'It is thirty dollars. Cash or card?',ru:'Тридцать долларов. Наличные или карта?',want:['card','please'],alt:['cash','card','pay'],tip:'Скажи: Card, please.',ans:['Card, please.','Картой, пожалуйста.']}
+  ]},
+  cafe:{name:'Кафе',em:'☕',steps:[
+   {q:'Hi! What would you like to drink?',ru:'Привет! Что будете пить?',want:['i','would','like'],alt:['coffee','tea','water','please'],tip:'Скажи: I would like a coffee, please.',ans:['I would like a coffee, please.','Я бы хотел кофе, пожалуйста.']},
+   {q:'Would you like something to eat?',ru:'Хотите что-нибудь поесть?',want:['yes','please','sandwich'],alt:['yes','no','thanks','cake'],tip:'Скажи: Yes, a sandwich, please.',ans:['Yes, a sandwich, please.','Да, сэндвич, пожалуйста.']},
+   {q:'For here or to go?',ru:'Здесь или с собой?',want:['to','go'],alt:['here','take','away'],tip:'Скажи: To go, please.',ans:['To go, please.','С собой, пожалуйста.']},
+   {q:'That is five dollars.',ru:'С вас пять долларов.',want:['here','you','are'],alt:['thank','thanks','here'],tip:'Скажи: Here you are.',ans:['Here you are.','Вот, пожалуйста.']}
+  ]},
+  doctor:{name:'У врача',em:'🩺',steps:[
+   {q:'Hello. What is the problem?',ru:'Здравствуйте. Что беспокоит?',want:['i','have','a'],alt:['headache','pain','fever','sick'],tip:'Скажи: I have a headache.',ans:['I have a headache.','У меня болит голова.']},
+   {q:'How long have you had it?',ru:'Как давно это у вас?',want:['since','yesterday'],alt:['two','days','week','today'],tip:'Скажи: Since yesterday.',ans:['Since yesterday.','Со вчерашнего дня.']},
+   {q:'Do you have a fever?',ru:'У вас есть температура?',want:['no','i','do','not'],alt:['yes','fever','no','little'],tip:'Скажи: No, I do not have a fever.',ans:['No, I do not have a fever.','Нет, у меня нет температуры.']},
+   {q:'Take this medicine twice a day.',ru:'Принимайте это лекарство два раза в день.',want:['okay','thank','you'],alt:['ok','thanks','sure'],tip:'Скажи: Okay, thank you.',ans:['Okay, thank you.','Хорошо, спасибо.']}
+  ]},
+  hotel:{name:'Отель',em:'🏨',steps:[
+   {q:'Good evening. Do you have a reservation?',ru:'Добрый вечер. У вас есть бронь?',want:['yes','i','have'],alt:['reservation','booked','no'],tip:'Скажи: Yes, I have a reservation.',ans:['Yes, I have a reservation.','Да, у меня есть бронь.']},
+   {q:'What is your name?',ru:'Как вас зовут?',want:['my','name','is'],alt:['name','i','am'],tip:'Скажи: My name is Ikrom.',ans:['My name is Ikrom.','Меня зовут Икром.']},
+   {q:'How many nights are you staying?',ru:'Сколько ночей вы остановитесь?',want:['two','nights'],alt:['nights','night','three','one','for'],tip:'Скажи: Two nights, please.',ans:['Two nights, please.','Две ночи, пожалуйста.']},
+   {q:'Breakfast is at seven.',ru:'Завтрак в семь.',want:['thank','you'],alt:['thanks','great','okay'],tip:'Скажи: Thank you very much.',ans:['Thank you very much.','Большое спасибо.']}
+  ]}
+ });
  /* Перевод вопросов и слова подсказки на остальные 7 языков (порядок: meet, work, taxi) */
  const TQ={"tt": ["Сәлам! Синең исемең ничек?", "Танышуыбызга шатмын. Син кайдан?", "Син нәрсә эшлисең?", "Сиңа инглиз теле ошыймы?", "Хәерле иртә. Очрашуга әзерсеңме?", "Миңа файлны җибәрә аласыңмы?", "Кайчан бетерәсең?", "Әйдә, тәнәфес ясыйк.", "Исәнмесез. Кая барабыз?", "Күпме тора?", "Чек кирәкме?", "Монда туктатыгыз."], "uz": ["Salom! Isming nima?", "Tanishganimdan xursandman. Qayerdansan?", "Nima ish qilasan?", "Ingliz tili senga yoqadimi?", "Xayrli tong. Uchrashuvga tayyormisan?", "Menga faylni yubora olasanmi?", "Qachon tugatasan?", "Kel, tanaffus qilamiz.", "Assalomu alaykum. Qayerga boramiz?", "Qancha turadi?", "Chek kerakmi?", "Shu yerda to‘xtating."], "tg": ["Салом! Номи ту чист?", "Аз шиносоӣ шодам. Ту аз куҷоӣ?", "Ту чӣ кор мекунӣ?", "Забони англисӣ ба ту маъқул аст?", "Субҳ ба хайр. Ба вохӯрӣ тайёрӣ?", "Метавонӣ файлро фиристӣ?", "Кай тамом мекунӣ?", "Биё, танаффус мекунем.", "Салом. Куҷо меравем?", "Нархаш чанд?", "Чек лозим аст?", "Дар ҳамин ҷо нигоҳ доред."], "kk": ["Сәлем! Сенің атың кім?", "Танысқаныма қуаныштымын. Сен қайдансың?", "Немен айналысасың?", "Саған ағылшын тілі ұнай ма?", "Қайырлы таң. Кездесуге дайынсың ба?", "Файлды жібере аласың ба?", "Қашан бітіресің?", "Кел, үзіліс жасайық.", "Сәлеметсіз бе. Қайда барамыз?", "Бағасы қанша?", "Чек керек пе?", "Осы жерге тоқтатыңыз."], "ky": ["Салам! Атың ким?", "Таанышканыма кубанычтамын. Кайдансың?", "Эмне иш кыласың?", "Сага англис тили жагабы?", "Кутман таң. Жолугушууга даярсыңбы?", "Файлды жибере аласыңбы?", "Качан бүтөсүң?", "Кел, тыныгуу кылалы.", "Саламатсызбы. Кайда барабыз?", "Канча турат?", "Чек керекпи?", "Ушул жерге токтотуңуз."], "tr": ["Merhaba! Adın ne?", "Tanıştığımıza memnun oldum. Nerelisin?", "Ne iş yapıyorsun?", "İngilizceyi seviyor musun?", "Günaydın. Toplantıya hazır mısın?", "Dosyayı gönderebilir misin?", "Ne zaman bitireceksin?", "Hadi bir mola verelim.", "Merhaba. Nereye gidiyoruz?", "Ne kadar?", "Fiş ister misiniz?", "Burada durun lütfen."], "tk": ["Salam! Adyň näme?", "Tanyşanyma şat. Sen nireden?", "Näme iş edýärsiň?", "Iňlis dili saňa ýaraýarmy?", "Ertiriňiz haýyrly. Duşuşyga taýýarmyň?", "Faýly iberip bilersiňmi?", "Haçan gutararsyň?", "Geliň, arakesme edeliň.", "Salam. Nirä gidýäris?", "Bahasy näçe?", "Çek gerekmi?", "Şu ýerde saklaň."]};
  const TW={"tt": ["Әйт", "Сора", "яки"], "uz": ["Ayt", "So‘ra", "yoki"], "tg": ["Бигӯ", "Пурс", "ё"], "kk": ["Айт", "Сұра", "немесе"], "ky": ["Айт", "Сура", "же"], "tr": ["Söyle", "Sor", "veya"], "tk": ["Aýt", "Sora", "ýa-da"]};
@@ -102,6 +136,7 @@ const FoxTalk=(()=>{
   el('tkr').onclick=function(){say(st.q,'en-US')};
   el('tkm').onclick=listen;
   el('tka').onclick=function(){hint(st)};
+  if(window.FoxHint)FoxHint.mount(el('tkb'));
   say(st.q,'en-US');
  }
 
@@ -195,6 +230,7 @@ const FoxTalk=(()=>{
 
  function pass(){
   done++;
+  var cs=SC[key].steps[idx];if(cs.ans&&window.FoxProgress&&tries===0)FoxProgress.goodText(cs.ans[0]);
   tries=0;
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
   var praise=['Good!','Nice.','Well done.','Exactly.'][idx%4];
@@ -214,6 +250,7 @@ const FoxTalk=(()=>{
 
  function fix(got,st,text){
   tries++;
+  if(tries===1&&st.ans&&window.FoxProgress)FoxProgress.missText(st.ans[0]);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
   var missing=[];
   for(var i=0;i<st.want.length;i++){
@@ -250,15 +287,23 @@ const FoxTalk=(()=>{
   el('tkb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('trophy','em-ic'):'')+'</div><h2>'+done+' / '+total+'</h2>'
    +'<div class="note">'+t('talkdone')+'</div>'
    +'<button class="btn big" id="tkagain" type="button">'+t('aretry')+'</button>'
+   +(window.FoxProgress&&FoxProgress.weakList().length?'<button class="btn g" id="tkweak" type="button">'+t('talkweak')+' ('+FoxProgress.weakList().length+')</button>':'')
    +'<button class="btn g" id="tkmenu" type="button">'+t('othertheme')+'</button>';
   el('tkagain').onclick=function(){start(key)};
   el('tkmenu').onclick=menu;
+  if(el('tkweak'))el('tkweak').onclick=function(){close();if(window.FoxSprint)FoxSprint.open('weak')};
+  if(window.FoxPlan)FoxPlan.talk(120);
   S.today=(S.today||0)+done*3;S.talkDone=(S.talkDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
   if(window.FoxRetention)FoxRetention.check();
   if(done>=total&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',done*3);
  }
 
- return{open:open,close:close,supported:supported};
+ function samples(){
+  var out=[];
+  Object.keys(SC).forEach(function(k){SC[k].steps.forEach(function(s,i){if(s.ans)out.push({id:'tk_'+k+'_'+i,en:s.ans[0],ru:s.ans[1],lvl:'A1',em:''})})});
+  return out;
+ }
+ return{open:open,close:close,supported:supported,samples:samples};
 })();
 window.FoxTalk=FoxTalk;

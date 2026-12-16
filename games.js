@@ -74,8 +74,8 @@ const FoxGames=(()=>{
    +'<div class="row" style="gap:8px"><button class="btn" style="flex:1" id="dok" type="button">'+t('didok')+'</button><button class="btn g" style="flex:1" id="dno" type="button">'+t('aretry')+'</button></div>';
   el('pa').onclick=function(){say(p.e.join(' '),'en-US')};
   say(p.e.join(' '),'en-US');
-  el('drec').onclick=function(){recToggle(p,'drec','dres',function(){score++;step(dub)})};
-  el('dok').onclick=function(){score++;step(dub)};
+  el('drec').onclick=function(){recToggle(p,'drec','dres',function(){score++;FoxProgress.good(p);step(dub)})};
+  el('dok').onclick=function(){score++;FoxProgress.good(p);step(dub)};
   el('dno').onclick=function(){say(p.e.join(' '),'en-US')};
  }
 
@@ -124,7 +124,7 @@ const FoxGames=(()=>{
    +'<button class="btn big abtn" id="srec" type="button">'+(window.FoxIcons?FoxIcons.icon('mic'):'')+' '+t('recme')+'</button>'
    +'<div id="sres"></div>';
   el('sref').onclick=function(){say(p.e.join(' '),'en-US')};
-  el('srec').onclick=function(){recToggle(p,'srec','sres',function(){score++;step(sha)})};
+  el('srec').onclick=function(){recToggle(p,'srec','sres',function(){score++;FoxProgress.good(p);step(sha)})};
  }
  function recToggle(p,btnId,resId,onOk){
   if(recOn){stopRecBtn(btnId);return}
@@ -220,6 +220,7 @@ const FoxGames=(()=>{
   el('tag').onclick=function(){start(mode)};
   el('tex2').onclick=close;
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
+  if(window.FoxPlan)FoxPlan.add(90);
   S.today=(S.today||0)+score*3;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
   if(window.FoxRetention)FoxRetention.check();
  }

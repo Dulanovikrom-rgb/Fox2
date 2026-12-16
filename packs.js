@@ -16,7 +16,26 @@ const FoxPacks=(()=>{
     for(var k=0;k<arr.length;k++)PHRASES.push(arr[k]);
    }
   }
+  mergeDlg();
  }
+ /* Реплики диалогов и ответы лиса становятся фразами (поле dlg) только после всех паков,
+    чтобы не сдвигать индексы прогресса. В очередь «новых» они не попадают. */
+ function mergeDlg(){
+  if(merged.dlg||typeof DLG==='undefined')return;
+  for(var i=0;i<PACKS.length;i++)if(!merged[i])return;
+  merged.dlg=1;
+  var seen={};
+  PHRASES.forEach(function(p){seen[nz(p.e.join(' '))]=1});
+  function add(id,en,ru,lvl,em,tr){
+   var k=nz(en);if(!k||seen[k])return;seen[k]=1;
+   var o={id:id,e:en.split(/\s+/).map(function(w){return w.replace(/[.,!]+$/,'')}).filter(Boolean),d:[],lvl:lvl||'A1',topic:'dialog',h:ru,em:em||'',ru:ru||'',dlg:1};
+   if(tr)for(var g in tr)o[g]=tr[g];
+   PHRASES.push(o);
+  }
+  DLG.forEach(function(d){d.lines.forEach(function(l,n){if(l.who==='you')add('dlg_'+d.id+'_'+n,l.en,l.ru,d.lvl,d.em,l.t)})});
+  if(typeof FoxTalk!=='undefined'&&FoxTalk.samples)FoxTalk.samples().forEach(function(s){add(s.id,s.en,s.ru,s.lvl,s.em)});
+ }
+ function nz(s){return String(s).toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
  function ensure(i){
   merge();
   if(merged[i])return Promise.resolve();

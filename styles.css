@@ -29,7 +29,7 @@ h1,h2,h3{margin:0}
 h2{font-size:20px;margin:18px 0 10px}
 .row{display:flex;gap:10px;align-items:center}
 .sp{justify-content:space-between}
-.note{font:700 21px Caveat,cursive;color:var(--ok)}
+.note{font:700 21px Caveat,'Segoe Print','Bradley Hand','Comic Sans MS',cursive;color:var(--ok)}
 .mut{color:var(--mut);font-size:13px}
 nav.glass{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;background:var(--surface)}
 nav button{flex:1;background:0;border:0;color:var(--mut);font:700 11px 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 2px;border-radius:var(--r)}
@@ -330,3 +330,16 @@ nav button.on{background:none;color:var(--or)}
 .hbar .hgo{background-color:#C2470F}
 nav button.on span{color:#B5430E}
 #app .pill.sel{background:#C2470F;border-color:#C2470F}
+
+/* Этап 7: план дня, лента историй, «Забыл слово» */
+#fdb{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center;overflow-y:auto;padding:8px 0}
+.plan{padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.plbar{height:8px;border-radius:8px;background:rgba(0,0,0,.08);overflow:hidden}
+.plbar i{display:block;height:100%;background:var(--or,#f28c28);border-radius:8px}
+.plsteps{display:flex;flex-wrap:wrap;gap:6px}
+.fdl{margin:6px 0;cursor:pointer;line-height:1.5}
+.fdt{background:rgba(242,140,40,.28);border-radius:4px;padding:0 2px;color:inherit}
+.fdk{border-bottom:2px solid rgba(242,140,40,.45)}
+.hfbox{margin-top:6px}
+.hfin{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);box-sizing:border-box}
+.hfres{margin-top:6px}

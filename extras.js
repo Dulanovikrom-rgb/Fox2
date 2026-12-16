@@ -80,14 +80,27 @@ const FoxExtras=(()=>{
   el('vauto').onclick=autoTr;
  }
 
- /* Список: по одному в строке, «слово - перевод» (перевод необязателен). */
+ /* Список или текст: «слово - перевод» по одному в строке; слова через запятую; обычный абзац → слова из него. */
  function addList(){
-  var n=0;
-  String(el('vbulk').value||'').split('\n').forEach(function(line,i){
-   var m=line.split(/\s+[-–—=]\s*|\s*[–—=;\t]\s*/);
-   var en=valid(m[0]);if(!en)return;
-   S.vocab['u'+Date.now()+'_'+i]={en:en.toLowerCase(),tr:m.slice(1).join(' ').trim().slice(0,60),st:'learn',n:0,l:Date.now(),own:1};
+  var n=0,have={},raw=String(el('vbulk').value||'');
+  S.vocab=S.vocab||{};
+  Object.keys(S.vocab).forEach(function(k){var w=S.vocab[k];if(w&&w.en)have[w.en]=1});
+  function put(en,tr){
+   if(n>=60)return;
+   var w=valid(en);if(!w)return;
+   w=w.toLowerCase();if(have[w])return;have[w]=1;
+   S.vocab['u'+Date.now()+'_'+n]={en:w,tr:String(tr||'').trim().slice(0,60),st:'learn',n:0,l:Date.now(),own:1};
    n++;
+  }
+  raw.split('\n').forEach(function(line){
+   line=line.trim();if(!line)return;
+   var m=line.split(/\s+[-–—=]\s*|\s*[–—=;\t]\s*/);
+   if(m.length>1||(line.length<=40&&line.indexOf(',')<0)){put(m[0],m.slice(1).join(' '));return}
+   line.split(/[,;]+/).forEach(function(part){
+    part=part.trim();if(!part)return;
+    if(part.length<=40&&part.split(/\s+/).length<=3){put(part,'');return}
+    part.split(/[^A-Za-z']+/).forEach(function(w){if(w.length>=3)put(w,'')});
+   });
   });
   if(!n){FoxAudio.toast(t('ven'));return}
   save();vtab='learn';

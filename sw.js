@@ -9,7 +9,7 @@ const SHELL=[
  'phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js','phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js',
  'phrases-migrant-arrival.js','phrases-migrant-transport.js','phrases-migrant-housing.js','phrases-migrant-shopping.js','phrases-migrant-work.js','phrases-migrant-health.js','phrases-migrant-admin.js','phrases-migrant-everyday.js',
  'phrases-restaurant.js','phrases-emergency.js','phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js',
- 'phrases-pack1.js','phrases-pack2.js',
+ 'phrases-pack1.js','phrases-pack2.js','hint.js','stories.js','plan.js',
  'fox_full.webp','fox_card.webp','fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
 ];
 /* B11: cache version derived from server fingerprint - no manual bump on each deploy. */
@@ -41,8 +41,18 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('foxspeak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
+/* Шрифты Google: кэш «сначала кэш, потом сеть». Отдельное имя, чтобы activate не стирал его. */
+const FONTS='fonts-foxspeak-v1';
+function isFont(u){return u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'}
 self.addEventListener('fetch',e=>{
  const r=e.request, url=new URL(r.url);
+ if(r.method==='GET'&&isFont(url)){
+  e.respondWith(caches.open(FONTS).then(c=>c.match(r).then(h=>{
+   const n=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque'))c.put(r,res.clone());return res}).catch(()=>h||Response.error());
+   return h||n;
+  })));
+  return;
+ }
  if(r.method!=='GET'||url.origin!==location.origin)return;
  const fresh=r.mode==='navigate'||/\.(js|css|html|webmanifest)$/.test(url.pathname);
  const net=()=>(fresh?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{

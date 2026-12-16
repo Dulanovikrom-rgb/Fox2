@@ -46,7 +46,7 @@ const FoxProgress=(()=>{
  function lvlDone(l){
   var total=0,done=0;
   for(var i=0;i<PHRASES.length;i++){
-   if(PHRASES[i].lvl!==l)continue;
+   if(PHRASES[i].lvl!==l||PHRASES[i].dlg)continue;
    total++;
    if(isDone(i))done++;
   }
@@ -69,12 +69,12 @@ const FoxProgress=(()=>{
   var l=curLvl(),nw=[],i,ints=interestSet();
   if(S.freeOrder){
    var all=[];
-   for(i=0;i<PHRASES.length;i++){if(i===last||(i in S.sr)||S.learned[i])continue;if(!ints||ints[PHRASES[i].topic])all.push(i)}
+   for(i=0;i<PHRASES.length;i++){if(i===last||(i in S.sr)||S.learned[i]||PHRASES[i].dlg)continue;if(!ints||ints[PHRASES[i].topic])all.push(i)}
    all.sort(function(a,b){return LVL.indexOf(PHRASES[a].lvl)-LVL.indexOf(PHRASES[b].lvl)||PHRASES[a].id-PHRASES[b].id});
    if(all.length)return all;
   }
   for(i=0;i<PHRASES.length;i++){
-   if(i===last||(i in S.sr)||S.learned[i])continue;
+   if(i===last||(i in S.sr)||S.learned[i]||PHRASES[i].dlg)continue;
    if(PHRASES[i].lvl===l)nw.push(i);
   }
   nw.sort(function(a,b){return PHRASES[a].id-PHRASES[b].id});
@@ -90,7 +90,7 @@ const FoxProgress=(()=>{
   for(var oi=0;oi<order.length;oi++){
    var k=order[oi],q=[];
    for(i=0;i<PHRASES.length;i++){
-    if(i===last||(i in S.sr)||S.learned[i])continue;
+    if(i===last||(i in S.sr)||S.learned[i]||PHRASES[i].dlg)continue;
     if(PHRASES[i].lvl===LVL[k])q.push(i);
    }
    if(q.length){q.sort(function(a,b){return PHRASES[a].id-PHRASES[b].id});S.curLvl=LVL[k];return q;}
@@ -149,6 +149,17 @@ const FoxProgress=(()=>{
  function miss(p){var i=PHRASES.indexOf(p);if(i>=0){bad(i);save()}}
  /* Верный ответ в тренажёре двигает только слабую фразу. */
  function good(p){var i=PHRASES.indexOf(p);if(i<0)return;if(S.weak[i]!=null){ok(i,'weak');save()}else{stat(i,true);save()}}
+
+ /* Реплики диалогов и «Найди пару» и др.: поиск фразы по английскому тексту. */
+ var tmap=null,tlen=-1;
+ const tnorm=s=>String(s).toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+ function textIdx(text){
+  if(typeof PHRASES==='undefined')return -1;
+  if(!tmap||tlen!==PHRASES.length){tmap={};tlen=PHRASES.length;for(var i=0;i<PHRASES.length;i++){var k=tnorm(PHRASES[i].e.join(' '));if(!(k in tmap))tmap[k]=i}}
+  var j=tmap[tnorm(text)];return j==null?-1:j;
+ }
+ function goodText(text){var i=textIdx(text);if(i<0)return false;good(PHRASES[i]);return true}
+ function missText(text){var i=textIdx(text);if(i<0)return false;miss(PHRASES[i]);return true}
  /* «Мои слова»: фразы из S.sr / S.cyc / S.learned по трём группам. */
  function groups(){
   var out={learn:[],done:[],base:[]},seen={};
@@ -182,6 +193,6 @@ const FoxProgress=(()=>{
   ks(S.cyc||{}).forEach(i=>{if(PHRASES[i])ids.add(i)});
   let w=0;ids.forEach(i=>w+=PHRASES[i].e.length);return w;
  }
- return{GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,miss:miss,good:good,groups:groups,IMAP:IMAP,move:move,weakList:weakList,NEED:NEED,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
+ return{textIdx:textIdx,goodText:goodText,missText:missText,GAP:GAP,init:init,pick:pick,ok:ok,bad:bad,miss:miss,good:good,groups:groups,IMAP:IMAP,move:move,weakList:weakList,NEED:NEED,dueWords:dueWords,levelInfo:levelInfo,curLvl:curLvl,doneCount:doneCount};
 })();
 window.FoxProgress=FoxProgress;

@@ -61,9 +61,11 @@ const FoxScreens=(()=>{
    +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+streakWord((window.FoxRetention)?FoxRetention.streak():0)+'</span></div>'
    +'</div>'
+   +(window.FoxPlan?FoxPlan.html():'')
    +'<div class="hbar">'
    +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+((N[S.lang]||N.ru)[3])+'</button>'
    +'<button class="btn g" id="talkopen" type="button">'+ui('chat')+t('talkgo')+'</button>'
+   +(window.FoxStories?'<button class="btn g" id="feedopen" type="button">'+ui('book')+t('feedgo')+'</button>':'')
    +(due?'<button class="btn g sand" id="hrep" type="button">'+ui('rep')+ruN(t('rep').replace('{n}',due))+'</button>':'')
    +'</div></div>';
  }
@@ -218,6 +220,8 @@ const FoxScreens=(()=>{
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
+  var fo=el('feedopen');if(fo)fo.onclick=function(){FoxStories.open()};
+  if(window.FoxPlan)FoxPlan.bind();
   var tk=el('talkopen');if(tk)tk.onclick=function(){if(window.FoxTalk)FoxTalk.open()};
   var vo=el('vopen');if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};
   var fbt=el('fbtop');if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};

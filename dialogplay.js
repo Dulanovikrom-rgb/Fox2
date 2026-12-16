@@ -97,6 +97,7 @@ const FoxDialog=(()=>{
   var rb=el('dgrec');
   if(rb)rb.onclick=function(){toggleRec(line)};
   el('dgauto').onclick=toggleAuto;
+  if(mine&&window.FoxHint)FoxHint.mount(el('dgb'));
   if(!mine)say(line.en,'en-US');
  }
 
@@ -129,8 +130,8 @@ const FoxDialog=(()=>{
     el('qzo').querySelectorAll('button').forEach(function(x){x.disabled=true});
     b.classList.add(ok?'sel':'wrong');
     var go=function(){qidx++;quizStep()};
-    if(ok){if(qbad!==qidx)qscore++;FoxAudio.sfx(FoxAudio.SND.ok);setTimeout(go,800);return}
-    qbad=qidx;FoxAudio.sfx(FoxAudio.SND.no);
+    if(ok){if(qbad!==qidx){qscore++;if(window.FoxProgress)FoxProgress.goodText(line.en)}FoxAudio.sfx(FoxAudio.SND.ok);setTimeout(go,800);return}
+    if(qbad!==qidx&&window.FoxProgress)FoxProgress.missText(line.en);qbad=qidx;FoxAudio.sfx(FoxAudio.SND.no);
     el('qzo').querySelectorAll('button').forEach(function(x){if(x.textContent===correct)x.classList.add('right')});
     FoxAudio.choice(el('dgb'),'',quizStep,go);
     say(line.en,'en-US');
@@ -181,7 +182,7 @@ const FoxDialog=(()=>{
       +'<div class="row" style="gap:8px;margin-top:10px"><button class="btn g" style="flex:1" id="dgref2" type="button">'+t('dict')+'</button><button class="btn" style="flex:1" id="dgok" type="button">'+t('unext')+'</button></div>';
      playMine(lastURL,el('dghost'));
      el('dgref2').onclick=function(){say(line.en,'en-US')};
-     el('dgok').onclick=function(){score++;if(window.FoxMusic)FoxMusic.resume();next()};
+     el('dgok').onclick=function(){score++;if(window.FoxProgress)FoxProgress.goodText(line.en);if(window.FoxMusic)FoxMusic.resume();next()};
     }
     if(window.FoxMusic)FoxMusic.resume();
    };
@@ -214,6 +215,7 @@ const FoxDialog=(()=>{
    +'<button class="btn g" id="dgout" type="button">'+t('exit')+'</button>';
   el('dgagain').onclick=function(){open(cur.id)};
   el('dgout').onclick=close;
+  if(window.FoxPlan)FoxPlan.talk(120);
   S.today=(S.today||0)+score*2;S.days=S.days||{};S.days[today()]=S.today;save();
   if(score>=mineCount&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',score*2);
