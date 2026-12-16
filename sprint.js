@@ -69,7 +69,15 @@ const FoxSprint=(()=>{
   if(window.FoxPlan)FoxPlan.add(secs);
   S.today=(S.today||0)+add;
   S.days=S.days||{};S.days[today()]=S.today;
+  record();
   save();
+ }
+ /* Рекорды: темп в слов/мин; короткий заход не считаем, иначе первые секунды дают выброс. */
+ function record(){
+  if(!window.FoxRecord||!words)return;
+  FoxRecord.submit('sprint',words);
+  var mins=(Date.now()-started)/60000;
+  if(mins>=0.5)FoxRecord.submit('wpm',words/mins);
  }
  document.addEventListener('visibilitychange',function(){
   if(document.hidden)flush();else if(mark)mark=Date.now();
@@ -158,7 +166,7 @@ const FoxSprint=(()=>{
   if(mins>0)wpm=Math.round(words/mins);
   var lb=el('lvbadge');
   if(queue){el('hud').textContent=topic||t('weak');el('cal').textContent='';if(lb)lb.textContent='';return}
-  el('hud').textContent=ruN(words+' '+t('wd'))+' · '+wpm+' wpm';
+  el('hud').textContent=ruN(words+' '+t('wd'))+' · '+wpm+' '+t('wpm2');
   var c=S.cyc&&S.cyc[last];
   el('cal').textContent=(c!==undefined)?t('rcnt').replace('%n',String(c+1)):'';
   if(lb&&window.FoxProgress&&FoxProgress.levelInfo){

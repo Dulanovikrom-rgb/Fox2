@@ -4,11 +4,12 @@ const {openApp,dismissOverlays}=require('./helpers');
 test('Этап 5: статистика и ранги',async({page})=>{
   const errors=await openApp(page);
   await dismissOverlays(page);
-  await page.evaluate(function(){FoxProgress.ok(0,'new',false);FoxProgress.bad(1);FoxProgress.good(PHRASES[2]);FoxRecord.submit('wpm',25);FoxScreens.setNav('prof')});
+  await page.evaluate(function(){FoxProgress.ok(0,'new',false);FoxProgress.bad(1);FoxProgress.good(PHRASES[2]);FoxRecord.submit('wpm',75);FoxScreens.setNav('prof')});
   const st=await page.evaluate(function(){return S.stat.tot});
   expect(st).toEqual({t:3,r:2,w:1,n:1});
-  await expect(page.locator('#app')).toContainText('Лиса');
-  expect(await page.evaluate(function(){return [5,6,19,45].map(FoxStats.rankIdx)})).toEqual([0,1,2,5]);
+  await expect(page.locator('#app')).toContainText('Беглый');
+  await expect(page.locator('#app')).toContainText('слов/мин (wpm)');
+  expect(await page.evaluate(function(){return [29,30,70,90,110].map(FoxStats.rankIdx)})).toEqual([0,1,2,3,4]);
   expect(errors).toEqual([]);
 });
 test('Этап 6: онбординг 5 слайдов, ошибка, privacy и terms',async({page,request})=>{
