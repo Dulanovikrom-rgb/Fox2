@@ -28,7 +28,7 @@ const FoxPlan=(()=>{
   var m=minutes(),g=goal(),pct=Math.min(100,Math.round(m/g*100));
   return '<div class="glass plan" id="plan"><div class="row sp"><b>'+esc(t('planh'))+'</b>'
    +'<span class="pills"><button class="pill'+(g===5?' sel':'')+'" data-pg="5" type="button">'+esc(t('plan5'))+'</button><button class="pill'+(g===10?' sel':'')+'" data-pg="10" type="button">'+esc(t('plan10'))+'</button></span></div>'
-   +'<div class="plbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+g+'" aria-valuenow="'+Math.min(m,g)+'"><i style="width:'+pct+'%"></i></div>'
+   +'<div class="plbar" role="progressbar" aria-label="'+esc(t('planh'))+'" aria-valuemin="0" aria-valuemax="'+g+'" aria-valuenow="'+Math.min(m,g)+'"><i style="width:'+pct+'%"></i></div>'
    +'<div class="mut">'+(reached()?esc(t('plandone')):Math.min(m,g)+' / '+g+' '+esc(t('planmin')))+'</div>'
    +'<div class="plsteps">'+steps().map(function(s){return '<button class="pill plst'+(s.done?' sel':'')+'" data-ps="'+s.k+'" type="button">'+(s.done?'✓ ':'')+esc(s.t)+'</button>'}).join('')+'</div></div>';
  }

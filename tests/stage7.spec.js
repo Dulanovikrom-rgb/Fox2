@@ -166,6 +166,8 @@ test('Этап 7: офлайн-шрифты в sw.js, новые файлы в �
     expect(await res.text()).toContain('FoxSpeak');
   }
   await openApp(page);
-  const href=await page.evaluate(function(){FoxScreens.setNav('set');return [].map.call(document.querySelectorAll('a[href$=".html"]'),function(a){return a.getAttribute('href')})});
-  expect(href).toEqual(expect.arrayContaining(['privacy.html','terms.html']));
+  await dismissOverlays(page);
+  await page.click('nav#nav button[data-t="set"]');
+  await expect(page.locator('a[href="privacy.html"]')).toHaveCount(1);
+  await expect(page.locator('a[href="terms.html"]')).toHaveCount(1);
 });
