@@ -1,196 +1,120 @@
 # Аудит контента FoxSpeak
 
-Выгрузка из базы на 2026-12-17. Код и данные не менялись.
+Выгрузка из базы на 2026-12-17 (после добора фраз, файл phrases-topup.js).
 
 ## Сводка
 
-- Фраз в приложении: **1135** (из них реплик диалогов и разговора: 58)
+- Фраз в приложении: **1432** (из них реплик диалогов и разговора: 58)
 - Тем: **60**
 - Повторяющихся фраз (без учёта регистра и знаков): **0**
-- Записей в исходных файлах с повтором id (в приложение попадает только первая): **35**
+- Записей в исходных файлах с повтором id (в приложение попадает только первая): **0**
 
 ### Темы × уровни
 
 | Тема | Pre-A1 | A1 | A2 | B1 | B2 | Всего |
 |---|--:|--:|--:|--:|--:|--:|
-| admin | · | 1 | 1 | · | · | 2 |
-| bank | · | 2 | 2 | 1 | · | 5 |
-| basics | 92 | 5 | 4 | 1 | · | 102 |
-| cafe | · | 4 | · | · | · | 4 |
-| care | · | 1 | 1 | · | · | 2 |
-| compare | · | · | · | 2 | 1 | 3 |
-| conditional | · | · | · | 5 | 1 | 6 |
-| conditions | · | · | · | 2 | · | 2 |
-| daily | · | 5 | 4 | · | · | 9 |
+| admin | · | 5 | 5 | · | 5 | 15 |
+| bank | · | 5 | 5 | 5 | · | 15 |
+| basics | 92 | 5 | 5 | 5 | · | 107 |
+| cafe | · | 5 | · | · | · | 5 |
+| care | · | 5 | 5 | · | · | 10 |
+| compare | · | · | · | 5 | 5 | 10 |
+| conditional | · | · | · | 5 | 5 | 10 |
+| conditions | · | · | · | 5 | · | 5 |
+| daily | · | 5 | 5 | · | · | 10 |
 | dialog | 3 | 27 | 22 | 6 | · | 58 |
-| directions | · | 3 | 3 | · | · | 6 |
-| emergency | · | 1 | 40 | 4 | · | 45 |
-| everyday | 80 | 8 | 2 | 1 | · | 91 |
+| directions | · | 5 | 5 | · | · | 10 |
+| emergency | · | 5 | 40 | 5 | · | 50 |
+| everyday | 80 | 8 | 5 | 5 | · | 98 |
 | extra | 21 | 16 | 22 | 29 | 41 | 129 |
-| family | · | 2 | 2 | 1 | · | 5 |
-| feelings | 41 | 3 | 6 | 2 | · | 52 |
-| food | · | 4 | 4 | 2 | · | 10 |
+| family | · | 5 | 5 | 5 | · | 15 |
+| feelings | 41 | 5 | 6 | 5 | · | 57 |
+| food | · | 5 | 5 | 5 | · | 15 |
 | future | · | · | 7 | · | · | 7 |
-| gerund | · | · | · | · | 4 | 4 |
-| greeting | 3 | 3 | · | · | · | 6 |
-| health | · | 2 | 3 | · | · | 5 |
-| help | · | 1 | 1 | 1 | · | 3 |
-| hobby | · | 1 | 1 | 1 | · | 3 |
-| home | 2 | 4 | 4 | · | · | 10 |
-| housing | · | 6 | 4 | 2 | · | 12 |
-| interview | · | · | 1 | 4 | · | 5 |
-| migrant-arrival | 1 | 1 | 1 | · | · | 3 |
-| modal | · | 6 | · | 3 | · | 9 |
+| gerund | · | · | · | · | 5 | 5 |
+| greeting | 5 | 5 | · | · | · | 10 |
+| health | 5 | 5 | 5 | · | 5 | 20 |
+| help | · | 5 | 5 | 5 | · | 15 |
+| hobby | · | 5 | 5 | 5 | · | 15 |
+| home | 5 | 5 | 5 | · | 5 | 20 |
+| housing | · | 6 | 5 | 5 | · | 16 |
+| interview | · | · | 5 | 5 | · | 10 |
+| migrant-arrival | 5 | 5 | 5 | · | · | 15 |
+| modal | · | 6 | · | 5 | · | 11 |
 | navigation | · | 41 | · | · | · | 41 |
 | needs | · | 51 | 40 | · | · | 91 |
 | negation | · | 6 | · | · | · | 6 |
 | now | · | · | 8 | · | · | 8 |
 | passive | · | · | · | · | 7 | 7 |
 | past | · | · | 11 | · | · | 11 |
-| past-continuous | · | · | 2 | · | · | 2 |
-| past-simple | · | · | 4 | · | · | 4 |
-| people | 1 | 3 | 16 | 1 | · | 21 |
+| past-continuous | · | · | 5 | · | · | 5 |
+| past-simple | · | · | 5 | · | · | 5 |
+| people | 5 | 5 | 16 | 5 | 5 | 36 |
 | perfect | · | · | 8 | · | · | 8 |
-| phrasal-verb | · | · | · | · | 1 | 1 |
-| place | · | · | · | 4 | · | 4 |
+| phrasal-verb | · | · | · | · | 5 | 5 |
+| place | · | · | · | 5 | · | 5 |
 | plans | · | · | 5 | · | · | 5 |
 | present-perfect | · | · | · | 7 | · | 7 |
-| present-simple | 1 | 5 | 2 | · | · | 8 |
-| questions | · | 2 | 2 | 1 | · | 5 |
+| present-simple | 5 | 5 | 5 | · | · | 15 |
+| questions | · | 5 | 5 | 5 | · | 15 |
 | reported-speech | · | · | · | · | 5 | 5 |
-| restaurant | · | 4 | 40 | 1 | · | 45 |
-| routine | · | 21 | 1 | · | · | 22 |
-| rules | · | · | 1 | · | · | 1 |
-| science | · | · | · | 1 | · | 1 |
-| shopping | 1 | 7 | 132 | · | · | 140 |
-| sport | 2 | · | · | · | · | 2 |
-| study | 1 | 2 | 7 | 1 | · | 11 |
-| support | · | 1 | · | · | · | 1 |
-| tech | · | 3 | 4 | · | · | 7 |
-| time | · | 5 | 6 | 3 | · | 14 |
+| restaurant | · | 5 | 40 | 5 | · | 50 |
+| routine | · | 21 | 5 | · | · | 26 |
+| rules | · | · | 5 | · | · | 5 |
+| science | · | · | · | 5 | · | 5 |
+| shopping | 5 | 7 | 132 | · | 5 | 149 |
+| sport | 5 | · | · | · | · | 5 |
+| study | 5 | 5 | 7 | 5 | · | 22 |
+| support | · | 5 | · | · | · | 5 |
+| tech | · | 5 | 5 | · | · | 10 |
+| time | · | 5 | 6 | 5 | · | 16 |
 | to-be | 6 | · | · | · | · | 6 |
-| transport | 1 | 9 | 9 | · | · | 19 |
-| travel | · | · | 2 | 1 | · | 3 |
-| weather | 1 | 3 | 3 | 2 | · | 9 |
-| work | 2 | 4 | 12 | 4 | · | 22 |
-| **Итого** | 259 | 273 | 450 | 93 | 60 | 1135 |
+| transport | 5 | 9 | 9 | · | · | 23 |
+| travel | · | · | 5 | 5 | 5 | 15 |
+| weather | 5 | 5 | 5 | 5 | 5 | 25 |
+| work | 5 | 5 | 12 | 5 | 5 | 32 |
+| **Итого** | 303 | 333 | 516 | 167 | 113 | 1432 |
 
 ## Пустые темы
 
 Темы, на которые ссылается код (интересы или картинки), но фраз с ними нет:
 
-- comparative
-- future-continuous
-- idiom
-- present-perfect-continuous
-- question
-- superlative
-- tech2
+- нет
 
 Интересы из настроек × уровни (0 — пусто):
 
 | Интерес | Pre-A1 | A1 | A2 | B1 | B2 |
 |---|--:|--:|--:|--:|--:|
-| Дом и быт | 82 | 54 | 21 | 6 | 0 |
-| Работа | 3 | 11 | 26 | 10 | 0 |
-| Дорога и поездки | 1 | 53 | 14 | 5 | 0 |
-| Покупки и кафе | 1 | 62 | 212 | 1 | 0 |
-| Люди и общение | 137 | 16 | 28 | 5 | 0 |
-| Здоровье и помощь | 0 | 6 | 45 | 5 | 0 |
-| Документы и жильё | 1 | 10 | 8 | 3 | 0 |
-| Время, погода, планы | 3 | 9 | 34 | 6 | 0 |
+| Дом и быт | 111 | 81 | 62 | 49 | 56 |
+| Работа | 10 | 20 | 42 | 32 | 17 |
+| Дорога и поездки | 5 | 55 | 19 | 10 | 5 |
+| Покупки и кафе | 5 | 63 | 212 | 10 | 10 |
+| Люди и общение | 149 | 37 | 32 | 25 | 5 |
+| Здоровье и помощь | 5 | 25 | 55 | 10 | 5 |
+| Документы и жильё | 5 | 21 | 25 | 10 | 5 |
+| Время, погода, планы | 10 | 15 | 57 | 25 | 10 |
 
-Темы с фразами, которые не входят ни в один интерес: compare, conditional, conditions, dialog, extra, future, gerund, modal, negation, passive, past-continuous, past-simple, perfect, phrasal-verb, present-perfect, present-simple, reported-speech, rules, science, to-be.
+Темы с фразами, которые не входят ни в один интерес: нет.
+
+## Сочетания «тема × уровень» без фраз
+
+Добор до 5 фраз сделан только там, где тема на уровне уже была. Пустые сочетания остались:
+
+- Pre-A1 (43): admin, bank, cafe, care, compare, conditional, conditions, daily, dialog, directions, emergency, family, food, future, gerund, help, hobby, housing, interview, modal, navigation, needs, negation, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, place, plans, present-perfect, questions, reported-speech, restaurant, routine, rules, science, support, tech, time, travel
+- A1 (23): compare, conditional, conditions, dialog, future, gerund, interview, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, place, plans, present-perfect, reported-speech, rules, science, sport, to-be, travel
+- A2 (19): cafe, compare, conditional, conditions, dialog, gerund, greeting, modal, navigation, negation, passive, phrasal-verb, place, present-perfect, reported-speech, science, sport, support, to-be
+- B1 (33): admin, cafe, care, daily, dialog, directions, future, gerund, greeting, health, home, migrant-arrival, navigation, needs, negation, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, plans, present-simple, reported-speech, routine, rules, shopping, sport, support, tech, to-be, transport
+- B2 (45): bank, basics, cafe, care, conditions, daily, dialog, directions, emergency, everyday, family, feelings, food, future, greeting, help, hobby, housing, interview, migrant-arrival, modal, navigation, needs, negation, now, past, past-continuous, past-simple, perfect, place, plans, present-perfect, present-simple, questions, restaurant, routine, rules, science, sport, study, support, tech, time, to-be, transport
 
 ## Дубли
 
 В приложении повторов нет.
 
-### Повторы id в исходных файлах
-
-| id | Фразы (файл) |
-|---|---|
-| 101 | He goes to school by bus (PH_OTHER); I am hungry (PH_TABLE) |
-| 102 | The cat is under the bed (PH_OTHER); I want water (PH_TABLE) |
-| 103 | If it rains we stay home (PH_OTHER); He is my brother (PH_TABLE) |
-| 104 | If you need help call me (PH_OTHER); We go home (PH_TABLE) |
-| 105 | I would go if I had time (PH_OTHER); She has a cat (PH_TABLE) |
-| 106 | This one is bigger (PH_OTHER); They are happy (PH_TABLE) |
-| 107 | She is taller than me (PH_OTHER); It is very cold (PH_TABLE) |
-| 108 | It is the best option (PH_OTHER); Can you see me? (PH_TABLE) |
-| 109 | Today is worse than yesterday (PH_OTHER); If I have time I will call you (PH_B1) |
-| 110 | I prefer tea to coffee (PH_OTHER); I have already finished my work (PH_B1) |
-| 111 | There is a problem (PH_OTHER); I used to live in a big city (PH_B1) |
-| 112 | There are many people here (PH_OTHER); She might come to the party later (PH_B1) |
-| 113 | It depends on the weather (PH_OTHER); We were watching TV when he called (PH_B1) |
-| 114 | I am interested in music (PH_OTHER); You should not eat so much sugar (PH_B1) |
-| 115 | She is good at math (PH_OTHER); I am going to visit my parents tomorrow (PH_B1) |
-| 116 | We are afraid of dogs (PH_OTHER); He has been working here for two years (PH_B1) |
-| 117 | Nice to meet you (PH_EXTRA); The house is being painted by my father (PH_B2) |
-| 118 | How are you doing? (PH_EXTRA); I would have bought it if I had money (PH_B2) |
-| 119 | What is your name? (PH_EXTRA); You need to look up the word in a dictionary (PH_B2) |
-| 120 | Where are you from? (PH_EXTRA); She is used to getting up early every morning (PH_B2) |
-| 121 | I would like a coffee (PH_EXTRA); If I had known about the meeting I would have attended (PH_B2) |
-| 122 | Can I see the menu? (PH_EXTRA); The report must be finished by Friday (PH_B2) |
-| 123 | The bill please (PH_EXTRA); I am looking forward to seeing you again (PH_B2) |
-| 124 | Is this seat free? (PH_EXTRA); She told me she had never been to London (PH_B2) |
-| 125 | How much does it cost? (PH_EXTRA); I can't put up with this noise anymore (PH_B2) |
-| 126 | Do you have a smaller size? (PH_EXTRA); The keys must have been left on the table (PH_B2) |
-| 127 | I am just looking (PH_EXTRA); It is worth reading this book before the exam (PH_B2) |
-| 128 | Where is the nearest metro? (PH_EXTRA); He is said to be the best player in the team (PH_B2) |
-| 129 | How do I get there? (PH_EXTRA); I would rather stay at home tonight (PH_B2) |
-| 130 | Please stop here (PH_EXTRA); Let me know as soon as you get there (PH_B2) |
-| 131 | Is it far from here? (PH_EXTRA); I am fine (PH_TABLE) |
-| 132 | I need a doctor (PH_EXTRA); She has a dog (PH_TABLE) |
-| 133 | My head hurts (PH_EXTRA); He does not like tea (PH_TABLE) |
-| 134 | Could you speak slower? (PH_EXTRA); Where is the station? (PH_TABLE) |
-| 135 | What does this mean? (PH_EXTRA); I will buy this tomorrow (PH_TABLE) |
-
-### Одинаковый текст в исходных файлах
-
-| Фраза | id (файл) |
-|---|---|
-| If I have time I will call you | 109 (PH_B1); 1083 (PH_OLD) |
-| I have already finished my work | 110 (PH_B1); 1084 (PH_OLD) |
-| I used to live in a big city | 111 (PH_B1); 1085 (PH_OLD) |
-| She might come to the party later | 112 (PH_B1); 1086 (PH_OLD) |
-| We were watching TV when he called | 113 (PH_B1); 1087 (PH_OLD) |
-| You should not eat so much sugar | 114 (PH_B1); 1088 (PH_OLD) |
-| I am going to visit my parents tomorrow | 115 (PH_B1); 1089 (PH_OLD) |
-| He has been working here for two years | 116 (PH_B1); 1090 (PH_OLD) |
-| The house is being painted by my father | 117 (PH_B2); 1091 (PH_OLD) |
-| I would have bought it if I had money | 118 (PH_B2); 1092 (PH_OLD) |
-| You need to look up the word in a dictionary | 119 (PH_B2); 1093 (PH_OLD) |
-| She is used to getting up early every morning | 120 (PH_B2); 1094 (PH_OLD) |
-| If I had known about the meeting I would have attended | 121 (PH_B2); 1095 (PH_OLD) |
-| The report must be finished by Friday | 122 (PH_B2); 1096 (PH_OLD) |
-| I am looking forward to seeing you again | 123 (PH_B2); 1097 (PH_OLD) |
-| She told me she had never been to London | 124 (PH_B2); 1098 (PH_OLD) |
-| I can't put up with this noise anymore | 125 (PH_B2); 1099 (PH_OLD) |
-| The keys must have been left on the table | 126 (PH_B2); 1100 (PH_OLD) |
-| It is worth reading this book before the exam | 127 (PH_B2); 1101 (PH_OLD) |
-| He is said to be the best player in the team | 128 (PH_B2); 1102 (PH_OLD) |
-| I would rather stay at home tonight | 129 (PH_B2); 1103 (PH_OLD) |
-| Let me know as soon as you get there | 130 (PH_B2); 1104 (PH_OLD) |
-| I am hungry | 101 (PH_TABLE); 1075 (PH_OLD) |
-| I want water | 102 (PH_TABLE); 1076 (PH_OLD) |
-| He is my brother | 103 (PH_TABLE); 1077 (PH_OLD) |
-| We go home | 104 (PH_TABLE); 1078 (PH_OLD) |
-| She has a cat | 105 (PH_TABLE); 1079 (PH_OLD) |
-| They are happy | 106 (PH_TABLE); 1080 (PH_OLD) |
-| It is very cold | 107 (PH_TABLE); 1081 (PH_OLD) |
-| Can you see me? | 108 (PH_TABLE); 1082 (PH_OLD) |
-| I am fine | 131 (PH_TABLE); 1105 (PH_OLD) |
-| She has a dog | 132 (PH_TABLE); 1106 (PH_OLD) |
-| He does not like tea | 133 (PH_TABLE); 1107 (PH_OLD) |
-| Where is the station? | 134 (PH_TABLE); 1108 (PH_OLD) |
-| I will buy this tomorrow | 135 (PH_TABLE); 1109 (PH_OLD) |
-
 ## Фразы по уровням и темам
 
-### Pre-A1 — 259
+### Pre-A1 — 303
 
-Нет фраз по темам: admin, bank, cafe, care, compare, conditional, conditions, daily, directions, emergency, family, food, future, gerund, health, help, hobby, housing, interview, modal, navigation, needs, negation, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, place, plans, present-perfect, questions, reported-speech, restaurant, routine, rules, science, support, tech, time, travel.
+Нет фраз по темам: admin, bank, cafe, care, compare, conditional, conditions, daily, directions, emergency, family, food, future, gerund, help, hobby, housing, interview, modal, navigation, needs, negation, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, place, plans, present-perfect, questions, reported-speech, restaurant, routine, rules, science, support, tech, time, travel.
 
 #### Pre-A1 · basics — 92
 
@@ -454,57 +378,95 @@
 - I like a washer — Мне нравится стиральная машина
 - I like an iron — Мне нравится утюг
 
-#### Pre-A1 · greeting — 3
+#### Pre-A1 · greeting — 5
 
 Дублей нет.
 
 - Nice to meet you — Приятно познакомиться
 - How are you doing? — Как дела?
 - What is your name? — Как тебя зовут?
+- Good morning — Доброе утро.
+- Good night — Спокойной ночи.
 
-#### Pre-A1 · home — 2
+#### Pre-A1 · health — 5
+
+Дублей нет.
+
+- I am sick — Я болею.
+- I need water — Мне нужна вода.
+- Call a doctor — Вызовите врача.
+- I feel better — Мне лучше.
+- I am healthy — Я здоров.
+
+#### Pre-A1 · home — 5
 
 Дублей нет.
 
 - We are home — Мы дома
 - I want to sleep — Я хочу спать
+- This is my home — Это мой дом.
+- The room is warm — В комнате тепло.
+- Close the door — Закрой дверь.
 
-#### Pre-A1 · migrant-arrival — 1
+#### Pre-A1 · migrant-arrival — 5
 
 Дублей нет.
 
 - I am here to work — Я приехал сюда работать
+- Here is my passport — Вот мой паспорт.
+- I am from Uzbekistan — Я из Узбекистана.
+- I do not speak English — Я не говорю по-английски.
+- Where is the exit? — Где выход?
 
-#### Pre-A1 · people — 1
+#### Pre-A1 · people — 5
 
 Дублей нет.
 
 - They are friends — Они друзья
+- He is my friend — Он мой друг.
+- She is a doctor — Она врач.
+- We are neighbours — Мы соседи.
+- Who is this man? — Кто этот мужчина?
 
-#### Pre-A1 · present-simple — 1
+#### Pre-A1 · present-simple — 5
 
 Дублей нет.
 
 - She likes cats — Она любит кошек
+- I drink tea — Я пью чай.
+- He works at night — Он работает ночью.
+- We live here — Мы здесь живём.
+- You speak well — Ты хорошо говоришь.
 
-#### Pre-A1 · shopping — 1
+#### Pre-A1 · shopping — 5
 
 Дублей нет.
 
 - I need bread and milk — Мне нужен хлеб и молоко
+- How much is this? — Сколько это стоит?
+- I want this one — Я хочу вот это.
+- It is too big — Это слишком большое.
+- Where is the shop? — Где магазин?
 
-#### Pre-A1 · sport — 2
+#### Pre-A1 · sport — 5
 
 Дублей нет.
 
 - He runs fast — Он быстро бегает
 - I can swim — Я умею плавать
+- I play football — Я играю в футбол.
+- Let us run — Давай побегаем.
+- She swims well — Она хорошо плавает.
 
-#### Pre-A1 · study — 1
+#### Pre-A1 · study — 5
 
 Дублей нет.
 
 - She reads books — Она читает книги
+- I can count — Я умею считать.
+- Open your book — Открой книгу.
+- I go to school — Я хожу в школу.
+- I know this letter — Я знаю эту букву.
 
 #### Pre-A1 · to-be — 6
 
@@ -517,41 +479,59 @@
 - He is my father — Он мой отец.
 - I am cold — Мне холодно
 
-#### Pre-A1 · transport — 1
+#### Pre-A1 · transport — 5
 
 Дублей нет.
 
 - One ticket please — Один билет пожалуйста
+- Here is the bus — Вот автобус.
+- I go by taxi — Я еду на такси.
+- Stop here please — Остановите здесь, пожалуйста.
+- The train is fast — Поезд быстрый.
 
-#### Pre-A1 · weather — 1
+#### Pre-A1 · weather — 5
 
 Дублей нет.
 
 - It is cold — Холодно
+- It is hot — Жарко.
+- The sun is here — Вышло солнце.
+- I see snow — Я вижу снег.
+- It is a warm day — Сегодня тёплый день.
 
-#### Pre-A1 · work — 2
+#### Pre-A1 · work — 5
 
 Дублей нет.
 
 - He is busy — Он занят
 - I work here — Я работаю здесь
+- She has a job — У неё есть работа.
+- We work together — Мы работаем вместе.
+- My job is good — У меня хорошая работа.
 
-### A1 — 273
+### A1 — 333
 
 Нет фраз по темам: compare, conditional, conditions, future, gerund, interview, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, place, plans, present-perfect, reported-speech, rules, science, sport, to-be, travel.
 
-#### A1 · admin — 1
+#### A1 · admin — 5
 
 Дублей нет.
 
 - Where can I buy a SIM card? — Где можно купить сим-карту?
+- Where is the office? — Где офис?
+- I need a stamp — Мне нужна печать.
+- Sign here please — Подпишите здесь, пожалуйста.
+- This is my document — Это мой документ.
 
-#### A1 · bank — 2
+#### A1 · bank — 5
 
 Дублей нет.
 
 - Where is the ATM? — Где банкомат?
 - I lost my bank card — Я потерял банковскую карту.
+- I need cash — Мне нужны наличные.
+- Here is my card — Вот моя карта.
+- The bank is closed — Банк закрыт.
 
 #### A1 · basics — 5
 
@@ -563,7 +543,7 @@
 - Can I sit here? — Можно здесь сесть?
 - No problem at all — Никаких проблем
 
-#### A1 · cafe — 4
+#### A1 · cafe — 5
 
 Дублей нет.
 
@@ -571,12 +551,17 @@
 - Can I see the menu? — Можно меню?
 - The bill please — Счёт, пожалуйста
 - Is this seat free? — Это место свободно?
+- A glass of water please — Стакан воды, пожалуйста.
 
-#### A1 · care — 1
+#### A1 · care — 5
 
 Дублей нет.
 
 - Are you okay? — Ты в порядке?
+- Take care of yourself — Береги себя.
+- Do not worry — Не переживай.
+- Sleep well — Спи спокойно.
+- I am here — Я рядом.
 
 #### A1 · daily — 5
 
@@ -620,19 +605,25 @@
 - Yes I have a reservation — Да, у меня есть бронь.
 - Two nights please — Две ночи, пожалуйста.
 
-#### A1 · directions — 3
+#### A1 · directions — 5
 
 Дублей нет.
 
 - Turn left at the corner — Поверни налево на углу.
 - Go straight ahead — Иди прямо.
 - It is on the right — Это справа.
+- Where is the bus stop? — Где остановка?
+- It is over there — Это вон там.
 
-#### A1 · emergency — 1
+#### A1 · emergency — 5
 
 Дублей нет.
 
 - I lost my passport — Я потерял паспорт.
+- Help me please — Помогите мне, пожалуйста.
+- Where is the hospital? — Где больница?
+- Stop the car — Остановите машину.
+- Call my family please — Позвоните моей семье.
 
 #### A1 · everyday — 8
 
@@ -668,22 +659,27 @@
 - Does she live here? — Она здесь живет?
 - We live in a small house — Мы живем в маленьком доме.
 
-#### A1 · family — 2
+#### A1 · family — 5
 
 Дублей нет.
 
 - My family is big — У меня большая семья.
 - I have two brothers — У меня два брата.
+- This is my mother — Это моя мама.
+- I have a daughter — У меня есть дочь.
+- My father works a lot — Мой отец много работает.
 
-#### A1 · feelings — 3
+#### A1 · feelings — 5
 
 Дублей нет.
 
 - I am not tired — Я не устал
 - I feel tired today — Сегодня я устал.
 - I am happy to see you — Рад тебя видеть.
+- I am very glad — Я очень рад.
+- She is sad — Ей грустно.
 
-#### A1 · food — 4
+#### A1 · food — 5
 
 Дублей нет.
 
@@ -691,35 +687,49 @@
 - Do you like coffee? — Ты любишь кофе?
 - He wants to eat — Он хочет есть
 - Do you want tea? — Хочешь чай?
+- I like apples — Я люблю яблоки.
 
-#### A1 · greeting — 3
+#### A1 · greeting — 5
 
 Дублей нет.
 
 - Where are you from? — Откуда ты?
 - Have a nice day — Хорошего дня
 - See you tomorrow — До завтра
+- How are you today? — Как ты сегодня?
+- Please say hello to your family — Передай привет семье.
 
-#### A1 · health — 2
+#### A1 · health — 5
 
 Дублей нет.
 
 - You should rest — Тебе стоит отдохнуть
 - Where is the pharmacy? — Где находится аптека?
+- I have a cold — Я простудился.
+- Drink more water — Пей больше воды.
+- My tooth hurts — У меня болит зуб.
 
-#### A1 · help — 1
+#### A1 · help — 5
 
 Дублей нет.
 
 - Can you help me? — Поможешь мне?
+- Show me please — Покажите мне, пожалуйста.
+- Say it again please — Повторите, пожалуйста.
+- Speak slowly please — Говорите медленно, пожалуйста.
+- Wait for me please — Подождите меня, пожалуйста.
 
-#### A1 · hobby — 1
+#### A1 · hobby — 5
 
 Дублей нет.
 
 - I love this song — Обожаю эту песню
+- I like music — Я люблю музыку.
+- She can dance — Она умеет танцевать.
+- We play games — Мы играем в игры.
+- I draw pictures — Я рисую картинки.
 
-#### A1 · home — 4
+#### A1 · home — 5
 
 Дублей нет.
 
@@ -727,6 +737,7 @@
 - She is sleeping — Она спит
 - The book is on the table — Книга на столе
 - I live in the city — Я живу в городе
+- The door is open — Дверь открыта.
 
 #### A1 · housing — 6
 
@@ -739,11 +750,15 @@
 - Where is the washing machine? — Где стиральная машина?
 - Can I pay by card? — Можно оплатить картой?
 
-#### A1 · migrant-arrival — 1
+#### A1 · migrant-arrival — 5
 
 Дублей нет.
 
 - Where is the passport control? — Где паспортный контроль?
+- I have a work visa — У меня рабочая виза.
+- Where can I get my bags? — Где получить багаж?
+- My friend is meeting me — Меня встречает друг.
+- I will stay for one year — Я останусь на год.
 
 #### A1 · modal — 6
 
@@ -869,13 +884,15 @@
 - She does not eat meat — Она не ест мясо.
 - I do not want to go — Я не хочу идти
 
-#### A1 · people — 3
+#### A1 · people — 5
 
 Дублей нет.
 
 - They are waiting — Они ждут
 - He cannot come — Он не может прийти
 - We need to talk — Нам нужно поговорить
+- She has two friends here — У неё здесь две подруги.
+- My boss is very kind — Мой начальник очень добрый.
 
 #### A1 · present-simple — 5
 
@@ -887,14 +904,17 @@
 - We play tennis on Sundays — Мы играем в теннис по воскресеньям.
 - He reads a book — Он читает книгу
 
-#### A1 · questions — 2
+#### A1 · questions — 5
 
 Дублей нет.
 
 - What time do you get up? — Во сколько ты встаёшь?
 - How was your day? — Как прошёл твой день?
+- Where do you live? — Где ты живёшь?
+- How old is your son? — Сколько лет твоему сыну?
+- When is your birthday? — Когда у тебя день рождения?
 
-#### A1 · restaurant — 4
+#### A1 · restaurant — 5
 
 Дублей нет.
 
@@ -902,6 +922,7 @@
 - Can I see the menu please? — Можно мне меню пожалуйста?
 - I am allergic to nuts — У меня аллергия на орехи.
 - This food is too spicy — Эта еда слишком острая.
+- The food is very good — Еда очень вкусная.
 
 #### A1 · routine — 21
 
@@ -941,26 +962,35 @@
 - Is there a discount? — Есть ли скидка?
 - I am just looking thank you — Я просто смотрю спасибо.
 
-#### A1 · study — 2
+#### A1 · study — 5
 
 Дублей нет.
 
 - They speak English — Они говорят по-английски
 - I am learning English — Я учу английский
+- I have a lesson today — У меня сегодня урок.
+- Write the word here — Напиши слово здесь.
+- We read in class — Мы читаем на уроке.
 
-#### A1 · support — 1
+#### A1 · support — 5
 
 Дублей нет.
 
 - You can do it — Ты справишься
+- I believe in you — Я в тебя верю.
+- It is all right — Всё в порядке.
+- I am with you — Я с тобой.
+- Try one more time — Попробуй ещё раз.
 
-#### A1 · tech — 3
+#### A1 · tech — 5
 
 Дублей нет.
 
 - I forgot my password — Я забыл пароль.
 - My phone battery is dead — У моего телефона села батарея.
 - How much does a SIM card cost? — Сколько стоит сим-карта?
+- My phone is new — У меня новый телефон.
+- Turn on the computer — Включи компьютер.
 
 #### A1 · time — 5
 
@@ -986,15 +1016,17 @@
 - Where is the nearest subway? — Где ближайшее метро?
 - Stop the car here please — Остановите машину здесь пожалуйста.
 
-#### A1 · weather — 3
+#### A1 · weather — 5
 
 Дублей нет.
 
 - It is sunny today — Сегодня солнечно.
 - It is raining outside — На улице дождь.
 - It is raining — Идёт дождь
+- It is very hot — Очень жарко.
+- I like snow — Я люблю снег.
 
-#### A1 · work — 4
+#### A1 · work — 5
 
 Дублей нет.
 
@@ -1002,25 +1034,33 @@
 - I am working now — Я сейчас работаю
 - She is at work — Она на работе
 - I am looking for a job — Я ищу работу
+- I start work at eight — Я начинаю работу в восемь.
 
-### A2 — 450
+### A2 — 516
 
 Нет фраз по темам: cafe, compare, conditional, conditions, gerund, greeting, modal, navigation, negation, passive, phrasal-verb, place, present-perfect, reported-speech, science, sport, support, to-be.
 
-#### A2 · admin — 1
+#### A2 · admin — 5
 
 Дублей нет.
 
 - I want to open a bank account — Я хочу открыть банковский счет
+- I want to register my address — Я хочу зарегистрировать адрес.
+- Which documents do I need? — Какие документы мне нужны?
+- The office opens at nine — Офис открывается в девять.
+- I have to wait in line — Мне нужно стоять в очереди.
 
-#### A2 · bank — 2
+#### A2 · bank — 5
 
 Дублей нет.
 
 - I need to exchange currency — Мне нужно обменять валюту.
 - Can I pay online? — Можно оплатить онлайн?
+- I want to send money home — Я хочу отправить деньги домой.
+- What is the exchange rate? — Какой курс обмена?
+- My card does not work — Моя карта не работает.
 
-#### A2 · basics — 4
+#### A2 · basics — 5
 
 Дублей нет.
 
@@ -1028,14 +1068,19 @@
 - What will you do next? — Что будешь делать дальше?
 - It is the best option — Это лучший вариант
 - There is a problem — Есть проблема
+- I do not know yet — Я пока не знаю.
 
-#### A2 · care — 1
+#### A2 · care — 5
 
 Дублей нет.
 
 - She should not worry — Ей не стоит волноваться
+- Please call me when you get home — Позвони, когда будешь дома.
+- You look tired today — Ты сегодня выглядишь усталым.
+- I made you some tea — Я сделал тебе чай.
+- Put on a warm jacket — Надень тёплую куртку.
 
-#### A2 · daily — 4
+#### A2 · daily — 5
 
 Дублей нет.
 
@@ -1043,6 +1088,7 @@
 - Sometimes I cook dinner — Иногда я готовлю ужин.
 - I never eat fast food — Я никогда не ем фастфуд.
 - I always take my phone — Я всегда беру телефон.
+- I check the news in the morning — Утром я читаю новости.
 
 #### A2 · dialog — 22
 
@@ -1071,13 +1117,15 @@
 - Yes here it is Can I get a refund? — Да, вот. Могу я получить возврат?
 - Thank you How long will it take? — Спасибо. Сколько это займёт?
 
-#### A2 · directions — 3
+#### A2 · directions — 5
 
 Дублей нет.
 
 - How far is it from here? — Как далеко отсюда?
 - Can you show me on the map? — Покажешь на карте?
 - I am lost — Я заблудился.
+- Take the second street on the right — Поверните на вторую улицу направо.
+- It is next to the pharmacy — Это рядом с аптекой.
 
 #### A2 · emergency — 40
 
@@ -1124,12 +1172,15 @@
 - I lost my washer — Я потерял стиральную машину
 - I lost my iron — Я потерял утюг
 
-#### A2 · everyday — 2
+#### A2 · everyday — 5
 
 Дублей нет.
 
 - I am waiting for a friend — Я жду друга.
 - I will come back later — Я вернусь позже.
+- I need to buy some food — Мне нужно купить еды.
+- Can you wait five minutes? — Можешь подождать пять минут?
+- I forgot my keys at home — Я забыл ключи дома.
 
 #### A2 · extra — 22
 
@@ -1158,12 +1209,15 @@
 - He did not go to work yesterday — Он не пошел вчера на работу.
 - What are you doing tonight? — Что ты делаешь сегодня вечером?
 
-#### A2 · family — 2
+#### A2 · family — 5
 
 Дублей нет.
 
 - My parents live in the village — Родители живут в деревне.
 - We visit them every weekend — Мы навещаем их каждые выходные.
+- My sister is older than me — Моя сестра старше меня.
+- We have dinner together every evening — Мы каждый вечер ужинаем вместе.
+- I call my mother on Sundays — Я звоню маме по воскресеньям.
 
 #### A2 · feelings — 6
 
@@ -1176,7 +1230,7 @@
 - It was a good day — Это был хороший день
 - Today is worse than yesterday — Сегодня хуже, чем вчера
 
-#### A2 · food — 4
+#### A2 · food — 5
 
 Дублей нет.
 
@@ -1184,6 +1238,7 @@
 - We ate pizza — Мы ели пиццу
 - Have you eaten yet? — Ты уже поел?
 - I am going to cook dinner — Я собираюсь готовить ужин
+- This soup is very tasty — Этот суп очень вкусный.
 
 #### A2 · future — 7
 
@@ -1197,27 +1252,37 @@
 - I am going to buy a car — Я собираюсь купить машину.
 - We will meet at the station — Мы встретимся на станции
 
-#### A2 · health — 3
+#### A2 · health — 5
 
 Дублей нет.
 
 - Did you sleep well? — Ты хорошо спал?
 - I need a doctor — Мне нужен врач
 - My head hurts — У меня болит голова
+- I have had a fever since yesterday — У меня жар со вчерашнего дня.
+- Take this medicine twice a day — Принимайте это лекарство два раза в день.
 
-#### A2 · help — 1
+#### A2 · help — 5
 
 Дублей нет.
 
 - I will help you — Я тебе помогу
+- Can you carry this for me? — Можешь понести это за меня?
+- Do you need a hand? — Тебе помочь?
+- Please open the door for me — Откройте мне, пожалуйста, дверь.
+- I can explain it to you — Я могу тебе это объяснить.
 
-#### A2 · hobby — 1
+#### A2 · hobby — 5
 
 Дублей нет.
 
 - Let us watch a movie — Давай посмотрим фильм
+- I often go fishing with my friends — Я часто хожу на рыбалку с друзьями.
+- He plays the guitar very well — Он очень хорошо играет на гитаре.
+- I want to learn to swim — Я хочу научиться плавать.
+- She takes photos of birds — Она фотографирует птиц.
 
-#### A2 · home — 4
+#### A2 · home — 5
 
 Дублей нет.
 
@@ -1225,8 +1290,9 @@
 - I lost my keys — Я потерял ключи
 - We are going to move — Мы собираемся переехать
 - The cat is under the bed — Кот под кроватью
+- I am cleaning the kitchen — Я убираю на кухне.
 
-#### A2 · housing — 4
+#### A2 · housing — 5
 
 Дублей нет.
 
@@ -1234,18 +1300,27 @@
 - Are utilities included? — Коммунальные услуги включены?
 - When can I move in? — Когда можно заселиться?
 - I need a receipt — Мне нужна квитанция
+- The rent is too high — Аренда слишком высокая.
 
-#### A2 · interview — 1
+#### A2 · interview — 5
 
 Дублей нет.
 
 - What are the working hours? — Какие рабочие часы?
+- I can start on Monday — Я могу начать в понедельник.
+- I worked in a shop — Я работал в магазине.
+- I learn new things quickly — Я быстро учусь новому.
+- How much is the salary? — Какая зарплата?
 
-#### A2 · migrant-arrival — 1
+#### A2 · migrant-arrival — 5
 
 Дублей нет.
 
 - My suitcase is missing — Мой чемодан потерялся
+- I need to get a work permit — Мне нужно получить разрешение на работу.
+- Can you call an interpreter? — Можете позвать переводчика?
+- I am staying with my relatives — Я живу у родственников.
+- How do I get to the city centre? — Как добраться до центра города?
 
 #### A2 · needs — 40
 
@@ -1321,14 +1396,17 @@
 - It was not easy — Это было непросто
 - Where did you go? — Куда ты ходил?
 
-#### A2 · past-continuous — 2
+#### A2 · past-continuous — 5
 
 Дублей нет.
 
 - I was walking in the park — Я гулял в парке
 - They were watching TV — Они смотрели телевизор
+- I was sleeping when you called — Я спал, когда ты позвонил.
+- It was raining all morning — Всё утро шёл дождь.
+- She was cooking dinner at six — В шесть она готовила ужин.
 
-#### A2 · past-simple — 4
+#### A2 · past-simple — 5
 
 Дублей нет.
 
@@ -1336,6 +1414,7 @@
 - She was very tired — Она была очень уставшей.
 - She was very happy — Она была очень счастлива.
 - They visited the museum yesterday — Вчера они посетили музей.
+- I called him yesterday evening — Я звонил ему вчера вечером.
 
 #### A2 · people — 16
 
@@ -1381,19 +1460,25 @@
 - It is going to snow — Собирается снег
 - Will you come? — Ты придёшь?
 
-#### A2 · present-simple — 2
+#### A2 · present-simple — 5
 
 Дублей нет.
 
 - I like to swim — Я люблю плавать.
 - I like to read books — Я люблю читать книги.
+- She works five days a week — Она работает пять дней в неделю.
+- The bus usually comes on time — Автобус обычно приходит вовремя.
+- We never work on Sundays — Мы никогда не работаем по воскресеньям.
 
-#### A2 · questions — 2
+#### A2 · questions — 5
 
 Дублей нет.
 
 - What do you do for fun? — Чем занимаешься для удовольствия?
 - Have you ever been abroad? — Ты когда-нибудь был за границей?
+- Where did you learn English? — Где ты учил английский?
+- How often do you exercise? — Как часто ты занимаешься спортом?
+- Why were you late? — Почему ты опоздал?
 
 #### A2 · restaurant — 40
 
@@ -1440,17 +1525,25 @@
 - Can I have a washer? — Можно мне стиральную машину?
 - Can I have an iron? — Можно мне утюг?
 
-#### A2 · routine — 1
+#### A2 · routine — 5
 
 Дублей нет.
 
 - I usually get up early — Я обычно встаю рано
+- I take a shower after work — После работы я принимаю душ.
+- She walks the dog every morning — Она каждое утро гуляет с собакой.
+- We usually have lunch at one — Обычно мы обедаем в час.
+- He checks his phone before bed — Перед сном он проверяет телефон.
 
-#### A2 · rules — 1
+#### A2 · rules — 5
 
 Дублей нет.
 
 - You must not smoke here — Здесь нельзя курить
+- You can park here — Здесь можно парковаться.
+- You have to wear a seat belt — Нужно пристегнуть ремень.
+- You should not use your phone here — Здесь не стоит пользоваться телефоном.
+- Please turn off the light — Выключите, пожалуйста, свет.
 
 #### A2 · shopping — 132
 
@@ -1601,7 +1694,7 @@
 - What does this mean? — Что это значит?
 - How do you say this in English? — Как это сказать по-английски?
 
-#### A2 · tech — 4
+#### A2 · tech — 5
 
 Дублей нет.
 
@@ -1609,6 +1702,7 @@
 - My phone is dead — Телефон разрядился
 - Can you charge my phone? — Можно зарядить телефон?
 - Can you help me set this up? — Можете помочь это настроить?
+- I need to charge the battery — Мне нужно зарядить батарею.
 
 #### A2 · time — 6
 
@@ -1635,20 +1729,25 @@
 - Which platform does the train leave from? — С какой платформы отправляется поезд?
 - Turn left at the traffic light — Поверните налево на светофоре.
 
-#### A2 · travel — 2
+#### A2 · travel — 5
 
 Дублей нет.
 
 - They have just arrived — Они только что приехали
 - They will arrive at six — Они приедут в шесть
+- We booked a cheap hotel — Мы забронировали недорогой отель.
+- I am packing my suitcase — Я собираю чемодан.
+- The trip takes three days — Поездка занимает три дня.
 
-#### A2 · weather — 3
+#### A2 · weather — 5
 
 Дублей нет.
 
 - It might snow tomorrow — Завтра может быть снег.
 - The weather is getting colder — Погода холодает.
 - It is going to rain — Собирается дождь
+- Take an umbrella with you — Возьми с собой зонт.
+- It was windy yesterday — Вчера было ветрено.
 
 #### A2 · work — 12
 
@@ -1667,28 +1766,39 @@
 - I can work on weekends — Я могу работать по выходным
 - I need a contract — Мне нужен контракт
 
-### B1 — 93
+### B1 — 167
 
 Нет фраз по темам: admin, cafe, care, daily, directions, future, gerund, greeting, health, home, migrant-arrival, navigation, needs, negation, now, passive, past, past-continuous, past-simple, perfect, phrasal-verb, plans, present-simple, reported-speech, routine, rules, shopping, sport, support, tech, to-be, transport.
 
-#### B1 · bank — 1
+#### B1 · bank — 5
 
 Дублей нет.
 
 - I need to fill out this form — Мне нужно заполнить эту форму.
+- I would like to open a savings account — Я хотел бы открыть накопительный счёт.
+- How much is the transfer fee? — Сколько стоит комиссия за перевод?
+- I have forgotten my password — Я забыл пароль.
+- The money has not arrived yet — Деньги ещё не пришли.
 
-#### B1 · basics — 1
+#### B1 · basics — 5
 
 Дублей нет.
 
 - I had no choice — У меня не было выбора
+- It does not matter to me — Мне всё равно.
+- I have never thought about it — Я никогда об этом не думал.
+- You are probably right — Ты, вероятно, прав.
+- Let me think for a moment — Дайте мне минутку подумать.
 
-#### B1 · compare — 2
+#### B1 · compare — 5
 
 Дублей нет.
 
 - This one is cheaper — Этот дешевле
 - She is the best here — Она здесь лучшая
+- My room is smaller than yours — Моя комната меньше твоей.
+- This is the easiest way — Это самый простой способ.
+- He is not as tall as his father — Он не такой высокий, как отец.
 
 #### B1 · conditional — 5
 
@@ -1700,12 +1810,15 @@
 - If you help me I will help you — Если ты поможешь мне я помогу тебе.
 - If it rains we will stay at home — Если пойдет дождь, мы останемся дома
 
-#### B1 · conditions — 2
+#### B1 · conditions — 5
 
 Дублей нет.
 
 - If it rains we will stay — Если пойдёт дождь, останемся
 - If I were you I would ask — На твоём месте я бы спросил
+- If you want we can go together — Если хочешь, можем пойти вместе.
+- I will call you if I am late — Я позвоню, если опоздаю.
+- If I had time I would learn to drive — Будь у меня время, я бы научился водить.
 
 #### B1 · dialog — 6
 
@@ -1718,7 +1831,7 @@
 - I like your products and I want to grow — Мне нравятся ваши продукты, и я хочу расти.
 - Yes What are the working hours? — Да. Какие рабочие часы?
 
-#### B1 · emergency — 4
+#### B1 · emergency — 5
 
 Дублей нет.
 
@@ -1726,12 +1839,17 @@
 - I need an ambulance — Мне нужна скорая помощь.
 - There is a fire — Здесь пожар.
 - I need to see a lawyer — Мне нужно увидеться с юристом.
+- Someone has stolen my bag — У меня украли сумку.
 
-#### B1 · everyday — 1
+#### B1 · everyday — 5
 
 Дублей нет.
 
 - I am here on vacation — Я здесь в отпуске.
+- I usually spend weekends with friends — Обычно я провожу выходные с друзьями.
+- I have run out of milk — У меня закончилось молоко.
+- Could you turn the music down? — Не могли бы вы сделать музыку тише?
+- I am about to leave the house — Я как раз выхожу из дома.
 
 #### B1 · extra — 29
 
@@ -1767,46 +1885,67 @@
 - You should not smoke here — Тебе не следует здесь курить.
 - If I see him I will tell him — Если я его увижу я ему скажу.
 
-#### B1 · family — 1
+#### B1 · family — 5
 
 Дублей нет.
 
 - I get along well with my sister — Я хорошо лажу с сестрой.
+- I was brought up by my grandmother — Меня вырастила бабушка.
+- My son takes after his grandfather — Мой сын похож на дедушку.
+- We are expecting a baby in spring — Весной мы ждём ребёнка.
+- They have been married for ten years — Они женаты уже десять лет.
 
-#### B1 · feelings — 2
+#### B1 · feelings — 5
 
 Дублей нет.
 
 - I could not care less — Мне всё равно.
 - We are afraid of dogs — Мы боимся собак
+- I am worried about my exam — Я переживаю из-за экзамена.
+- I am proud of my children — Я горжусь своими детьми.
+- I was surprised to see him — Я удивился, увидев его.
 
-#### B1 · food — 2
+#### B1 · food — 5
 
 Дублей нет.
 
 - He has never tried it — Он никогда этого не пробовал
 - I prefer tea to coffee — Я предпочитаю чай кофе
+- I have been trying to eat less sugar — Я стараюсь есть меньше сахара.
+- This dish smells wonderful — Это блюдо чудесно пахнет.
+- Would you like to try some of mine? — Хочешь попробовать моё?
 
-#### B1 · help — 1
+#### B1 · help — 5
 
 Дублей нет.
 
 - If you need help call me — Если нужна помощь, звони мне
+- Would you like me to help you? — Хочешь, я помогу?
+- Let me know if anything happens — Дай знать, если что-то случится.
+- I could not have done it without you — Без тебя я бы не справился.
+- Thank you for looking after my dog — Спасибо, что присмотрел за собакой.
 
-#### B1 · hobby — 1
+#### B1 · hobby — 5
 
 Дублей нет.
 
 - I am interested in music — Я интересуюсь музыкой
+- I took up photography last year — В прошлом году я увлёкся фотографией.
+- Gardening helps me to relax — Работа в саду помогает мне отдохнуть.
+- How long have you been painting? — Как давно ты рисуешь?
+- I used to collect old coins — Раньше я собирал старые монеты.
 
-#### B1 · housing — 2
+#### B1 · housing — 5
 
 Дублей нет.
 
 - I want to sign a contract — Хочу подписать договор
 - The air conditioning is broken — Кондиционер сломан.
+- The landlord has not fixed the heating — Хозяин не починил отопление.
+- I am looking for a flat near the metro — Я ищу квартиру рядом с метро.
+- We have to move out next month — Нам надо съехать в следующем месяце.
 
-#### B1 · interview — 4
+#### B1 · interview — 5
 
 Дублей нет.
 
@@ -1814,22 +1953,29 @@
 - Can I take a day off? — Можно мне взять выходной?
 - I am looking for a full-time job — Я ищу работу на полную ставку.
 - I have five years of experience — У меня пять лет опыта.
+- I am good at working in a team — Я хорошо работаю в команде.
 
-#### B1 · modal — 3
+#### B1 · modal — 5
 
 Дублей нет.
 
 - You must wear a helmet — Ты должен носить шлем.
 - You must stop here — Ты должен остановиться здесь.
 - You should drink more water — Тебе следует пить больше воды.
+- You do not have to pay now — Платить сейчас не обязательно.
+- May I leave a bit early? — Можно мне уйти пораньше?
 
-#### B1 · people — 1
+#### B1 · people — 5
 
 Дублей нет.
 
 - We have known each other for years — Мы знаем друг друга годами
+- She is the one who helped me — Это она мне помогла.
+- I have not seen him since school — Я не видел его со школы.
+- They seem to be very friendly — Они, кажется, очень приветливые.
+- He reminds me of my uncle — Он напоминает мне моего дядю.
 
-#### B1 · place — 4
+#### B1 · place — 5
 
 Дублей нет.
 
@@ -1837,6 +1983,7 @@
 - I was born in May — Я родился в мае
 - See you on Monday — Увидимся в понедельник
 - He is on the bus — Он в автобусе
+- The shop is opposite the station — Магазин напротив вокзала.
 
 #### B1 · present-perfect — 7
 
@@ -1850,52 +1997,77 @@
 - I have just finished my homework — Я только что закончил домашнюю работу.
 - I have never seen this film — Я никогда не видел этот фильм
 
-#### B1 · questions — 1
+#### B1 · questions — 5
 
 Дублей нет.
 
 - Would you mind helping me? — Не поможешь мне?
+- What would you do in my place? — Что бы ты сделал на моём месте?
+- How long have you lived here? — Как давно ты здесь живёшь?
+- Do you know where he works? — Ты знаешь, где он работает?
+- Could you tell me what happened? — Расскажи, пожалуйста, что случилось.
 
-#### B1 · restaurant — 1
+#### B1 · restaurant — 5
 
 Дублей нет.
 
 - I have a reservation — У меня есть бронь.
+- Could we have a table by the window? — Можно нам столик у окна?
+- I did not order this dish — Я это блюдо не заказывал.
+- Is service included in the bill? — Обслуживание включено в счёт?
+- What would you recommend today? — Что вы сегодня посоветуете?
 
-#### B1 · science — 1
+#### B1 · science — 5
 
 Дублей нет.
 
 - Water boils at hundred degrees — Вода кипит при ста градусах
+- The Earth moves around the Sun — Земля вращается вокруг Солнца.
+- Plants need light to grow — Растениям для роста нужен свет.
+- Ice melts when it gets warm — Лёд тает, когда теплеет.
+- Sound travels more slowly than light — Звук движется медленнее света.
 
-#### B1 · study — 1
+#### B1 · study — 5
 
 Дублей нет.
 
 - She is good at math — Она хорошо знает математику
+- I have to revise for the test — Мне нужно повторить к тесту.
+- She has passed all her exams — Она сдала все экзамены.
+- I find grammar quite difficult — Грамматика даётся мне довольно трудно.
+- Could you explain this rule again? — Можете ещё раз объяснить это правило?
 
-#### B1 · time — 3
+#### B1 · time — 5
 
 Дублей нет.
 
 - You had better hurry — Тебе лучше поторопиться
 - You do not have to wait — Тебе не обязательно ждать
 - I would go if I had time — Я бы пошёл, если бы было время
+- I will be there by noon — Я буду там к полудню.
+- It takes me an hour to get there — Мне добираться туда час.
 
-#### B1 · travel — 1
+#### B1 · travel — 5
 
 Дублей нет.
 
 - Have you ever been there? — Ты когда-нибудь там был?
+- I have always wanted to visit Japan — Я всегда хотел побывать в Японии.
+- We are going to travel by car — Мы поедем на машине.
+- Could you recommend a place to stay? — Посоветуете, где остановиться?
+- I got back from my holiday yesterday — Вчера я вернулся из отпуска.
 
-#### B1 · weather — 2
+#### B1 · weather — 5
 
 Дублей нет.
 
 - If it rains we stay home — Если пойдёт дождь, останемся дома
 - It depends on the weather — Это зависит от погоды
+- The forecast says it will be sunny — По прогнозу будет солнечно.
+- It has been raining since Monday — Дождь идёт с понедельника.
+- I would rather stay in when it is cold — В холод я лучше останусь дома.
 
-#### B1 · work — 4
+#### B1 · work — 5
 
 Дублей нет.
 
@@ -1903,22 +2075,41 @@
 - My boss asked me to stay late — Начальник попросил задержаться.
 - We need to finish this by Friday — Нам надо закончить к пятнице.
 - The deadline has been moved — Срок передвинули.
+- I am responsible for new drivers — Я отвечаю за новых водителей.
 
-### B2 — 60
+### B2 — 113
 
-Нет фраз по темам: admin, bank, basics, cafe, care, conditions, daily, dialog, directions, emergency, everyday, family, feelings, food, future, greeting, health, help, hobby, home, housing, interview, migrant-arrival, modal, navigation, needs, negation, now, past, past-continuous, past-simple, people, perfect, place, plans, present-perfect, present-simple, questions, restaurant, routine, rules, science, shopping, sport, study, support, tech, time, to-be, transport, travel, weather, work.
+Нет фраз по темам: bank, basics, cafe, care, conditions, daily, dialog, directions, emergency, everyday, family, feelings, food, future, greeting, help, hobby, housing, interview, migrant-arrival, modal, navigation, needs, negation, now, past, past-continuous, past-simple, perfect, place, plans, present-perfect, present-simple, questions, restaurant, routine, rules, science, sport, study, support, tech, time, to-be, transport.
 
-#### B2 · compare — 1
+#### B2 · admin — 5
+
+Дублей нет.
+
+- My application is still being processed — Моё заявление всё ещё рассматривают.
+- I was told to bring the original documents — Мне сказали принести оригиналы документов.
+- The permit must be renewed before it expires — Разрешение нужно продлить до окончания срока.
+- Could you explain what I need to sign? — Объясните, пожалуйста, что мне нужно подписать.
+- As far as I know the office is closed today — Насколько я знаю, офис сегодня закрыт.
+
+#### B2 · compare — 5
 
 Дублей нет.
 
 - It is more important than money — Это важнее денег
+- The sooner we start the better — Чем раньше начнём, тем лучше.
+- It was nowhere near as hard as I expected — Это было совсем не так трудно, как я ждал.
+- The new version is far more convenient — Новая версия намного удобнее.
+- Prices are twice as high as last year — Цены вдвое выше, чем в прошлом году.
 
-#### B2 · conditional — 1
+#### B2 · conditional — 5
 
 Дублей нет.
 
 - I wish I could fly — Жаль что я не умею летать.
+- If I had known I would have helped you — Знай я, я бы тебе помог.
+- If she were here she would understand — Будь она здесь, она бы поняла.
+- I would not do that if I were you — На твоём месте я бы так не делал.
+- Unless we hurry we will be late — Если не поторопимся, опоздаем.
 
 #### B2 · extra — 41
 
@@ -1966,7 +2157,7 @@
 - She is looking forward to meeting you — Она с нетерпением ждет встречи с тобой.
 - I wish I had studied harder — Жаль что я не учился усерднее.
 
-#### B2 · gerund — 4
+#### B2 · gerund — 5
 
 Дублей нет.
 
@@ -1974,6 +2165,27 @@
 - It is worth trying — Это стоит попробовать.
 - I am used to living alone — Я привык жить один.
 - It is worth doing — Это стоит сделать.
+- I avoid driving in heavy traffic — Я избегаю ездить в пробках.
+
+#### B2 · health — 5
+
+Дублей нет.
+
+- I have been feeling dizzy since this morning — С самого утра у меня кружится голова.
+- You had better see a doctor before it gets worse — Лучше сходи к врачу, пока не стало хуже.
+- The medicine is to be taken after meals — Лекарство нужно принимать после еды.
+- If I slept more I would not be so tired — Если бы я больше спал, я бы так не уставал.
+- I am allergic to some kinds of medicine — У меня аллергия на некоторые лекарства.
+
+#### B2 · home — 5
+
+Дублей нет.
+
+- I would rather work from home — Я бы предпочёл работать из дома.
+- We have been renovating the kitchen for a month — Мы уже месяц ремонтируем кухню.
+- The heating should have been fixed yesterday — Отопление должны были починить вчера.
+- If I had more space I would buy a piano — Будь у меня больше места, я купил бы пианино.
+- Do you mind if I open the window? — Вы не против, если я открою окно?
 
 #### B2 · passive — 7
 
@@ -1987,11 +2199,25 @@
 - The bridge was built in 1990 — Мост был построен в 1990 году.
 - The room was cleaned by me — Комната была убрана мной
 
-#### B2 · phrasal-verb — 1
+#### B2 · people — 5
+
+Дублей нет.
+
+- I have known him since we were children — Я знаю его с детства.
+- She is the kind of person who always helps — Она из тех, кто всегда помогает.
+- I could not help laughing at his story — Я не мог не смеяться над его историей.
+- He apologized for keeping us waiting — Он извинился, что заставил нас ждать.
+- We get on well even though we often argue — Мы ладим, хотя часто спорим.
+
+#### B2 · phrasal-verb — 5
 
 Дублей нет.
 
 - I am looking forward to meeting you — Я с нетерпением жду встречи с тобой
+- We had to call off the trip — Нам пришлось отменить поездку.
+- She came across an old photo — Она наткнулась на старое фото.
+- I cannot put up with this noise — Я не могу терпеть этот шум.
+- He turned down the job offer — Он отклонил предложение о работе.
 
 #### B2 · reported-speech — 5
 
@@ -2003,31 +2229,71 @@
 - She said she was busy — Она сказала что занята.
 - She asked me where I lived — Она спросила меня, где я живу
 
+#### B2 · shopping — 5
+
+Дублей нет.
+
+- I would like to return this because it is faulty — Я хочу вернуть это, потому что оно с браком.
+- The longer you wait the higher the price gets — Чем дольше ждёшь, тем выше цена.
+- I should have kept the receipt — Мне стоило сохранить чек.
+- Is there any chance of a discount? — Есть ли возможность получить скидку?
+- This is by far the best deal I have seen — Это самое выгодное предложение, что я видел.
+
+#### B2 · travel — 5
+
+Дублей нет.
+
+- Our flight has been delayed by two hours — Наш рейс задержали на два часа.
+- If we had left earlier we would not have missed the train — Выйди мы раньше, не опоздали бы на поезд.
+- I am looking forward to seeing the sea — Жду не дождусь увидеть море.
+- We are supposed to check in online — Нам нужно зарегистрироваться онлайн.
+- She asked me where I had bought the ticket — Она спросила, где я купил билет.
+
+#### B2 · weather — 5
+
+Дублей нет.
+
+- It looks as if it is going to snow — Похоже, пойдёт снег.
+- We would have gone out if it had not rained — Мы бы вышли, если бы не дождь.
+- The weather is supposed to improve by the weekend — К выходным погода должна наладиться.
+- I can hardly stand this cold wind — Я с трудом переношу этот холодный ветер.
+- By next month the days will have become longer — К следующему месяцу дни станут длиннее.
+
+#### B2 · work — 5
+
+Дублей нет.
+
+- I have been working here since May — Я работаю здесь с мая.
+- The report has to be finished by Friday — Отчёт нужно закончить к пятнице.
+- Could you tell me who is in charge? — Не подскажете, кто здесь главный?
+- I wish I had asked for a raise earlier — Жаль, что я не попросил прибавку раньше.
+- The meeting was postponed until next week — Встречу перенесли на следующую неделю.
+
 ## Слова
 
 Уникальные слова из фраз; слово указано на самом низком уровне, где встречается.
 
-### Pre-A1 — 132 новых
+### Pre-A1 — 181 новых
 
-a, alex, am, an, and, apples, are, at, bag, battery, big, blanket, book, books, bread, brother, busy, cable, camera, can, car, card, cat, cats, chair, charger, city, clock, coat, cold, computers, cup, doctor, dog, doing, far, fast, father, fine, food, for, fridge, friends, from, go, good, green, happy, has, hat, have, he, help, here, home, how, hungry, i, ikrom, iron, is, it, jacket, kettle, key, keyboard, lamp, laptop, late, like, likes, me, meet, milk, mirror, much, my, name, need, nice, not, one, oven, passport, pen, phone, pillow, please, printer, reads, ready, right, router, runs, russia, scarf, screen, see, she, shirt, sisters, sleep, sleeping, soap, student, sure, swim, table, tablet, thank, the, they, thirsty, this, ticket, tired, to, two, umbrella, very, wallet, want, washer, watch, water, we, what, where, with, work, you, your
+a, alex, am, an, and, apples, are, at, bag, battery, better, big, blanket, book, books, bread, brother, bus, busy, by, cable, call, camera, can, car, card, cat, cats, chair, charger, city, clock, close, coat, cold, computers, count, cup, day, do, doctor, dog, doing, door, drink, english, exit, far, fast, father, feel, fine, food, football, for, fridge, friend, friends, from, go, good, green, happy, has, hat, have, he, healthy, help, here, home, hot, how, hungry, i, ikrom, iron, is, it, jacket, job, kettle, key, keyboard, know, lamp, laptop, late, let, letter, like, likes, live, man, me, meet, milk, mirror, morning, much, my, name, need, neighbours, nice, night, not, one, open, oven, passport, pen, phone, pillow, play, please, printer, reads, ready, right, room, router, run, runs, russia, scarf, school, screen, see, she, shirt, shop, sick, sisters, sleep, sleeping, snow, soap, speak, stop, student, sun, sure, swim, swims, table, tablet, taxi, tea, thank, the, they, thirsty, this, ticket, tired, to, together, too, train, two, umbrella, us, uzbekistan, very, wallet, want, warm, washer, watch, water, we, well, what, where, who, with, work, works, you, your
 
-### A1 — 182 новых
+### A1 — 202 новых
 
-agree, ahead, all, allergic, ask, atm, bank, bed, bill, break, breakfast, broken, brothers, bus, buy, by, cannot, cash, center, clean, coffee, color, come, control, cook, corner, cost, dance, day, dead, discount, do, does, don't, drive, eat, eight, eleven, english, enjoy, evening, every, excuse, family, feel, fever, fi, finish, football, forgot, free, get, goes, guitar, gym, headache, her, hospital, house, idea, in, job, just, know, larger, learning, left, let, line, little, live, looking, lost, lot, love, loves, machine, map, mean, meat, medium, menu, metro, might, money, more, must, nearby, nearest, needs, next, nights, no, now, nuts, okay, on, open, outside, park, password, pay, pharmacy, play, plays, problem, rain, raining, rains, read, reading, rent, reservation, rest, restroom, room, run, sandwich, school, seat, send, seven, should, sim, since, sing, sink, sit, six, size, slowly, small, smoke, some, song, sorry, speak, spicy, started, station, stop, straight, study, subway, sundays, sunny, supermarket, take, talk, taxi, tea, tennis, there, time, today, tomorrow, too, train, turn, tv, understand, up, us, use, usually, waiting, walk, wants, was, washing, were, when, which, wi, will, window, working, works, would, write, yes, yesterday
+again, agree, ahead, all, allergic, ask, atm, bags, bank, bed, believe, bill, birthday, boss, break, breakfast, broken, brothers, buy, cannot, care, cash, center, class, clean, closed, coffee, color, come, computer, control, cook, corner, cost, dance, daughter, dead, discount, document, does, don't, draw, drive, eat, eight, eleven, enjoy, evening, every, excuse, family, fever, fi, finish, forgot, free, games, get, glad, glass, goes, guitar, gym, headache, hello, her, hospital, house, hurts, idea, in, just, kind, larger, learning, left, lesson, line, little, looking, lost, lot, love, loves, machine, map, mean, meat, medium, meeting, menu, metro, might, money, more, mother, music, must, nearby, nearest, needs, new, next, nights, no, now, nuts, of, office, okay, old, on, outside, over, park, password, pay, pharmacy, pictures, plays, problem, rain, raining, rains, read, reading, rent, reservation, rest, restroom, sad, sandwich, say, seat, send, seven, should, show, sign, sim, since, sing, sink, sit, six, size, slowly, small, smoke, some, son, song, sorry, spicy, stamp, start, started, station, stay, straight, study, subway, sundays, sunny, supermarket, take, talk, tennis, there, time, today, tomorrow, tooth, try, turn, tv, understand, up, use, usually, visa, wait, waiting, walk, wants, was, washing, were, when, which, wi, will, window, word, working, worry, would, write, year, yes, yesterday, yourself
 
-### A2 — 170 новых
+### A2 — 206 новых
 
-about, abroad, account, airport, already, always, argue, arrive, arrived, ate, back, be, beach, been, best, bigger, bought, call, called, calls, cards, change, charge, check, checkout, cinema, colder, comes, coming, contract, cooking, could, currency, decided, deposit, did, dinner, dress, drink, each, early, easy, eaten, email, ever, exam, exchange, expensive, faster, file, film, finished, fitting, forget, friend, fun, gate, getting, going, grandmother, great, head, him, hours, hurts, included, item, joking, keep, keys, kids, known, last, later, leave, letter, light, listening, lived, long, lunch, made, many, married, may, meeting, mine, missing, move, movie, museum, never, new, night, nine, of, often, online, opens, option, other, our, parents, people, pizza, platform, playing, proud, receipt, refund, repeat, return, safe, salad, saw, say, seen, set, shop, show, sister, slower, smaller, smiling, snow, sometimes, soon, soup, speaking, start, suitcase, summer, taller, than, thanks, that, them, then, tonight, took, traffic, transfer, travel, tried, try, under, utilities, village, visit, visited, wait, walking, watched, watching, weather, week, weekend, weekends, well, went, why, wifi, win, worked, worried, worry, worse, wrote, years, yet
+about, abroad, account, address, after, airport, already, always, argue, arrive, arrived, ate, back, be, beach, been, before, belt, best, bigger, birds, booked, bought, called, calls, cards, carry, centre, change, charge, cheap, check, checkout, checks, cinema, cleaning, colder, comes, coming, contract, cooking, could, currency, days, decided, deposit, did, dinner, documents, dress, each, early, easy, eaten, email, ever, exam, exchange, exercise, expensive, explain, faster, file, film, finished, fishing, fitting, five, forget, fun, gate, getting, going, grandmother, great, had, hand, head, high, him, his, hotel, hours, included, interpreter, item, joking, keep, keys, kids, kitchen, known, last, later, learn, leave, light, listening, lived, long, look, lunch, made, many, married, may, medicine, mine, minutes, missing, monday, move, movie, museum, never, news, nine, off, often, older, online, opens, option, other, our, packing, parents, people, permit, photos, pizza, platform, playing, proud, put, quickly, rate, receipt, refund, register, relatives, repeat, return, safe, salad, salary, saw, second, seen, set, shower, sister, slower, smaller, smiling, sometimes, soon, soup, speaking, staying, street, suitcase, summer, takes, taller, tasty, than, thanks, that, them, then, things, three, tonight, took, traffic, transfer, travel, tried, trip, twice, under, utilities, village, visit, visited, walking, walks, watched, watching, wear, weather, week, weekend, weekends, went, why, wifi, win, windy, worked, worried, worse, wrote, years, yet
 
-### B1 — 81 новых
+### B1 — 153 новых
 
-2010, afraid, ain't, air, along, alright, ambulance, answer, asked, beautiful, better, boils, born, boss, care, cheaper, choice, conditioning, deadline, degrees, depends, dogs, experience, fill, fire, five, form, friday, full, girl, gonna, grow, had, hard, haven't, heat, helmet, helping, homework, hour, hundred, hurry, ice, if, interested, interview, japan, lawyer, less, local, london, march, math, melts, mind, monday, most, moved, music, off, out, paris, party, pass, police, prefer, products, said, sales, seatbelt, sign, so, sounds, stay, sugar, tell, touch, twice, used, vacation, wear
+2010, afraid, ain't, air, along, alright, ambulance, answer, anything, around, as, asked, baby, beautiful, bit, boils, born, brought, cheaper, children, choice, coins, collect, conditioning, deadline, degrees, depends, difficult, dish, dogs, done, down, drivers, earth, easiest, exams, expecting, experience, fee, fill, find, fire, fixed, flat, forecast, forgotten, form, friday, friendly, full, gardening, gets, girl, gonna, got, grammar, grandfather, grow, happened, happens, hard, haven't, heat, heating, helmet, helped, helping, helps, holiday, homework, hour, hundred, hurry, ice, if, interested, interview, japan, landlord, lawyer, less, local, london, march, math, matter, melts, mind, moment, month, most, moved, moves, near, noon, opposite, order, out, painting, paris, party, pass, passed, photography, place, plants, police, prefer, probably, products, quite, rather, recommend, relax, reminds, responsible, revise, rule, said, sales, savings, says, seatbelt, seem, service, smells, so, someone, sound, sounds, spend, spring, stolen, sugar, surprised, tall, team, tell, ten, test, think, thought, touch, travels, trying, uncle, used, vacation, wanted, way, without, wonderful, yours
 
-### B2 — 69 новых
+### B2 — 115 новых
 
-1990, again, alone, announced, anymore, anyone, as, attended, author, before, being, bridge, building, built, cake, can't, cleaned, crying, destroyed, dictionary, documents, done, earlier, easily, famous, figure, fly, forgotten, forward, harder, hearing, important, learn, living, look, maid, missed, morning, noise, over, painted, passed, piece, player, put, rather, really, repaired, report, results, seeing, sent, shifts, signed, sold, solved, spanish, spilled, studied, suggested, team, told, trying, waking, wish, word, worth, wouldn't, written
+1990, across, alone, announced, any, anymore, anyone, apologized, application, attended, author, avoid, because, become, being, bridge, bring, building, built, cake, came, can't, chance, cleaned, convenient, crying, deal, delayed, destroyed, dictionary, dizzy, driving, earlier, easily, even, expected, expires, famous, faulty, feeling, figure, flight, fly, forward, gone, harder, hardly, hearing, heavy, higher, important, improve, keeping, kept, kinds, laughing, living, longer, looks, maid, meals, missed, noise, nowhere, offer, original, painted, person, photo, piano, piece, player, postponed, price, prices, processed, rained, raise, really, renewed, renovating, repaired, report, results, sea, seeing, sent, shifts, signed, slept, sold, solved, sooner, space, spanish, spilled, stand, still, story, studied, suggested, supposed, taken, though, told, turned, unless, until, version, waking, wind, wish, worth, wouldn't, written
 
-Всего уникальных слов: 634.
+Всего уникальных слов: 857.
 
 ### Стартовый словарь — 6
 
@@ -2301,14 +2567,14 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 
 ### Шпаргалки — 27
 
-#### Отрицание — 4
+#### Отрицание: NOT — красный стоп-кран перед словом, NO — пустая полка перед вещью — 4
 
 - not ready — не готов
 - not today — не сегодня
 - no energy — нет сил
 - no chance — нет шансов
 
-#### Инфинитив — 4
+#### Инфинитив: TO — руль, он направляет действие. После can, must, will руль не нужен — они рулят сами — 4
 
 - Jump! — Прыгай!
 - I want to jump — хочу прыгать
@@ -2328,14 +2594,14 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - any ticket — любой билет
 - any questions? — есть вопросы?
 
-#### Печать -s — 4
+#### Печать -s: про одного «он / она / оно» глагол получает печать -s — 4
 
 - he runs — он бежит
 - she reads — она читает
 - the cat sleeps — кот спит
 - you sleep — вы спите
 
-#### Why not + глагол — 3
+#### Why not + глагол: после why слово TO не нужно — 3
 
 - Why not sleep? — Почему бы не поспать?
 - Why not go? — Почему бы не пойти?
@@ -2348,13 +2614,13 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - looks tired — выглядит усталым
 - seems strange — кажется странным
 
-#### don't и doesn't — 3
+#### don't и doesn't: «он» всегда просит doesn't — 3
 
 - he doesn't love — он не любит
 - I don't know — я не знаю
 - she doesn't sleep — она не спит
 
-#### Слова-уточнения — 5
+#### Слова-уточнения: about, exactly, else, which, whose — 5
 
 - about five — примерно в пять
 - exactly so — именно так
@@ -2362,7 +2628,7 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - which one? — который из них?
 - whose scarf is it? — чей это шарф?
 
-#### Местоимения — 5
+#### Местоимения: до глагола — «кто делает» (I, we, he, she, they), после глагола — приёмник «кто принимает» (me, us, him, her, them) — 5
 
 - call me — позови меня
 - wait for us — жди нас
@@ -2370,7 +2636,7 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - give him — дай ему
 - tell them — скажи им
 
-#### Артикли — кинокамера — 5
+#### Артикли — кинокамера: первый кадр a / an (новый), второй кадр the (знакомый). С номером артикль не нужен — номер уже всё указал — 5
 
 - a fox — в кадре лис
 - the fox — лис снова
@@ -2378,7 +2644,7 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - the sun — единственное солнце
 - lesson seven — урок семь
 
-#### To be — клей — 5
+#### To be — клей: am / is / are склеивают «кто» и «какой / где». В русском клей не нужен, в английском без него фраза рассыпается — 5
 
 - I am glad — я рад
 - it is cool — это круто
@@ -2392,7 +2658,7 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - sounds like you know — звучит так, будто ты знаешь
 - smells like rain — пахнет дождём
 
-#### Прошедшее время — 5
+#### Прошедшее время: обычные глаголы отращивают лисий хвост -ed — 5
 
 - loved — любил
 - worked — работал
@@ -2409,13 +2675,13 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - then — тогда
 - so — поэтому
 
-#### Восклицания — 3
+#### Восклицания: How + прилагательное, What a + существительное — 3
 
 - How silly! — Как глупо!
 - What a cute dog! — Какой милый пёс!
 - How old are you? — Сколько тебе лет?
 
-#### Неправильные глаголы — 5
+#### Неправильные глаголы: три семьи — меняют шубу, отращивают хвост -t / -d, близнецы (не меняются) — 5
 
 - go – went — шуба: идти
 - take – took — шуба: брать
@@ -2423,7 +2689,7 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - tell – told — хвост: говорить
 - hit – hit — близнецы: ударить
 
-#### Принадлежность — 5
+#### Принадлежность: 's — бирка на вещи (чья она), of — этикетка состава (чего это) — 5
 
 - dad's phone — папин телефон
 - Lena's bag — сумка Лены
@@ -2431,52 +2697,52 @@ about, abroad, account, airport, already, always, argue, arrive, arrived, ate, b
 - the taste of coffee — вкус кофе
 - your, our, their — твой, наш, их
 
-#### Усиление «правда» — 3
+#### Усиление «правда»: do, does, did — 3
 
 - I do know — я правда знаю
 - he does know — он правда знает
 - he did know — он правда знал
 
-#### this/these — 4
+#### this/these: близко, that/those: далеко — 4
 
 - this — этот, рядом
 - these — эти
 - that — тот, вдали
 - those — те
 
-#### Сравнения — 4
+#### Сравнения: коротким — ER, длинным — MORE — 4
 
 - colder — холоднее
 - more beautiful — красивее
 - better — лучше
 - worse — хуже
 
-#### Будущее — 3
+#### Будущее: will — и глагол без TO — 3
 
 - I'll run — я побегу
 - he won't come — он не придёт
 - will you call? — ты позвонишь?
 
-#### Схема вопросов — 4
+#### Схема вопросов: DID, DO, DOES, WILL берут «двойную работу» на себя — 4
 
 - Did you sleep? — Ты спал?
 - Do you like coffee? — Любишь кофе?
 - Does she know? — Она знает?
 - Will you come? — Ты придёшь?
 
-#### Время суток — 3
+#### Время суток: AM — ночь и утро, PM — день и вечер — 3
 
 - at two AM — в два часа ночи
 - at four PM — в четыре дня
 - by nine — к девяти
 
-#### Present Continuous — 3
+#### Present Continuous: be — камера включена, -ing — запись идёт (та же кинокамера, что в артиклях) — 3
 
 - I am flying — я лечу прямо сейчас
 - he is not running — он сейчас не бежит
 - what are you doing? — что ты делаешь?
 
-#### Get + прилагательное — диммер — 3
+#### Get + прилагательное — диммер: get плавно крутит ручку от одного состояния к другому — 3
 
 - they get rich — они богатеют
 - he gets smart — он умнеет

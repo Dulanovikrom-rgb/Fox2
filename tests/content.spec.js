@@ -14,8 +14,11 @@ test('контент: уникальные id и тексты; у каждого
         const set={};FoxProgress.IMAP[k].forEach(function(x){set[x]=1});
         if(!PHRASES.some(function(p){return !p.dlg&&p.lvl===l&&set[p.topic]}))empty.push(k+'/'+l)});
     });
-    return {dup:dup,empty:empty};
+    const cells={};
+    PHRASES.forEach(function(p){if(!p.dlg)cells[p.topic+'/'+p.lvl]=(cells[p.topic+'/'+p.lvl]||0)+1});
+    return {dup:dup,empty:empty,small:Object.keys(cells).filter(function(k){return cells[k]<5})};
   });
   expect(r.dup).toEqual([]);
   expect(r.empty).toEqual([]);
+  expect(r.small).toEqual([]);
 });
