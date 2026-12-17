@@ -12,7 +12,7 @@ test('Этап 7: реплики диалогов и ответы лиса ид�
   const errors=await openApp(page);
   await loadPacks(page);
   const r=await page.evaluate(function(){
-    var en='I am from Russia. And you?';
+    var en='I am from a big city. And you?';
     var i=FoxProgress.textIdx(en);
     var isDlg=i>=0&&!!PHRASES[i].dlg;
     FoxProgress.missText(en);

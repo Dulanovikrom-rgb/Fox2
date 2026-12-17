@@ -23,7 +23,7 @@ const FoxTalk=(()=>{
  };
  /* Образцы ответов: идут в «Слабые места» (как фразы) и связывают разговор со спринтом. */
  const OLD_ANS={
-  meet:[['My name is Ikrom.','Меня зовут Икром.'],['I am from Russia.','Я из России.'],['I work with computers.','Я работаю с компьютерами.'],['Yes, I like English.','Да, мне нравится английский.']],
+  meet:[['My name is Ikrom.','Меня зовут Икром.'],['I am from a small town.','Я из маленького города.'],['I work with computers.','Я работаю с компьютерами.'],['Yes, I like English.','Да, мне нравится английский.']],
   work:[['Yes, I am ready.','Да, я готов.'],['Yes, I can send it now.','Да, могу отправить сейчас.'],['I will finish today.','Я закончу сегодня.'],['Good idea. Let us take a break.','Хорошая идея. Давай сделаем перерыв.']],
   taxi:[['I want to go to the center.','Я хочу поехать в центр.'],['How much is it?','Сколько это стоит?'],['Yes, please.','Да, пожалуйста.'],['Please stop here.','Остановите здесь, пожалуйста.']]
  };

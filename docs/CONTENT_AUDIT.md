@@ -218,7 +218,7 @@
 Дублей нет.
 
 - Nice to meet you I am Ikrom — Приятно познакомиться. Я Икром.
-- I am from Russia And you? — Я из России. А ты?
+- I am from a big city And you? — Я из большого города. А ты?
 - I work with computers — Я работаю с компьютерами.
 
 #### Pre-A1 · everyday — 80
@@ -635,7 +635,7 @@
 - Do you speak English? — Вы говорите по-английски?
 - Please speak slowly — Пожалуйста говорите помедленнее.
 - How much does this cost? — Сколько это стоит?
-- I am from Russia — Я из России.
+- I am from a small town — Я из маленького города.
 - I need help — Мне нужна помощь.
 
 #### A1 · extra — 16
@@ -2313,7 +2313,7 @@ about, abroad, account, address, after, airport, already, always, argue, arrive,
 - new: Hi! I am Alex. What is your name? — Привет! Я Алекс. Как тебя зовут?
 - you: Nice to meet you. I am Ikrom. — Приятно познакомиться. Я Икром.
 - new: Where are you from? — Откуда ты?
-- you: I am from Russia. And you? — Я из России. А ты?
+- you: I am from a big city. And you? — Я из большого города. А ты?
 - new: I am from Canada. What do you do? — Я из Канады. Чем занимаешься?
 - you: I work with computers. — Я работаю с компьютерами.
 
@@ -2437,7 +2437,7 @@ about, abroad, account, address, after, airport, already, always, argue, arrive,
 ### Разговор с лисом: образцы ответов — 28
 
 - My name is Ikrom. — Меня зовут Икром.
-- I am from Russia. — Я из России.
+- I am from a small town. — Я из маленького города.
 - I work with computers. — Я работаю с компьютерами.
 - Yes, I like English. — Да, мне нравится английский.
 - Yes, I am ready. — Да, я готов.
