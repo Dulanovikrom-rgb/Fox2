@@ -216,7 +216,7 @@ const FoxDialog=(()=>{
   el('dgagain').onclick=function(){open(cur.id)};
   el('dgout').onclick=close;
   if(window.FoxPlan)FoxPlan.talk(120);
-  S.today=(S.today||0)+score*2;S.days=S.days||{};S.days[today()]=S.today;save();
+  S.today=(S.today||0)+score*2;S.days=S.days||{};S.days[today()]=S.today;touchDay();save();
   if(score>=mineCount&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',score*2);
  }

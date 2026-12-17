@@ -110,13 +110,11 @@ const FoxTrain=(()=>{
   head(t('tr_'+mode),'');
   el('tnb').innerHTML='<div class="em">'+ic('trophy','em-ic')+'</div>'+(mode==='memory'&&score>=total?'<h2 style="margin:0 0 4px">'+t('memwin')+'</h2>':'')+'<h2>'+score+' / '+total+'</h2>'
    +'<button class="btn big" id="tnagain" type="button">'+t('aretry')+'</button>'
-   +(FoxProgress.weakList().length?'<button class="btn g" id="tnweak" type="button">'+t('weakgo')+' ('+FoxProgress.weakList().length+')</button>':'')
    +'<button class="btn g" id="tnout" type="button">'+t('exit')+'</button>';
-  if(el('tnweak'))el('tnweak').onclick=function(){close();FoxSprint.open('weak')};
   el('tnagain').onclick=function(){start(mode)};
   el('tnout').onclick=close;
   if(window.FoxPlan)FoxPlan.add(90);
-  S.today=(S.today||0)+score*2;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
+  S.today=(S.today||0)+score*2;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;touchDay();save();
   if(window.FoxRetention)FoxRetention.check();
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
  }

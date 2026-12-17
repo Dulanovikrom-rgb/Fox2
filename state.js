@@ -10,6 +10,8 @@ const DB={db:null,
  set(k,v){try{this.db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}};
 const save=()=>DB.set('S',S);
 /* B07: local date, not UTC. */
+/* День с ответом засчитывается в стрик, даже если занятие не доведено до конца. */
+function touchDay(){if(typeof S!=='undefined'){S.active=S.active||{};S.active[today()]=1}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function hist(v){S.hist=(S.hist||[]).concat(v?1:0).slice(-10)}
 const FoxState={

@@ -3,7 +3,8 @@
 const FoxRetention=(()=>{
  function goal(){return S.goal||60}
  function streak(){
-  var d=S.days||{},n=0,t=new Date();
+  var d=Object.assign({},S.active);Object.keys(S.days||{}).forEach(function(k){if(S.days[k])d[k]=1});
+  var n=0,t=new Date();
   if(!d[today()])t.setDate(t.getDate()-1);
   for(var i=0;i<400;i++){
    var k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');

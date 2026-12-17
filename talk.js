@@ -4,7 +4,7 @@ const FoxTalk=(()=>{
  const SC={
   meet:{name:'Знакомство',em:'🤝',steps:[
    {q:'Hello! What is your name?',ru:'Привет! Как тебя зовут?',want:['my','name','is'],alt:['i','am'],tip:'Скажи: My name is ... или I am ...'},
-   {q:'Nice to meet you. Where are you from?',ru:'Приятно познакомиться. Откуда ты?',want:['i','am','from'],alt:['from'],tip:'Скажи: I am from Russia.'},
+   {q:'Nice to meet you. Where are you from?',ru:'Приятно познакомиться. Откуда ты?',want:['i','am','from'],alt:['from'],tip:'Скажи: I am from…',need:'from',frame:'I am from…',noWeak:1},
    {q:'What do you do?',ru:'Чем занимаешься?',want:['i','work','am'],alt:['work','student','engineer','teacher'],tip:'Скажи: I work ... или I am a student.'},
    {q:'Do you like English?',ru:'Тебе нравится английский?',want:['yes','i','like'],alt:['like','love','yes'],tip:'Скажи: Yes, I like English.'}
   ]},
@@ -140,6 +140,7 @@ const FoxTalk=(()=>{
    +'<button class="btn g" id="tkr" type="button">'+t('repeatq')+'</button>'
    +'<button class="btn big abtn" id="tkm" type="button">'+t('answer')+'</button>'
    +'<button class="sgt-s" id="tka" type="button">'+t('showans')+'</button>';
+  el('tkb').classList.remove('fb');
   el('tkr').onclick=function(){say(st.q,'en-US')};
   el('tkm').onclick=listen;
   el('tka').onclick=function(){hint(st)};
@@ -229,6 +230,8 @@ const FoxTalk=(()=>{
  }
 
  function match(got,st){
+  /* вопрос про себя: нужно ключевое слово, а повтор вопроса или приветствия не засчитывается */
+  if(st.need&&(got.indexOf(st.need)<0||got[0]==='where'))return false;
   var pool=st.want.concat(st.alt||[]);
   var hit=0;
   for(var i=0;i<pool.length;i++){
@@ -239,7 +242,7 @@ const FoxTalk=(()=>{
 
  function pass(){
   done++;
-  var cs=SC[key].steps[idx];if(cs.ans&&window.FoxProgress&&tries===0)FoxProgress.goodText(cs.ans[0]);
+  var cs=SC[key].steps[idx];if(cs.ans&&!cs.noWeak&&window.FoxProgress&&tries===0)FoxProgress.goodText(cs.ans[0]);
   tries=0;
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.ok);
   var praise=['Good!','Nice.','Well done.','Exactly.'][idx%4];
@@ -259,7 +262,7 @@ const FoxTalk=(()=>{
 
  function fix(got,st,text){
   tries++;
-  if(tries===1&&st.ans&&window.FoxProgress)FoxProgress.missText(st.ans[0]);
+  if(tries===1&&st.ans&&!st.noWeak&&window.FoxProgress)FoxProgress.missText(st.ans[0]);
   if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.no);
   var missing=[];
   for(var i=0;i<st.want.length;i++){
@@ -267,8 +270,9 @@ const FoxTalk=(()=>{
   }
   var one=missing.length?missing[0]:null;
   var msg;
-  if(!one){msg=t('almost')}
-  else if(one==='i'){msg=t('fixi')}
+  var frame=st.frame||(st.ans&&st.ans[0])||'';
+  if(st.need||one==='i'){msg=t(/^I\b/.test(frame)?'fixi':'fixsay').replace('{a}',frame)}
+  else if(!one){msg=t('almost')}
   else if(one==='am'||one==='is'||one==='are'){msg=t('fixbe').replace('{w}',one)}
   else if(one==='to'){msg=t('fixto')}
   else if(one==='the'||one==='a'){msg=t('fixart').replace('{w}',one)}
@@ -279,13 +283,15 @@ const FoxTalk=(()=>{
   var tip=tries>=2?'<div class="ins">'+esc(tipTr(st))+'</div>':'';
   if(h){
    h.innerHTML+=tip;
-   FoxAudio.choice(h,'',function(){stopListen();h.innerHTML=tip},function(){
+   /* пока идёт разбор ошибки — только подсказка, «Повторить» и «Дальше» */
+   el('tkb').classList.add('fb');
+   FoxAudio.choice(h,'',function(){stopListen();h.innerHTML=tip;el('tkb').classList.remove('fb')},function(){
     stopListen();tries=0;idx++;
     if(idx>=SC[key].steps.length){finish();return}
     ask();
    });
   }
-  if(window.FoxChar&&FoxChar.speak)FoxChar.speak(msg);
+  if(window.FoxChar&&FoxChar.speak)FoxChar.speak(msg.replace(/\s*\([^)]*\)|[“”…]/g,''));
  }
 
  function finish(){
@@ -296,13 +302,11 @@ const FoxTalk=(()=>{
   el('tkb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('trophy','em-ic'):'')+'</div><h2>'+done+' / '+total+'</h2>'
    +'<div class="note">'+t('talkdone')+'</div>'
    +'<button class="btn big" id="tkagain" type="button">'+t('aretry')+'</button>'
-   +(window.FoxProgress&&FoxProgress.weakList().length?'<button class="btn g" id="tkweak" type="button">'+t('talkweak')+' ('+FoxProgress.weakList().length+')</button>':'')
    +'<button class="btn g" id="tkmenu" type="button">'+t('othertheme')+'</button>';
   el('tkagain').onclick=function(){start(key)};
   el('tkmenu').onclick=menu;
-  if(el('tkweak'))el('tkweak').onclick=function(){close();if(window.FoxSprint)FoxSprint.open('weak')};
   if(window.FoxPlan)FoxPlan.talk(120);
-  S.today=(S.today||0)+done*3;S.talkDone=(S.talkDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
+  S.today=(S.today||0)+done*3;S.talkDone=(S.talkDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;touchDay();save();
   if(window.FoxRetention)FoxRetention.check();
   if(done>=total&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',done*3);

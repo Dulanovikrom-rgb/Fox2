@@ -125,7 +125,7 @@ const FoxProgress=(()=>{
   if(dueAll.length)return shown({i:dueAll[0],k:'due'});
   return null;
  }
- function stat(i,right,isNew){if(window.FoxStats&&PHRASES[i])FoxStats.add(PHRASES[i].lvl,right,isNew)}
+ function stat(i,right,isNew){if(typeof touchDay==='function')touchDay();if(window.FoxStats&&PHRASES[i])FoxStats.add(PHRASES[i].lvl,right,isNew)}
  function ok(i,k,h){
   const n=now(),e=get(i);
   stat(i,!h,k==='new'&&!h&&!S.learned[i]);

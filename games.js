@@ -221,7 +221,7 @@ const FoxGames=(()=>{
   el('tex2').onclick=close;
   if(score>=total&&window.FoxAudio)FoxAudio.confetti();
   if(window.FoxPlan)FoxPlan.add(90);
-  S.today=(S.today||0)+score*3;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;save();
+  S.today=(S.today||0)+score*3;S.trDone=(S.trDone||0)+1;S.days=S.days||{};S.days[today()]=S.today;touchDay();save();
   if(window.FoxRetention)FoxRetention.check();
  }
 

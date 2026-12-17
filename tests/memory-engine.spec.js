@@ -28,15 +28,15 @@ test('при трёх слабых новые фразы не выдаются',
   expect(kinds).not.toContain('new');
 });
 
-test('после ошибки крестик предлагает мини-раунд, в профиле есть список',async({page})=>{
+test('крестик закрывает спринт сразу; повтор слабых — в плане и в профиле',async({page})=>{
   await openApp(page);
   await page.evaluate(function(){S.amode='w';FoxSprint.open()});
   await page.locator('#pk .pill').first().click();
   await page.click('#ck');
   await page.click('#spx');
-  await page.click('#wkgo');
-  await expect(page.locator('#pk .pill').first()).toBeVisible();
-  await page.click('#spx');
+  await expect(page.locator('#sp')).not.toHaveClass(/\bon\b/);
+  await expect(page.locator('#plrep')).toHaveCount(1);
+  await expect(page.locator('#hrep,#wkgo')).toHaveCount(0);
   await expect(page.locator('#sp')).not.toHaveClass(/\bon\b/);
   await page.click('nav#nav button:nth-child(5)');
   await expect(page.locator('#weakbox #wkrep')).toBeVisible();

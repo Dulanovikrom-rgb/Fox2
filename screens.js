@@ -51,7 +51,6 @@ const FoxScreens=(()=>{
  }
  function setNav(k){tab=k;lvOpen=null;dlgOpen=false;render()}
  function home(){
-  var due=(window.FoxProgress)?FoxProgress.dueWords():0;
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   return head('FoxSpeak','<select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select>')
    +'<div class="stage">'
@@ -66,7 +65,6 @@ const FoxScreens=(()=>{
    +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+((N[S.lang]||N.ru)[3])+'</button>'
    +'<button class="btn g" id="talkopen" type="button">'+ui('chat')+t('talkgo')+'</button>'
    +(window.FoxStories?'<button class="btn g" id="feedopen" type="button">'+ui('book')+t('feedgo')+'</button>':'')
-   +(due?'<button class="btn g sand" id="hrep" type="button">'+ui('rep')+ruN(t('rep').replace('{n}',due))+'</button>':'')
    +'</div></div>';
  }
  function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}
@@ -263,7 +261,6 @@ const FoxScreens=(()=>{
   var wk=el('wkrep');if(wk)wk.onclick=function(){if(window.FoxSprint)FoxSprint.open('weak')};
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render();if(window.FoxAudio)FoxAudio.greetLang()};
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
-  var rep=el('hrep');if(rep)rep.onclick=function(){if(window.FoxSprint)FoxSprint.open(window.FoxProgress&&FoxProgress.weakList().length?'weak':undefined)};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
   var fo=el('feedopen');if(fo)fo.onclick=function(){FoxStories.open()};
   if(window.FoxPlan)FoxPlan.bind();

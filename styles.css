@@ -372,3 +372,12 @@ nav button.on span{color:#B5430E}
 .plan .pill{padding:6px 12px;font-size:13px}
 .plsteps{list-style:none;margin:0;padding:0;flex-direction:column;gap:2px;font-size:13px;color:var(--mut)}
 .plst.done{color:var(--tx)}
+/* Главная: реплика лиса стоит в потоке и не ложится на подзаголовок и стрик. */
+.scn .fxbubble{position:relative;left:auto;bottom:auto;max-width:54%;margin:0}
+.scn .fxbubble:not(.on){visibility:hidden}
+.plrep{background:none;border:0;padding:6px 0;min-height:32px;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--or);text-align:left}
+/* Низкий экран: всё помещается без прокрутки под шапку. */
+@media(max-height:780px) and (max-width:600px){.stage{gap:8px;padding-bottom:8px}.stage .scn{min-height:190px;gap:4px}.stage .hero{padding-top:4px}.hero b{font-size:18px}.hero p{margin-top:6px;font-size:13px}.plan{padding:10px 12px}.hbar{gap:8px}.hbar .btn{padding:11px 12px;font-size:16px}}
+/* Разговор: при разборе ошибки лишние кнопки скрыты. */
+#tkb.fb>:not(.em):not(h2):not(.note):not(#tkh){display:none}
+@media(max-height:700px) and (max-width:600px){.stage .hero p{display:none}.hbar{gap:6px}.hbar .btn{padding:8px 12px;font-size:15px}.plan{padding:8px 12px}.plan .plrep{padding:2px 0}}
