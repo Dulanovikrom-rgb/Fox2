@@ -3,6 +3,7 @@
 const BASE='foxspeak-';
 let CACHE=BASE+'v4';
 const SHELL=[
+ 'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2','fonts/plus-jakarta-sans-latin.woff2',
  '.','index.html','styles.css','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png',
  'i18n.js','content.js','cheats.js','guide.js','data-extra.js','phrases-life.js','phrases-work.js','phrases.js','packs.js','state.js','audio.js','music.js','progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','record.js','retention.js','screens.js','extras.js','stats.js','onboarding.js','privacy.html','terms.html','fox.js','icons.js','scenes.js','fox2d.js','notify.js','pwa.js','boot.js',
  'phrases-be.js','phrases-present.js','phrases-modal.js','phrases-past.js','phrases-future.js','phrases-other.js','phrases-extra.js','phrases-b1.js','phrases-b2.js','phrases-table.js','phrases-old.js',
@@ -39,20 +40,10 @@ self.addEventListener('install',e=>{
  e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>precache(c,SHELL)).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
- e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('foxspeak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
-/* Шрифты Google: кэш «сначала кэш, потом сеть». Отдельное имя, чтобы activate не стирал его. */
-const FONTS='fonts-foxspeak-v1';
-function isFont(u){return u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'}
 self.addEventListener('fetch',e=>{
  const r=e.request, url=new URL(r.url);
- if(r.method==='GET'&&isFont(url)){
-  e.respondWith(caches.open(FONTS).then(c=>c.match(r).then(h=>{
-   const n=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque'))c.put(r,res.clone());return res}).catch(()=>h||Response.error());
-   return h||n;
-  })));
-  return;
- }
  if(r.method!=='GET'||url.origin!==location.origin)return;
  const fresh=r.mode==='navigate'||/\.(js|css|html|webmanifest)$/.test(url.pathname);
  const net=()=>(fresh?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
