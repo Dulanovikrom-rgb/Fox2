@@ -34,6 +34,7 @@ const FoxPacks=(()=>{
   }
   DLG.forEach(function(d){d.lines.forEach(function(l,n){if(l.who==='you')add('dlg_'+d.id+'_'+n,l.en,l.ru,d.lvl,d.em,l.t)})});
   if(typeof FoxTalk!=='undefined'&&FoxTalk.samples)FoxTalk.samples().forEach(function(s){add(s.id,s.en,s.ru,s.lvl,s.em)});
+  if(typeof PH_TOPUP!=='undefined')PH_TOPUP.forEach(function(p){var k=nz(p.e.join(' '));if(!seen[k]){seen[k]=1;PHRASES.push(p)}});
  }
  function nz(s){return String(s).toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
  function ensure(i){

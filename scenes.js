@@ -18,11 +18,11 @@ const FoxScenes=(()=>{
   'bank':['coin','gold'],'everyday':['chat','warm'],'housing':['home','green'],
   'to-be':['fox','warm'],'present-simple':['sun','gold'],'negation':['cross','rose'],
   'modal':['question','plum'],'past-simple':['clock','cool'],'past-continuous':['clock','cool'],
-  'future':['rocket','plum'],'future-continuous':['rocket','plum'],'present-perfect':['check','green'],
-  'present-perfect-continuous':['hourglass','green'],'passive':['scales','cool'],
+  'future':['rocket','plum'],'present-perfect':['check','green'],
+  'passive':['scales','cool'],
   'conditional':['think','plum'],'reported-speech':['chat','cool'],'gerund':['repeat','green'],
-  'phrasal-verb':['puzzle','plum'],'comparative':['scales','gold'],'superlative':['trophy','gold'],
-  'question':['question','cool'],'idiom':['party','warm'],'migrant-arrival':['passport','cool'],
+  'phrasal-verb':['puzzle','plum'],
+  'migrant-arrival':['passport','cool'],
   'navigation':['map','green'],'work':['briefcase','plum'],'health':['doctor','rose'],
   'admin':['form','cool'],'needs':['heart','rose'],'now':['clock','warm'],'plans':['rocket','plum'],
   'past':['clock','cool'],'perfect':['check','green'],'place':['pin','green'],
@@ -32,7 +32,7 @@ const FoxScenes=(()=>{
   'people':['people','plum'],'feelings':['heart','rose'],'weather':['rain','cool'],
   'time':['clock','gold'],'science':['bulb','cool'],'travel':['plane','cool'],
   'care':['heart','rose'],'help':['handshake','green'],'study':['book','plum'],
-  'questions':['question','cool'],'directions':['map','green'],'tech2':['gear','cool']
+  'questions':['question','cool'],'directions':['map','green']
  };
  const KW=[
   [/rain|дожд/i,'rain','cool'],[/snow|снег/i,'snow','cool'],[/sun|солн|sunny/i,'sun','gold'],

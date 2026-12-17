@@ -63,7 +63,7 @@ const FoxProgress=(()=>{
  }
  function levelInfo(){var l=curLvl(),d=lvlDone(l);return {lvl:l,done:d.done,total:d.total};}
  /* Интересы: группы тем (S.interests — до 8 ключей); S.freeOrder — темы без привязки к уровню. */
- const IMAP={i1:['home','daily','routine','food','cafe','housing','everyday','family'],i2:['work','interview','tech','bank','study'],i3:['transport','travel','directions','navigation','place'],i4:['shopping','restaurant','needs'],i5:['people','greeting','feelings','questions','basics'],i6:['health','care','help','emergency','support'],i7:['migrant-arrival','admin','housing','bank'],i8:['time','weather','now','plans','past','hobby','sport']};
+ const IMAP={i1:['home','daily','routine','food','cafe','housing','everyday','family','extra','gerund','phrasal-verb','present-simple'],i2:['work','interview','tech','bank','study','passive','reported-speech','present-perfect','perfect','science'],i3:['transport','travel','directions','navigation','place'],i4:['shopping','restaurant','needs','compare'],i5:['people','greeting','feelings','questions','basics','to-be','dialog','negation','modal'],i6:['health','care','help','emergency','support'],i7:['migrant-arrival','admin','housing','bank','rules'],i8:['time','weather','now','plans','past','hobby','sport','future','past','past-simple','past-continuous','conditional','conditions']};
  function interestSet(){var s={},a=S.interests||[];a.forEach(k=>(IMAP[k]||[]).forEach(x=>{s[x]=1}));return a.length?s:null}
  function newQueue(last){
   var l=curLvl(),nw=[],i,ints=interestSet();

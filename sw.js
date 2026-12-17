@@ -9,7 +9,7 @@ const SHELL=[
  'phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js','phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js',
  'phrases-migrant-arrival.js','phrases-migrant-transport.js','phrases-migrant-housing.js','phrases-migrant-shopping.js','phrases-migrant-work.js','phrases-migrant-health.js','phrases-migrant-admin.js','phrases-migrant-everyday.js',
  'phrases-restaurant.js','phrases-emergency.js','phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js',
- 'phrases-pack1.js','phrases-pack2.js','hint.js','stories.js','plan.js',
+ 'phrases-topup.js','phrases-pack1.js','phrases-pack2.js','hint.js','stories.js','plan.js',
  'fox_full.webp','fox_card.webp','fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
 ];
 /* B11: cache version derived from server fingerprint - no manual bump on each deploy. */
