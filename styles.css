@@ -384,3 +384,22 @@ nav button.on span{color:#B5430E}
 /* Разговор: при разборе ошибки лишние кнопки скрыты. */
 #tkb.fb>:not(.em):not(h2):not(.note):not(#tkh){display:none}
 @media(max-height:700px) and (max-width:600px){.stage .hero p{display:none}.hbar{gap:6px}.hbar .btn{padding:8px 12px;font-size:15px}.plan{padding:8px 12px}.plan .plrep{padding:2px 0}}
+
+/* Ментор (mentor.js) */
+#mt .mt-body{flex:1;overflow-y:auto;padding:8px 0 12px}
+#mt .mt-label{text-align:center;font-size:12px;margin:6px 0 0}
+#mt .mt-q{margin:8px 0}
+#mt .mt-blank{display:inline-block;min-width:56px;border-bottom:2px solid var(--or);color:var(--or)}
+#mt .mt-opts{margin:12px 0}
+#mt .mt-col{flex-direction:column;align-items:stretch}
+#mt .mt-col .pill{text-align:left;border-radius:16px}
+#mt .mt-line{min-height:48px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;margin:10px 0;border:1px dashed var(--border);border-radius:14px}
+#mt .mt-in{width:100%;min-height:48px;padding:10px 14px;margin:8px 0;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);color:var(--tx);font:500 16px var(--sys)}
+#mt .mt-rule{padding:12px 14px;margin:10px 0}
+#mt .mt-rule p{margin:6px 0}
+#mt .mt-fb{padding:10px 14px;margin:12px 0;border-radius:14px;border:1px solid var(--border)}
+#mt .mt-fb.ok{border-color:var(--ok)}
+#mt .mt-fb.bad{border-color:var(--err)}
+#mt .mt-fb .mut{display:block}
+#mt .mt-bubble{margin:8px 0;padding:8px 10px;border-radius:14px;background:var(--or-soft)}
+#mt .btn,#mt .pill{min-height:44px}

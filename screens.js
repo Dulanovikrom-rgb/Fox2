@@ -23,6 +23,7 @@ const FoxScreens=(()=>{
   idea:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',
   play:'<path d="M7 4v16l13-8z"/>',
   rep:'<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>',
+  mentor:'<circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M9 9h.010M15 9h.010"/>',
   go:'<path d="m9 5 7 7-7 7"/>'
  };
  function ui(k){return '<svg class="ui ui-'+k+'" viewBox="0 0 24 24" aria-hidden="true">'+UI[k]+'</svg>'}
@@ -65,6 +66,7 @@ const FoxScreens=(()=>{
    +'<div class="hbar">'
    +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+((N[S.lang]||N.ru)[3])+'</button>'
    +'<button class="btn g" id="talkopen" type="button">'+ui('chat')+t('talkgo')+'</button>'
+   +(window.FoxMentor?'<button class="btn g" id="mentoropen" type="button">'+ui('mentor')+'Ментор</button>':'')
    +(window.FoxStories?'<button class="btn g" id="feedopen" type="button">'+ui('book')+t('feedgo')+'</button>':'')
    +'</div></div>';
  }
@@ -141,6 +143,7 @@ const FoxScreens=(()=>{
    +'<section class="talkc"><div class="talkx"><h2>'+t('talk')+'</h2><p>'+t('talkp')+'</p></div><img src="fox_full.webp" alt="">'
    +'<button class="play" id="talkopen" type="button" aria-label="'+t('talkgo')+'">'+ui('play')+'</button></section>'
    +'<div class="trgrid">'+tiles.map(function(c){return '<button class="glass trc" '+c[0]+' type="button" style="--c:'+c[3]+'">'+ui(c[1])+'<b>'+c[2]+'</b></button>'}).join('')+'</div>'
+   +(window.FoxMentor?row('id="mentoropen2"','mentor','Ментор','Разговор, слабые места, грамматика'):'')
    +row('id="dlgopen"','chat',t('dlgh'),'')
    +row('data-train="say"','say',t('tr_say'),'')
    +row('data-train="methods"','methods',t('tr_methods'),'')
@@ -268,6 +271,7 @@ const FoxScreens=(()=>{
   var fo=el('feedopen');if(fo)fo.onclick=function(){FoxStories.open()};
   if(window.FoxPlan)FoxPlan.bind();
   var tk=el('talkopen');if(tk)tk.onclick=function(){if(window.FoxTalk)FoxTalk.open()};
+  ['mentoropen','mentoropen2'].forEach(function(id){var b=el(id);if(b)b.onclick=function(){if(window.FoxMentor)FoxMentor.open()}});
   var vo=el('vopen');if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};
   var fbt=el('fbtop');if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;render()}});
