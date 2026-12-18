@@ -56,6 +56,7 @@ const FoxScreens=(()=>{
    +'<div class="stage">'
    +'<div class="scn">'
    +'<div class="hero"><b>'+t('heroh')+'</b><p>'+t('heros')+'</p></div>'
+   +(window.FoxPro?FoxPro.card('home'):'')
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
    +'<div class="fxbubble glass" id="fxb"></div>'
    +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+streakWord((window.FoxRetention)?FoxRetention.streak():0)+'</span></div>'
@@ -227,7 +228,7 @@ const FoxScreens=(()=>{
    +'<button class="btn g" id="repbug" type="button" style="margin-top:8px">'+t('bugrep')+'</button>'
    +'<p class="mut" style="margin-top:10px"><a href="privacy.html" target="_blank" rel="noopener">'+t('privacy')+'</a> · <a href="terms.html" target="_blank" rel="noopener">'+t('terms')+'</a></p>'
    +'</div><div class="glass setc"><h3>'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
-   +'</div><div class="glass setc"><h3>'+t('bkh')+'</h3><button class="btn g" id="bkx" type="button">'+t('bkx')+'</button>'
+   +'</div>'+(window.FoxPro?FoxPro.cardsSettings():'')+'<div class="glass setc"><h3>'+t('bkh')+'</h3><button class="btn g" id="bkx" type="button">'+t('bkx')+'</button>'
    +'<button class="btn g" id="bki" type="button" style="margin-top:8px">'+t('bki')+'</button><input type="file" id="bkf" accept="application/json,.json" style="display:none">'
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
@@ -235,8 +236,10 @@ const FoxScreens=(()=>{
  function weakBox(){
   var w=window.FoxProgress&&typeof PHRASES!=='undefined'?FoxProgress.weakList():[];
   if(!w.length)return '';
-  return '<div class="glass card2" id="weakbox"><div class="row sp"><b>'+t('weak')+'</b><span class="mut">'+w.length+'</span></div>'
+  var all=w.length;if(window.FoxPro)w=FoxPro.weakCap(w);
+  return '<div class="glass card2" id="weakbox"><div class="row sp"><b>'+t('weak')+'</b><span class="mut">'+all+'</span></div>'
    +w.map(function(i){var p=PHRASES[i];return ph(p.e.join(' '))+'<div class="mut">'+esc(P(p))+' · '+S.weak[i]+'/'+FoxProgress.NEED+'</div>'}).join('')
+   +(all>w.length?'<p class="mut">Ещё '+(all-w.length)+' — в Pro</p>':'')
    +'<button class="btn big" id="wkrep" type="button">'+t('weakgo')+'</button></div>';
  }
  function prof(){
@@ -300,6 +303,7 @@ const FoxScreens=(()=>{
   };
   var ic=el('icsb');if(ic)ic.onclick=openRemind;
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
+  if(window.FoxPro)FoxPro.bind();
   var bx=el('bkx');if(bx)bx.onclick=function(){if(window.FoxBackup)FoxBackup.exportFile()};
   var bi=el('bki'),bf=el('bkf');if(bi&&bf){bi.onclick=function(){bf.click()};bf.onchange=function(){if(bf.files[0]&&window.FoxBackup)FoxBackup.importFile(bf.files[0])}}
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};

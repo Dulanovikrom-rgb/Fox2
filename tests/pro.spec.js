@@ -1,0 +1,31 @@
+'use strict';
+const {test,expect}=require('@playwright/test');
+const fs=require('fs');
+const {openApp}=require('./helpers');
+
+test('Pro: в репозитории нет открытого списка кодов',async()=>{
+  const data=fs.readFileSync('promo-data.js','utf8');
+  expect(data).toContain('PROMO_TABLE');
+  expect(data).not.toMatch(/"(code|offer|d|lim)"\s*:/);
+  expect(fs.existsSync('docs/PROMO.md')).toBe(false);
+});
+
+test('Pro: проверка кода по хэшу, один раз на устройство, остаток уменьшается',async({page})=>{
+  await openApp(page);
+  const r=await page.evaluate(async function(){
+    window.PROMO_TEST=[await FoxPro.make('zz-test',{d:2,lim:3,ad:1}),await FoxPro.make('zz-offer',{offer:'тест',lim:1})];
+    var a=await FoxPro.apply('zz-test'),b=await FoxPro.apply('ZZ-TEST'),c=await FoxPro.apply('nope');
+    var o1=await FoxPro.apply('zz-offer');
+    S.codes.used={};var o2=await FoxPro.apply('zz-offer');
+    return [a.ok,a.msg,b.ok,b.msg,c.ok,c.msg,o1.ok,o2.msg,FoxPro.isPro()];
+  });
+  expect(r[0]).toBe(1);
+  expect(r[1]).toContain('осталось мест: 2');
+  expect(r[2]).toBe(0);
+  expect(r[3]).toContain('уже применён');
+  expect(r[4]).toBe(0);
+  expect(r[5]).toBe('Такого кода нет');
+  expect(r[6]).toBe(1);
+  expect(r[7]).toBe('Код закончился');
+  expect(r[8]).toBe(true);
+});
