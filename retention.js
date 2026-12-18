@@ -59,7 +59,7 @@ const FoxRetention=(()=>{
   if(got.length){
    save();
    best();
-   if(window.FoxChar&&FoxChar.bubble)FoxChar.bubble(t('newach')+' '+got.map(g=>t('ach_'+g.id)).join(', '),6000);
+   if(window.FoxChar&&FoxChar.bubble)FoxChar.bubble(t('congr'),4000);
    if(window.FoxAudio)FoxAudio.confetti();
   }
   return got;

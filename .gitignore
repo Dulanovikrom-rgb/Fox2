@@ -9,3 +9,8 @@ probe.py
 check.py
 _probe/
 mms/
+native/www/
+native/node_modules/
+native/android/
+native/ios/
+native/package-lock.json

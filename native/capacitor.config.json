@@ -1,0 +1,7 @@
+{
+  "appId": "app.foxspeak.learn",
+  "appName": "FoxSpeak",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "ios": { "contentInset": "always" }
+}

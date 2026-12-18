@@ -5,7 +5,7 @@
 const FoxPWA=(()=>{
  let deferred=null,reg=null,schedTimer=null;
  function init(){
-  if('serviceWorker' in navigator){
+  if('serviceWorker' in navigator&&!window.Capacitor){
    navigator.serviceWorker.register('sw.js').then(function(r){reg=r}).catch(function(){});
   }
   window.addEventListener('beforeinstallprompt',function(e){

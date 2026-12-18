@@ -1,0 +1,79 @@
+name: native
+
+# Нативная сборка. Не запускается на каждый пуш: только вручную или по тегу v*.
+# Секреты (в Settings -> Secrets): ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
+# iOS: APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8, APPLE_TEAM_ID (шаг подписи включается, когда они заданы).
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install
+      - run: npm run web
+      - run: npx cap add android
+      - name: Иконки и заставка
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#FAF7F2' --splashBackgroundColor '#FAF7F2'
+      - run: npx cap sync android
+      - run: npm run patch
+      - name: Отладочная сборка (без ключей)
+        working-directory: native/android
+        run: ./gradlew assembleDebug
+      - name: Релизная сборка .aab (только если есть ключ)
+        if: ${{ env.HAS_KEY == 'true' }}
+        working-directory: native/android
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_B64 }}" | base64 -d > ../release.keystore
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/native/release.keystore" \
+            -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEY_PASSWORD }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: |
+            native/android/app/build/outputs/apk/debug/*.apk
+            native/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
+
+  ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run web
+      - run: npx cap add ios
+      - name: Иконки и заставка
+        run: npx capacitor-assets generate --ios --iconBackgroundColor '#FAF7F2' --splashBackgroundColor '#FAF7F2'
+      - run: npx cap sync ios
+      - run: npm run patch
+      - name: Сборка для симулятора (без подписи)
+        working-directory: native/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
+      # Архив, экспорт и загрузка в TestFlight добавляются после появления аккаунта Apple Developer и ключей в Secrets.

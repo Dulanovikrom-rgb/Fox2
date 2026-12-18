@@ -227,6 +227,8 @@ const FoxScreens=(()=>{
    +'<button class="btn g" id="repbug" type="button" style="margin-top:8px">'+t('bugrep')+'</button>'
    +'<p class="mut" style="margin-top:10px"><a href="privacy.html" target="_blank" rel="noopener">'+t('privacy')+'</a> · <a href="terms.html" target="_blank" rel="noopener">'+t('terms')+'</a></p>'
    +'</div><div class="glass setc"><h3>'+t('fbk')+'</h3><button class="btn g" id="fb" type="button">'+t('sgt')+'</button>'
+   +'</div><div class="glass setc"><h3>'+t('bkh')+'</h3><button class="btn g" id="bkx" type="button">'+t('bkx')+'</button>'
+   +'<button class="btn g" id="bki" type="button" style="margin-top:8px">'+t('bki')+'</button><input type="file" id="bkf" accept="application/json,.json" style="display:none">'
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
  }
@@ -250,8 +252,6 @@ const FoxScreens=(()=>{
    +'<div class="glass lvlcard"><b class="lvl">'+myLevel()+'</b><div class="mut">'+t('mylvl')+' · '+rank()+'</div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
    +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,streakWord(st))+'</div>'
    +weakBox()
-   +'<div class="glass card2"><div class="row sp"><b>'+t('ach')+'</b><span class="mut">'+((window.FoxRetention)?FoxRetention.unlocked():0)+'/'+((window.FoxRetention)?FoxRetention.ACH.length:0)+'</span></div>'
-   +((window.FoxRetention)?FoxRetention.grid():'')+'</div>'
    +rec+(window.FoxStats?FoxStats.html():'')
    +'<div class="glass card2"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()
    +'<div class="row sp" style="margin-top:10px"><span class="mut">'+t('wtoday')+'</span><b>'+(S.today||0)+'</b></div><div class="row sp"><span class="mut">'+t('beststreak')+'</span><b>'+((window.FoxRetention)?FoxRetention.best():0)+'</b></div></div>'
@@ -300,6 +300,8 @@ const FoxScreens=(()=>{
   };
   var ic=el('icsb');if(ic)ic.onclick=openRemind;
   var fb=el('fb');if(fb)fb.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
+  var bx=el('bkx');if(bx)bx.onclick=function(){if(window.FoxBackup)FoxBackup.exportFile()};
+  var bi=el('bki'),bf=el('bkf');if(bi&&bf){bi.onclick=function(){bf.click()};bf.onchange=function(){if(bf.files[0]&&window.FoxBackup)FoxBackup.importFile(bf.files[0])}}
   var pi=el('pwaInstall');if(pi)pi.onclick=function(){if(window.FoxPWA)FoxPWA.install()};
   if(window.FoxRecord&&FoxRecord.bindPanel)FoxRecord.bindPanel();
  }
