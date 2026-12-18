@@ -511,3 +511,5 @@ html,body,#app{max-width:100%;overflow-x:hidden}
 .odots i.on{background:var(--or,#f28c28)}
 .onbox .pills{justify-content:center}
 .vah{margin:4px 0 0;font-size:15px}
+.hero2 .hgo{background-color:#C2410C;background-image:none;color:#fff;font-size:19px}
+.feedline,.feedline span{color:var(--tx)}
