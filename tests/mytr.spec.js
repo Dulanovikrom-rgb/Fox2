@@ -34,8 +34,10 @@ test('B24: suggest dialog works from level phrase list', async ({ page }) => {
   await page.waitForTimeout(400);
   await page.locator('[data-lv]').first().click();
   await page.waitForTimeout(400);
+  await page.locator('[data-tp]').first().click();
+  await page.waitForTimeout(400);
   const btns = page.locator('[data-myt]');
-  expect(await btns.count()).toBeGreaterThan(5);
+  expect(await btns.count()).toBeGreaterThan(0);
   await btns.first().click();
   await expect(page.locator('#mytrov.on')).toHaveCount(1);
   await expect(page.locator('#myttext')).toBeVisible();

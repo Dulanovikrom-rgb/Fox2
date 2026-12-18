@@ -12,10 +12,12 @@ test('Этап 5: статистика и ранги',async({page})=>{
   expect(await page.evaluate(function(){return [29,30,70,90,110].map(FoxStats.rankIdx)})).toEqual([0,1,2,3,4]);
   expect(errors).toEqual([]);
 });
-test('Этап 6: онбординг 5 слайдов, ошибка, privacy и terms',async({page,request})=>{
+test('Этап 6: онбординг: язык, 4 слайда, интересы, ошибка, privacy и terms',async({page,request})=>{
   const errors=await openApp(page);
   await page.evaluate(function(){FoxOnb.open()});
-  for(let i=0;i<4;i++){await expect(page.locator('#onbn')).toHaveText((i+1)+' / 5');await page.click('#onbgo')}
+  await expect(page.locator('#onb [data-lg]').first()).toBeVisible();
+  await page.click('#onbgo');
+  for(let i=0;i<4;i++){await expect(page.locator('#onb .odots i')).toHaveCount(4);await page.click('#onbgo')}
   await page.click('#onbgo');
   await expect(page.locator('#onb.on')).toHaveCount(0);
   expect(await page.evaluate(function(){return S.onb})).toBe(1);

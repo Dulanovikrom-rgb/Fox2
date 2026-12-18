@@ -154,6 +154,8 @@ const FoxPro=(()=>{
  /* ---------- экраны ---------- */
  function card(where){
   if(!uiOn())return'';
+  if(where==='chip')return'<button class="chip pro" id="proc" type="button" aria-label="Pro"><b>Pro</b></button>';
+  if(where==='row')return'<button class="glass rowc setc" id="proc" type="button"><span class="ric"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/></svg></span><span class="rtx"><b>Pro</b><span class="mut">'+esc(status())+'</span></span></button>';
   if(where==='home')return'<button class="glass card2" id="proc" type="button" style="width:100%;text-align:left;margin:8px 0"><b>Pro</b> <span class="mut">'+esc(status())+'</span></button>';
   return'<div class="glass setc"><h3>Pro</h3><p class="mut">'+esc(status())+'</p><button class="btn g" id="proc" type="button">Тарифы и промокод</button></div>';
  }
@@ -189,7 +191,7 @@ const FoxPro=(()=>{
   return'<div class="glass setc" id="diagc"><h3>Диагностика</h3><p class="mut">Только данные этого устройства, никуда не отправляются.</p><pre style="white-space:pre-wrap;font-size:12px">Первый запуск: '+f.first+'\nПоследний шаг: '+esc(f.last_stage)+'\nПричина ухода: '+esc(f.last_reason)+'\nD1: '+(f.D1?'да':'нет')+' · D3: '+(f.D3?'да':'нет')+' · D7: '+(f.D7?'да':'нет')+'\n\n'+st+'\n\nПрименённые коды:\n'+rows+'</pre>'
    +'<button class="btn g" id="diagdl" type="button">Скачать события JSON</button></div>';
  }
- function cardsSettings(){return card('set')+(S.diagOn&&uiOn()?diag():'')+(uiOn()?'<p class="mut" id="appver" style="text-align:center">FoxSpeak · '+BUILD+'</p>':'')}
+ function cardsSettings(){return (S.diagOn&&uiOn()?diag():'')+(uiOn()?'<p class="mut" id="appver" style="text-align:center">FoxSpeak · '+BUILD+'</p>':'')}
  function bind(){
   var c=el('proc');if(c)c.onclick=open;
   var dl=el('diagdl');if(dl)dl.onclick=function(){

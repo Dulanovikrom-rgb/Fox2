@@ -1,7 +1,7 @@
 /* FoxSpeak — screens.js: 5 вкладок, разговор с Лисом, диалоги, сленг, рекорды. */
 'use strict';
 const FoxScreens=(()=>{
- let tab='home',mtab='k1',lvOpen=null,dlgOpen=false;
+ let tab='home',mtab='k3',lvOpen=null,tpOpen=null,dlgOpen=false;
  function el(id){return document.getElementById(id)}
  /* Единый набор линейных иконок 24x24 (меню, тренажёры, кнопки) */
  var UI={
@@ -24,6 +24,11 @@ const FoxScreens=(()=>{
   play:'<path d="M7 4v16l13-8z"/>',
   rep:'<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>',
   mentor:'<circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M9 9h.010M15 9h.010"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  star:'<path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  half:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+  ring:'<circle cx="12" cy="12" r="8"/>',
   go:'<path d="m9 5 7 7-7 7"/>'
  };
  function ui(k){return '<svg class="ui ui-'+k+'" viewBox="0 0 24 24" aria-hidden="true">'+UI[k]+'</svg>'}
@@ -50,35 +55,42 @@ const FoxScreens=(()=>{
   n.innerHTML=keys.map(function(k,i){return '<button data-t="'+k+'" type="button" class="'+(tab===k?'on':'')+'">'+ui(k)+'<span>'+labels[i]+'</span></button>'}).join('');
   n.querySelectorAll('button').forEach(function(b){b.onclick=function(){setNav(b.getAttribute('data-t'))}});
  }
- function setNav(k){tab=k;lvOpen=null;dlgOpen=false;render()}
+ function setNav(k){tab=k;lvOpen=null;tpOpen=null;dlgOpen=false;render()}
+ function pro(where){return window.FoxPro?FoxPro.card(where):''}
  function home(){
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
-  return head('FoxSpeak','<select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select>')
-   +'<div class="stage">'
-   +'<div class="scn">'
+  var st=(window.FoxRetention)?FoxRetention.streak():0;
+  return '<header class="top top-home"><h1 class="sr">FoxSpeak</h1><img class="av" src="fox_card.webp" alt="" width="36" height="36">'
+   +'<select id="lng" aria-label="'+t('ulang')+'">'+opts+'</select>'
+   +'<span class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+st+'</b><span class="mut">'+streakWord(st)+'</span></span>'
+   +pro('chip')+'</header>'
+   +'<section class="glass hero2">'
    +'<div class="hero"><b>'+t('heroh')+'</b><p>'+t('heros')+'</p></div>'
-   +(window.FoxPro?FoxPro.card('home'):'')
    +'<div class="fox-full" id="fx"><img src="fox_full.webp" alt="Fox" id="fximg"></div>'
-   +'<div class="fxbubble glass" id="fxb"></div>'
-   +'<div class="chip streak">'+(window.FoxIcons?FoxIcons.icon('flame'):'')+'<b>'+((window.FoxRetention)?FoxRetention.streak():0)+'</b><span class="mut">'+streakWord((window.FoxRetention)?FoxRetention.streak():0)+'</span></div>'
-   +'</div>'
    +(window.FoxPlan?FoxPlan.html():'')
-   +'<div class="hbar">'
-   +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+((N[S.lang]||N.ru)[3])+'</button>'
-   +'<button class="btn g" id="talkopen" type="button">'+ui('chat')+t('talkgo')+'</button>'
-   +(window.FoxMentor?'<button class="btn g" id="mentoropen" type="button">'+ui('mentor')+'Ментор</button>':'')
-   +(window.FoxStories?'<button class="btn g" id="feedopen" type="button">'+ui('book')+t('feedgo')+'</button>':'')
-   +'</div></div>';
+   +'<button class="btn hgo" id="hgo" type="button">'+ui('lightning')+t('startl')+'</button>'
+   +'<div class="fxbubble glass" id="fxb"></div>'
+   +'</section>'
+   +row('id="memopen"','memory',t('memtab'),'')
+   +row('id="talkopen"','chat',t('talk'),'')
+   +(window.FoxMentor?row('id="mentoropen"','mentor',t('mentorh'),t('mentors')):'')
+   +(window.FoxStories?'<button class="feedline" id="feedopen" type="button">'+ui('book')+'<span>'+t('feedgo')+'</span>'+ui('go')+'</button>':'');
  }
  function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}
  function mat(){
-  var tabs=[['k1','k1'],['k2','k2'],['k3','k3'],['gd','gdtab'],['mem','memtab'],['lv','lv'],['sl','sl']];
-  if(!window.FoxGuide)tabs.splice(3,2);
+  var low=['Pre-A1','A0','A1'].indexOf(myLevel())>=0;
+  /* четыре крупные вкладки; «Шпаргалки» раскрывают подвкладки (правила, основы, произношение, живая речь) */
+  var top=[['k3','k3'],['lv','lv'],['mem','memtab'],['k1','k1']];
+  if(!window.FoxGuide)top.splice(2,1);
+  var sub=[['k3','rules'],['gd','gdtab'],['k2','k2'],['sl','sl']];
+  if(!window.FoxGuide)sub.splice(1,1);
   /* B62: живая речь с уровня A2 */
-  if(['Pre-A1','A0','A1'].indexOf(myLevel())>=0){tabs.pop();if(mtab==='sl')mtab='k1'}
-  var bar='<div class="tabs seg-tabs">'+tabs.map(function(x){
-   return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>';
-  }).join('')+'</div>';
+  if(low){sub.pop();if(mtab==='sl')mtab='k3'}
+  var grp=({k3:'k3',gd:'k3',k2:'k3',sl:'k3'})[mtab]||mtab;
+  var bar='<div class="tabs seg-tabs top4">'+top.map(function(x){
+   return '<button class="pill'+(grp===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>';
+  }).join('')+'</div>'
+   +(grp==='k3'?'<div class="subtabs">'+sub.map(function(x){return '<button class="pill'+(mtab===x[0]?' sel':'')+'" data-m="'+x[0]+'" type="button">'+t(x[1])+'</button>'}).join('')+'</div>':'');
   var body='';
   if(mtab==='k1'){
    /* B25: у каждого местоимения только своя форма */
@@ -112,17 +124,42 @@ const FoxScreens=(()=>{
       +'<div class="note">'+esc(s.exru)+'</div></details>';
     }).join('');
   }else{
-   if(lvOpen===null){
-    body='<h2>'+t('lv')+'</h2><div class="lvgrid">'+LVL.map(function(l){
-     var n=0;for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].lvl===l)n++}
-     return '<button class="glass lvc" data-lv="'+l+'" type="button"><b>'+l+'</b><span class="mut">'+n+'</span></button>';
-    }).join('')+'</div>';
-   }else{
-    var list=[];for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].lvl===lvOpen)list.push(i)}
-    body='<div class="row sp"><h2>'+lvOpen+'</h2><button class="btn g" id="lvb" type="button">'+t('uback')+'</button></div><p class="mut">'+(LVLT[lvOpen]||'')+'</p><table>'+list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
-   }
+   body=ladder();
   }
-  return head(t('k1'))+bar+body;
+  return head((N[S.lang]||N.ru)[1])+bar+body;
+ }
+ /* Лестница уровней: цветная плашка с прогрессом; внутри — компактные карточки тем. */
+ var LVC=['c0','c1','c2','c3','c0'];
+ function topicName(k){return (window.FoxMentor&&FoxMentor.topicName)?FoxMentor.topicName(k):String(k).replace(/-/g,' ')}
+ function phDone(i){return !!(S.learned[i]||(S.sr&&S.sr[i]&&S.sr[i].s>=1))}
+ function ladder(){
+  var out='<div class="ladder">';
+  LVL.forEach(function(l,li){
+   var tot=0,dn=0,tops={},order=[];
+   for(var i=0;i<PHRASES.length;i++){
+    var p=PHRASES[i];if(p.lvl!==l)continue;
+    tot++;var d=phDone(i);if(d)dn++;
+    var k=p.topic||'other';
+    if(!tops[k]){tops[k]={n:0,d:0};order.push(k)}
+    tops[k].n++;if(d)tops[k].d++;
+   }
+   var pct=tot?Math.round(dn/tot*100):0,open=lvOpen===l;
+   out+='<button class="lvband '+LVC[li]+(open?' open':'')+'" data-lv="'+l+'" type="button" aria-expanded="'+open+'"><span class="lvn">'+l+'</span><span class="lvs">'+dn+' / '+tot+'</span><span class="lvbar"><i style="width:'+pct+'%"></i></span></button>';
+   if(open){
+    out+='<p class="mut lvt">'+(LVLT[l]||'')+'</p>';
+    if(tpOpen&&tops[tpOpen]){
+     var list=[];for(var j=0;j<PHRASES.length;j++){if(PHRASES[j].lvl===l&&(PHRASES[j].topic||'other')===tpOpen)list.push(j)}
+     out+='<div class="row sp"><h2>'+esc(topicName(tpOpen))+'</h2><button class="btn g" id="tpb" type="button">'+t('uback')+'</button></div><table>'
+      +list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
+    }else{
+     out+='<div class="tcards">'+order.map(function(k){
+      var x=tops[k],ic=x.d>=x.n?'check':(x.d?'half':'ring');
+      return '<button class="tcard '+ic+'" data-tp="'+esc(k)+'" type="button">'+ui(ic)+'<span class="tn">'+esc(topicName(k))+'</span><span class="mut">'+x.d+'/'+x.n+'</span></button>';
+     }).join('')+'</div>';
+    }
+   }
+  });
+  return out+'</div>';
  }
  function row(attr,icon,title,sub){
   return '<button class="glass rowc" '+attr+' type="button"><span class="ric">'+ui(icon)+'</span><span class="rtx"><b>'+title+'</b>'+(sub?'<span class="mut">'+sub+'</span>':'')+'</span>'+ui('go')+'</button>';
@@ -137,18 +174,16 @@ const FoxScreens=(()=>{
  }
  function trn(){
   if(dlgOpen)return dialogs();
-  var tiles=[['data-g="dub"','dub',t('n1'),'#8B45D9'],['data-g="rhy"','rhy',t('n2'),'#D6336C'],['data-train="listen"','listen',t('tr_listen'),'#0E8F68'],
-   ['data-train="memory"','memory',t('tr_memory'),'#1E6FD0'],['data-train="lightning"','lightning',t('tr_lightning'),'#D98500'],['data-train="anagram"','anagram',t('tr_anagram'),'#7C3AED']];
+  var tiles=[['data-g="dub"','dub',t('n1')],['data-g="rhy"','rhy',t('n2')],['data-train="listen"','listen',t('tr_listen')],
+   ['data-train="memory"','memory',t('tr_memory')],['data-train="lightning"','lightning',t('tr_lightning')],['data-train="anagram"','anagram',t('tr_anagram')]];
   return head(t('trn'))
-   +'<section class="talkc"><div class="talkx"><h2>'+t('talk')+'</h2><p>'+t('talkp')+'</p></div><img src="fox_full.webp" alt="">'
-   +'<button class="play" id="talkopen" type="button" aria-label="'+t('talkgo')+'">'+ui('play')+'</button></section>'
-   +'<div class="trgrid">'+tiles.map(function(c){return '<button class="glass trc" '+c[0]+' type="button" style="--c:'+c[3]+'">'+ui(c[1])+'<b>'+c[2]+'</b></button>'}).join('')+'</div>'
-   +(window.FoxMentor?row('id="mentoropen2"','mentor','Ментор','Разговор, слабые места, грамматика'):'')
+   +'<div class="trgrid">'+tiles.map(function(c){return '<button class="glass trc" '+c[0]+' type="button">'+ui(c[1])+'<b>'+c[2]+'</b></button>'}).join('')+'</div>'
+   +(window.FoxMentor?row('id="mentoropen2"','mentor',t('mentorh'),t('mentors')):'')
+   +row('id="talkopen"','chat',t('talk'),t('talkp'))
    +row('id="dlgopen"','chat',t('dlgh'),'')
    +row('data-train="say"','say',t('tr_say'),'')
    +row('data-train="methods"','methods',t('tr_methods'),'')
-   +row('id="vopen"','book',t('vk'),'')
-   +row('id="fbtop"','idea',t('sgt'),'');
+   +row('id="vopen"','book',t('addw'),t('vk'));
  }
  /* Таймер: 12–20 секунд, дальше ∞ (0 = без таймера); только для микрофона и тренажёров. */
  function secNow(){return S.timer==null?12:S.timer}
@@ -168,6 +203,31 @@ const FoxScreens=(()=>{
  function remSum(){
   var d=S.remindDays;
   return (S.remindAt||'19:00')+' · '+(!d||!d.length?t('daily'):[1,2,3,4,5,6,0].filter(function(x){return d.indexOf(x)>=0}).map(function(x){return t('wd'+x)}).join(', '));
+ }
+
+ function voiceSum(){return t(({'en-US':'uv1','en-GB':'uv2','en-CA':'uv3','en-AU':'uv4'})[S.acc||'en-US']||'uv1')+' · '+x(S.rate||1)}
+ function openLang(){
+  sheet(t('chooselang'),FoxLang.html(S.lang));
+  var m=el('md');
+  FoxLang.bind(m,function(){m.classList.remove('on');render()});
+ }
+ function openVoice(){
+  var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
+  sheet(t('voice'),'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
+   +'<label class="mut slab" for="rr"><span>'+t('sp')+'</span><b id="rrv">'+x(S.rate||1)+'</b></label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
+   +'<label class="mut slab" for="pp"><span>'+t('pt')+'</span><b id="ppv">'+x(S.pitch||1)+'</b></label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
+   +'<label class="mut slab" for="vv"><span>'+t('vl')+'</span><b id="vvv">'+pc(S.vol==null?1:S.vol)+'</b></label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol==null?1:S.vol)+'">'
+   +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>');
+  bindVoice();
+ }
+ function bindVoice(){
+  document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();document.querySelectorAll('[data-acc]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
+  function fillTrack(r){if(!r)return;var mn=+r.min||0,mx=+r.max||100,v=+r.value;var p=mx>mn?((v-mn)/(mx-mn))*100:0;r.style.setProperty('--fill',p.toFixed(1)+'%')}
+  ['rr','pp','vv'].forEach(function(id){var r=el(id);if(r)fillTrack(r)});
+  var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;el('rrv').textContent=x(rr.value);fillTrack(rr);save()};
+  var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;el('ppv').textContent=x(pp.value);fillTrack(pp);save()};
+  var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;el('vvv').textContent=pc(vv.value);fillTrack(vv);save()};
+  var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
  }
  /* Шторка настроек: общее окно #md, после закрытия строки перерисовываются. */
  function sheet(title,body){
@@ -209,23 +269,20 @@ const FoxScreens=(()=>{
   var accs=[['en-US','uv1'],['en-GB','uv2'],['en-CA','uv3'],['en-AU','uv4']];
   var diffs=[['low','d1'],['mid','d2'],['high','d3'],['auto','d4']];
   return head(t('set'))
+   +row('id="langopen"','globe',t('ulang'),LN[S.lang])
+   +row('id="intopen"','idea',t('ints'),intSum())
+   +row('id="icsb"','say',t('bell'),remSum())
+   +row('id="voiceopen"','say',t('voice'),voiceSum())
+   +(window.FoxPro?FoxPro.card('row'):'')
    +'<div class="glass setc"><h3>'+t('lesson')+'</h3><p class="mut">'+t('timerp')+'</p>'
    +'<div class="step"><button class="pill" id="tmm" type="button" aria-label="-">−</button><b id="tmv">'+secTxt()+'</b><button class="pill" id="tmp" type="button" aria-label="+">+</button></div>'
    +'<p class="mut" style="margin-top:12px">'+t('dtx')+'</p>'
    +'<div class="g2">'+diffs.map(function(d){return '<button class="pill'+(S.diff===d[0]?' sel':'')+'" data-diff="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
    +'<p class="mut" style="margin-top:12px">'+t('smode')+'</p>'
    +'<div class="g2">'+[['normal','smn'],['calm','smc'],['fast','smf']].map(function(d){return '<button class="pill'+((S.smode||'normal')===d[0]?' sel':'')+'" data-smode="'+d[0]+'" type="button">'+t(d[1])+'</button>'}).join('')+'</div>'
-   +'</div><div class="glass setc"><h3>'+t('voice')+'</h3>'
-   +'<div class="g2">'+accs.map(function(a){return '<button class="pill'+(S.acc===a[0]?' sel':'')+'" data-acc="'+a[0]+'" type="button">'+t(a[1])+'</button>'}).join('')+'</div>'
-   +'<label class="mut slab" for="rr"><span>'+t('sp')+'</span><b id="rrv">'+x(S.rate||1)+'</b></label><input type="range" id="rr" min="0.6" max="1.4" step="0.1" value="'+(S.rate||1)+'">'
-   +'<label class="mut slab" for="pp"><span>'+t('pt')+'</span><b id="ppv">'+x(S.pitch||1)+'</b></label><input type="range" id="pp" min="0.6" max="1.6" step="0.1" value="'+(S.pitch||1)+'">'
-   +'<label class="mut slab" for="vv"><span>'+t('vl')+'</span><b id="vvv">'+pc(S.vol==null?1:S.vol)+'</b></label><input type="range" id="vv" min="0" max="1" step="0.1" value="'+(S.vol==null?1:S.vol)+'">'
-   +'<button class="btn g" id="chkv" type="button">'+t('chkv')+'</button>'
    +'</div><div class="glass setc"><h3>'+t('lf')+'</h3><div class="pills">'+[1,2,3,4,5].map(function(i){return '<button class="pill'+((S.lofiTrack||1)===i?' sel':'')+'" data-tr="'+i+'" type="button">'+i+'</button>'}).join('')+'</div>'
    +'<button class="btn g" id="mtoggle" type="button">'+(window.FoxMusic&&FoxMusic.on()?t('voff'):t('von'))+'</button>'
    +'</div>'
-   +row('id="intopen"','idea',t('ints'),intSum())
-   +row('id="icsb"','say',t('bell'),remSum())
    +'<div class="glass setc"><h3>'+t('abouth')+'</h3>'
    +'<button class="btn g" id="reptour" type="button">'+t('tourgo')+'</button>'
    +'<button class="btn g" id="repbug" type="button" style="margin-top:8px">'+t('bugrep')+'</button>'
@@ -241,7 +298,7 @@ const FoxScreens=(()=>{
   if(!w.length)return '';
   var all=w.length;if(window.FoxPro)w=FoxPro.weakCap(w);
   return '<div class="glass card2" id="weakbox"><div class="row sp"><b>'+t('weak')+'</b><span class="mut">'+all+'</span></div>'
-   +w.map(function(i){var p=PHRASES[i];return ph(p.e.join(' '))+'<div class="mut">'+esc(P(p))+' · '+S.weak[i]+'/'+FoxProgress.NEED+'</div>'}).join('')
+   +'<div class="wlist">'+w.map(function(i){var p=PHRASES[i];return '<div class="wrow"><span class="wt"><b>'+esc(p.e.join(' '))+'</b><span class="mut">'+esc(P(p))+'</span></span><span class="wn">'+S.weak[i]+'/'+FoxProgress.NEED+'</span></div>'}).join('')+'</div>'
    +(all>w.length?'<p class="mut">Ещё '+(all-w.length)+' — в Pro</p>':'')
    +'<button class="btn big" id="wkrep" type="button">'+t('weakgo')+'</button></div>';
  }
@@ -255,7 +312,7 @@ const FoxScreens=(()=>{
   var st=(window.FoxRetention)?FoxRetention.streak():0;
   function stat(n,l){return '<div class="glass stat"><b>'+n+'</b><div class="mut">'+l+'</div></div>'}
   return head((N[S.lang]||N.ru)[2])
-   +'<div class="glass lvlcard"><b class="lvl">'+myLevel()+'</b><div class="mut">'+t('mylvl')+' · '+rank()+'</div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
+   +'<div class="glass lvlcard"><div class="lvh"><b class="lvl">'+myLevel()+'</b><span class="mut">'+t('mylvl')+' · '+rank()+'</span></div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
    +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,streakWord(st))+'</div>'
    +weakBox()
    +rec+(window.FoxStats?FoxStats.html():'')
@@ -274,32 +331,29 @@ const FoxScreens=(()=>{
   ['mentoropen','mentoropen2'].forEach(function(id){var b=el(id);if(b)b.onclick=function(){if(window.FoxMentor)FoxMentor.open()}});
   var vo=el('vopen');if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};
   var fbt=el('fbtop');if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
-  document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;render()}});
-  document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){lvOpen=b.getAttribute('data-lv');render()}});
+  document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;tpOpen=null;render()}});
+  document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-lv');lvOpen=lvOpen===v?null:v;tpOpen=null;render()}});
+  document.querySelectorAll('[data-tp]').forEach(function(b){b.onclick=function(){tpOpen=b.getAttribute('data-tp');render()}});
+  var tpb=el('tpb');if(tpb)tpb.onclick=function(){tpOpen=null;render()};
+  var mo=el('memopen');if(mo)mo.onclick=function(){mtab='mem';setNav('mat')};
   document.querySelectorAll('[data-dlg]').forEach(function(b){b.onclick=function(){if(window.FoxDialog)FoxDialog.open(b.getAttribute('data-dlg'))}});
   var dop=el('dlgopen');if(dop)dop.onclick=function(){dlgOpen=true;render()};
   var dbk=el('dlgback');if(dbk)dbk.onclick=function(){dlgOpen=false;render()};
-  var lvb=el('lvb');if(lvb)lvb.onclick=function(){lvOpen=null;render()};
-  document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
+    document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){FoxGames.start(b.getAttribute('data-g'))}});
   document.querySelectorAll('[data-train]').forEach(function(b){b.onclick=function(){if(window.FoxTrain)FoxTrain.start(b.getAttribute('data-train'))}});
   if(window.FoxGuide)FoxGuide.bind();
   document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){say(b.getAttribute('data-say'),'en-US')}});
  document.querySelectorAll('[data-myt]').forEach(function(b){b.onclick=function(){myTrDialog(+b.getAttribute('data-myt'))}});
   document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k');var all=document.querySelectorAll('[data-q="'+i+'"]');all.forEach(function(x){x.classList.remove('sel','wrong','right')});if(k===CH2[i].q[2]){b.classList.add('sel');FoxAudio.sfx(FoxAudio.SND.ok)}else{b.classList.add('wrong');all.forEach(function(x){if(+x.getAttribute('data-k')===CH2[i].q[2])x.classList.add('right')});FoxAudio.sfx(FoxAudio.SND.no)}}});
-  document.querySelectorAll('[data-acc]').forEach(function(b){b.onclick=function(){S.acc=b.getAttribute('data-acc');save();document.querySelectorAll('[data-acc]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
   document.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){S.diff=b.getAttribute('data-diff');save();document.querySelectorAll('[data-diff]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
   document.querySelectorAll('[data-smode]').forEach(function(b){b.onclick=function(){S.smode=b.getAttribute('data-smode');save();document.querySelectorAll('[data-smode]').forEach(function(x){x.classList.toggle('sel',x===b)});if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on)}});
   var tm=el('tmm');if(tm)tm.onclick=function(){stepSec(-1)};
   var tq=el('tmp');if(tq)tq.onclick=function(){stepSec(1)};
   document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){FoxMusic.setTrack(+b.getAttribute('data-tr'));document.querySelectorAll('[data-tr]').forEach(function(x){x.classList.toggle('sel',x===b)})}});
   var mt=el('mtoggle');if(mt)mt.onclick=function(){FoxMusic.toggle();mt.textContent=FoxMusic.on()?t('voff'):t('von')};
-  function fillTrack(r){if(!r)return;var mn=+r.min||0,mx=+r.max||100,v=+r.value;var p=mx>mn?((v-mn)/(mx-mn))*100:0;r.style.setProperty('--fill',p.toFixed(1)+'%')}
-  ['rr','pp','vv'].forEach(function(id){var r=el(id);if(r)fillTrack(r)});
-  var rr=el('rr');if(rr)rr.oninput=function(){S.rate=+rr.value;el('rrv').textContent=x(rr.value);fillTrack(rr);save()};
-  var pp=el('pp');if(pp)pp.oninput=function(){S.pitch=+pp.value;el('ppv').textContent=x(pp.value);fillTrack(pp);save()};
-  var vv=el('vv');if(vv)vv.oninput=function(){S.vol=+vv.value;el('vvv').textContent=pc(vv.value);fillTrack(vv);save()};
-  var cv=el('chkv');if(cv)cv.onclick=function(){say('Hello! I am your fox. Let us practice English.','en-US')};
   var io=el('intopen');if(io)io.onclick=openInts;
+  var lo=el('langopen');if(lo)lo.onclick=openLang;
+  var vo2=el('voiceopen');if(vo2)vo2.onclick=openVoice;
   var rt=el('reptour');if(rt)rt.onclick=function(){if(window.FoxOnb)FoxOnb.open()};
   var rb=el('repbug');if(rb)rb.onclick=function(){
    var body='Что случилось:\n\n\nКак повторить:\n\n\n---\nЯзык: '+S.lang+' · Уровень: '+(S.curLvl||'')+'\n'+navigator.userAgent;
@@ -347,7 +401,7 @@ const FoxScreens=(()=>{
  var shown='';
  function render(){
   var a=el('app');if(!a)return;
-  var key=tab+'|'+mtab+'|'+lvOpen+'|'+dlgOpen,same=key===shown,y=a.scrollTop;shown=key;
+  var key=tab+'|'+mtab+'|'+lvOpen+'|'+tpOpen+'|'+dlgOpen,same=key===shown,y=a.scrollTop;shown=key;
   var paint=function(){
    var html='';
    if(tab==='home')html=home();

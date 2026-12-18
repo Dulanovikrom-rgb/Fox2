@@ -5,6 +5,8 @@ test('B53: sliders have a real touch target and live filled track',async({page})
   await openApp(page);
   await page.evaluate(function(){window.FoxScreens.setNav('set')});
   await page.waitForTimeout(500);
+  await page.click('#voiceopen');
+  await page.waitForTimeout(300);
   const box=await page.locator('#rr').boundingBox();
   expect(box.height,'высота зоны нажатия').toBeGreaterThanOrEqual(40);
   const before=await page.evaluate(function(){return document.getElementById('rr').style.getPropertyValue('--fill')});

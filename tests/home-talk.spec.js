@@ -18,10 +18,12 @@ for(const size of [[402,760],[375,667]]){
     const r=await page.evaluate(function(){
       const b=document.getElementById('fxb');b.innerHTML='<span>She said she was tired and wanted to go home early today.</span>';b.classList.add('on');
       const q=function(s){return document.querySelector(s).getBoundingClientRect()};
-      return {sub:q('.hero p').bottom,top:q('#fxb').top,bot:q('#fxb').bottom,chip:q('.chip.streak').top};
+      return {sub:q('#hgo').bottom,top:q('#fxb').top,bot:q('#fxb').bottom,right:q('#fxb').right,left:q('#fxb').left,w:innerWidth,chip:q('.hero2').bottom};
     });
     expect(r.top).toBeGreaterThanOrEqual(r.sub-1);
     expect(r.bot).toBeLessThanOrEqual(r.chip+1);
+    expect(r.left).toBeGreaterThanOrEqual(0);
+    expect(r.right).toBeLessThanOrEqual(r.w);
   });
 }
 

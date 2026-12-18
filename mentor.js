@@ -436,6 +436,6 @@ const FoxMentor=(()=>{
  function stopListen(){if(rec&&listening){try{rec.stop()}catch(e){}}listening=false}
  function resetMic(){var b=el('mtmic');if(b)b.textContent='Голос'}
 
- return{open:open,close:close,activities:activities,findWord:findWord,ruleFor:ruleFor,label:LABEL};
+ return{open:open,close:close,activities:activities,findWord:findWord,ruleFor:ruleFor,label:LABEL,topicName:tname};
 })();
 window.FoxMentor=FoxMentor;

@@ -62,15 +62,15 @@ const FoxExtras=(()=>{
   var langs=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
   box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+t('mwords')+'</h2><button class="btn g" id="vx" type="button">&#10005;</button></div>'
    +'<div class="row" style="gap:8px;margin-bottom:10px"><button class="btn g" id="vdir" type="button" style="flex:1">'+(trFirst?code+' &#8594; EN':'EN &#8594; '+code)+'</button><select id="vlng" style="flex:1">'+langs+'</select></div>'
-   +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+items(x[0]).length+')</button>'}).join('')+'</div>'
-   +'<table>'+(rows||'<tr><td class="mut">'+t('vempty')+'</td></tr>')+'</table>'
-   +'<h3 style="margin-top:14px">'+t('va')+'</h3>'
+   +'<h3 class="vah">'+t('addw')+'</h3>'
    +(bulk
      ?'<textarea id="vbulk" rows="3" placeholder="'+t('vbulk')+'" style="width:100%;margin-top:8px"></textarea>'
      :'<div class="row" style="gap:8px;margin-top:8px"><input type="text" id="vi1" placeholder="'+t('ven')+'"><input type="text" id="vi2" placeholder="'+t('vtr')+'"></div>'
       +'<button class="sgt-s" id="vauto" type="button">'+t('vautotr')+'</button>')
    +'<button class="btn" id="'+(bulk?'vbulkadd':'vadd')+'" type="button" style="width:100%;margin-top:8px">'+t('vadd')+'</button>'
    +'<button class="sgt-s" id="vmode" type="button" aria-pressed="'+bulk+'">'+t(bulk?'vone':'vmany')+'</button>'
+   +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+items(x[0]).length+')</button>'}).join('')+'</div>'
+   +'<table>'+(rows||'<tr><td class="mut">'+t('vempty')+'</td></tr>')+'</table>'
    +'<p class="mut" style="margin-top:8px;font-size:12px">'+t('vwarn')+'</p>';
   el('vx').onclick=function(){el('vm').classList.remove('on');if(window.FoxScreens)FoxScreens.render()};
   el('vdir').onclick=function(){S.mwdir=trFirst?'en':'tr';save();paintVoc()};
