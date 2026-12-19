@@ -209,21 +209,30 @@ const FoxPro=(()=>{
  /* ---------- подключение к приложению без правки модулей ---------- */
  function watch(){
   var shown={};
+  /* F02: узкие наблюдатели вместо одного на весь document.body.
+     #sp — статичный, #dg, #tk, #onb создаются при открытии и добавляются прямо в body. */
+  function track(e){
+   var id=e.id,on=e.classList.contains('on');
+   if(on&&!shown[id]){shown[id]=1;
+    if(id==='sp'){once('first_sprint');hit('sprint')}else{once('first_dialog');hit('dialog')}}
+   if(!on&&shown[id]){shown[id]=0;
+    if(id==='sp'&&Object.keys(S.weak||{}).length)once('first_weak');
+    survey('exit_'+id);}
+  }
+  function attach(e){
+   if(!e||e._fw)return;e._fw=1;
+   if(e.id==='onb'){
+    new MutationObserver(function(){var o=el('onbn');var n=o?(o.textContent||'').split('/')[0].trim():'';if(n)once('onboarding_step_'+n)})
+     .observe(e,{subtree:true,childList:true,characterData:true});
+    return;
+   }
+   new MutationObserver(function(){track(e)}).observe(e,{attributes:true,attributeFilter:['class']});
+   track(e);
+  }
+  ['sp','dg','tk','onb'].forEach(function(id){attach(el(id))});
   new MutationObserver(function(list){
-   list.forEach(function(r){
-    var e=r.target,id=e.id;
-    if(!id)return;
-    var on=e.classList&&e.classList.contains('on');
-    if(['sp','dg','tk'].indexOf(id)>=0){
-     if(on&&!shown[id]){shown[id]=1;
-      if(id==='sp'){once('first_sprint');hit('sprint')}else{once('first_dialog');hit('dialog')}}
-     if(!on&&shown[id]){shown[id]=0;
-      if(id==='sp'&&Object.keys(S.weak||{}).length)once('first_weak');
-      survey('exit_'+id);}
-    }
-    if(id==='onbn'){var n=(e.textContent||'').split('/')[0].trim();if(n)once('onboarding_step_'+n)}
-   });
-  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true,characterData:true});
+   list.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1&&['dg','tk','onb'].indexOf(n.id)>=0)attach(n)})});
+  }).observe(document.body,{childList:true});
   var of=window.fetch;
   if(of)window.fetch=function(u){try{if(String(u).indexOf('mymemory')>=0)hit('tr')}catch(e){}return of.apply(this,arguments)};
   if(window.FoxBackup){

@@ -55,3 +55,15 @@ test('Pro: сырой промокод не хранится в S.codes',async({
   });
   expect(r.toUpperCase()).not.toContain('ZZ-SECRET');
 });
+
+test('F02: открытие спринта и диалога считается узкими наблюдателями',async({page})=>{
+  await openApp(page);
+  const r=await page.evaluate(async function(){
+    function wait(ms){return new Promise(function(res){setTimeout(res,ms)})}
+    var before=(S.pro&&S.pro.day&&S.pro.day.sprint)||0;
+    document.getElementById('sp').classList.add('on');await wait(100);
+    var d=document.createElement('div');d.id='dg';document.body.appendChild(d);d.classList.add('on');await wait(100);
+    return [S.pro.day.sprint-before,S.pro.day.dialog];
+  });
+  expect(r).toEqual([1,1]);
+});
