@@ -15,17 +15,11 @@ const VOICE_KEYS=['fq0','fqerr','fqok','newrecord','ntfbody','proud','ucal','udo
 /* O04: ядро — без него приложение не работает офлайн: при ошибке установка падает и остаётся прежняя версия.
    Необязательное (шрифты, иконки, картинки, ленивые паки) докачивается по возможности. */
 const CORE=[
- '.','index.html','styles.css','manifest.webmanifest','i18n.js','i18n2.js','lang.js','content.js','cheats.js','guide.js','data-extra.js','phrases-life.js','phrases-work.js','phrases.js','packs.js','state.js','audio.js','music.js',
- 'progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','mentor.js','record.js','retention.js','screens.js','extras.js','backup.js','promo-data.js','pro.js','stats.js','onboarding.js','fox.js',
- 'scenes.js','fox2d.js','notify.js','pwa.js','boot.js','phrases-be.js','phrases-present.js','phrases-modal.js','phrases-past.js','phrases-future.js','phrases-other.js','phrases-extra.js','phrases-b1.js','phrases-b2.js',
- 'phrases-table.js','phrases-old.js','phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js',
- 'phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js','phrases-migrant-arrival.js','phrases-migrant-transport.js',
- 'phrases-migrant-housing.js','phrases-migrant-shopping.js','phrases-migrant-work.js','phrases-migrant-health.js','phrases-migrant-admin.js','phrases-migrant-everyday.js','phrases-restaurant.js','phrases-emergency.js',
- 'phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js','phrases-topup.js','hint.js','stories.js','plan.js','icons.js'
+ '.','index.html','styles.css','manifest.webmanifest','dist/app.min.js'
 ];
 const OPTIONAL=[
  'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2',
- 'fonts/plus-jakarta-sans-latin.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','privacy.html','terms.html','phrases-pack1.js','phrases-pack2.js','fox_full.webp','fox_card.webp',
+ 'fonts/plus-jakarta-sans-latin.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','privacy.html','terms.html','dist/pack1.min.js','dist/pack2.min.js','dist/topup.min.js','fox_full.webp','fox_card.webp',
  'fox_call.webp'
 ];
 const SHELL=CORE.concat(OPTIONAL);

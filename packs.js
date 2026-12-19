@@ -2,12 +2,15 @@
    Паки подключаются скриптами по требованию/в idle и аппендятся в PHRASES (индексы стабильны). */
 'use strict';
 const FoxPacks=(()=>{
- const PACKS=['phrases-pack1.js','phrases-pack2.js'];
+ /* Первые NPH паков — массивы PH_PACK1/2; последний — PH_TOPUP, дописывается после реплик диалогов. */
+ const PACKS=['dist/pack1.min.js','dist/pack2.min.js','dist/topup.min.js'];
+ const NPH=2;
+ let warned=false;
  const merged={};
  const loading={};
  function merge(){
   if(typeof PHRASES==='undefined')return;
-  for(var i=0;i<PACKS.length;i++){
+  for(var i=0;i<NPH;i++){
    var arr=window['PH_PACK'+(i+1)];
    /* B08: strict order - never skip an unloaded pack, or PHRASES indices shift. */
    if(!arr)break;
@@ -17,12 +20,13 @@ const FoxPacks=(()=>{
    }
   }
   mergeDlg();
+  mergeTopup();
  }
  /* Реплики диалогов и ответы лиса становятся фразами (поле dlg) только после всех паков,
     чтобы не сдвигать индексы прогресса. В очередь «новых» они не попадают. */
  function mergeDlg(){
   if(merged.dlg||typeof DLG==='undefined')return;
-  for(var i=0;i<PACKS.length;i++)if(!merged[i])return;
+  for(var i=0;i<NPH;i++)if(!merged[i])return;
   merged.dlg=1;
   var seen={};
   PHRASES.forEach(function(p){seen[nz(p.e.join(' '))]=1});
@@ -34,7 +38,14 @@ const FoxPacks=(()=>{
   }
   DLG.forEach(function(d){d.lines.forEach(function(l,n){if(l.who==='you')add('dlg_'+d.id+'_'+n,l.en,l.ru,d.lvl,d.em,l.t)})});
   if(typeof FoxTalk!=='undefined'&&FoxTalk.samples)FoxTalk.samples().forEach(function(s){add(s.id,s.en,s.ru,s.lvl,s.em,s.tr)});
-  if(typeof PH_TOPUP!=='undefined')PH_TOPUP.forEach(function(p){var k=nz(p.e.join(' '));if(!seen[k]){seen[k]=1;PHRASES.push(p)}});
+ }
+ /* F01: добавка фраз грузится лениво и дописывается в конец после диалогов, как и раньше. */
+ function mergeTopup(){
+  if(merged[2]||!merged.dlg||typeof PH_TOPUP==='undefined')return;
+  merged[2]=1;
+  var seen={};
+  PHRASES.forEach(function(p){seen[nz(p.e.join(' '))]=1});
+  PH_TOPUP.forEach(function(p){var k=nz(p.e.join(' '));if(!seen[k]){seen[k]=1;PHRASES.push(p)}});
  }
  function nz(s){return String(s).toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
  function ensure(i){
@@ -56,6 +67,8 @@ const FoxPacks=(()=>{
       setTimeout(tryLoad,600*attempt);
      }else{
       console.warn('[packs] pack unavailable:',PACKS[i]);
+      /* Нет сети и пака нет в кэше: говорим понятно один раз, приложение работает с тем, что есть. */
+      if(!warned&&window.FoxAudio){warned=true;try{FoxAudio.toast(t('packoff'))}catch(e){}}
       delete loading[i];
       res();
      }

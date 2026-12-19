@@ -161,7 +161,7 @@ test('Этап 7: офлайн-шрифты в sw.js, новые файлы в �
   const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   expect(html).not.toContain('fonts.googleapis.com');
   for(const f of fs.readdirSync(path.join(__dirname,'..','fonts')).filter(n=>n.endsWith('.woff2')||n==='fonts.css'))expect(sw).toContain("'fonts/"+f+"'");
-  for(const f of ['hint.js','stories.js','plan.js','privacy.html','terms.html'])expect(sw).toContain("'"+f+"'");
+  for(const f of ['dist/app.min.js','privacy.html','terms.html'])expect(sw).toContain("'"+f+"'");
   for(const u of ['/privacy.html','/terms.html']){
     const res=await request.get(u);
     expect(res.status()).toBe(200);
