@@ -5,10 +5,6 @@ const AC=()=>ac=ac||new(window.AudioContext||window.webkitAudioContext)();
 /* Lively voice: prefer natural/neural voices, skip compact/robotic ones. */
 let vcache={};
 function vlist(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
-function hasLang(lang){
- const b=String(lang||'').slice(0,2).toLowerCase();
- return vlist().some(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(b));
-}
 function pickVoice(lang){
  if(!window.speechSynthesis)return null;
  const key=lang||'en-US';

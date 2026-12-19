@@ -241,11 +241,5 @@ function shT(i,field,ru){
  var v=e[S.lang];
  return v||ru;
 }
-function shK(key,ru){
- var e=SHT[key];
- if(!e)return ru;
- var v=e[S.lang];
- return v||ru;
-}
 
 window.CH2=CH2;
