@@ -26,7 +26,7 @@ const CORE=[
 const OPTIONAL=[
  'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2',
  'fonts/plus-jakarta-sans-latin.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','privacy.html','terms.html','phrases-pack1.js','phrases-pack2.js','fox_full.webp','fox_card.webp',
- 'fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
+ 'fox_call.webp'
 ];
 const SHELL=CORE.concat(OPTIONAL);
 /* B11: cache version derived from server fingerprint - no manual bump on each deploy. */
@@ -71,9 +71,25 @@ function rangeResponse(req,res){
    'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+size}});
  });
 }
+/* F04: lo-fi кэшируется при первом включении, а не при установке (5 файлов ~2,4 МБ). */
+function lofiFetch(e,r){
+ const range=r.headers&&r.headers.get('range');
+ e.respondWith(caches.match(r.url).then(h=>{
+  if(h)return range?rangeResponse(r,h):h;
+  const full=fetch(r.url).then(res=>{
+   if(res.status===200)return caches.open(MEDIA).then(c=>c.put(r.url,res.clone())).then(()=>res);
+   return res;
+  });
+  if(!range)return full;
+  /* Первый Range-запрос плеера идёт в сеть, весь файл докачивается в фоне. */
+  e.waitUntil(full.catch(()=>{}));
+  return fetch(r);
+ }));
+}
 self.addEventListener('fetch',e=>{
  const r=e.request, url=new URL(r.url);
  if(r.method!=='GET'||url.origin!==location.origin)return;
+ if(/\/lofi_\d\.mp3$/.test(url.pathname)){lofiFetch(e,r);return}
  const fresh=r.mode==='navigate'||/\.(js|css|html|webmanifest)$/.test(url.pathname);
  const net=()=>(fresh?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
   if(res.status===200){const copy=res.clone();getName().then(n=>caches.open(n)).then(c=>c.put(r,copy));}

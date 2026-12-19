@@ -93,7 +93,7 @@ function loadSw(opts) {
   function FakeRequest(u, o) { this.url = new URL(u, 'http://local.test/').href; this.method = 'GET'; this.mode = 'cors'; if (o) Object.assign(this, o); }
   const ctx = {
     URL: URL, Request: FakeRequest, Response: opts.Response || { error: function () { return { error: true }; } },
-    fetch: async function () { return { headers: { get: function () { return '"stamp123"'; } } }; },
+    fetch: opts.fetch || async function () { return { headers: { get: function () { return '"stamp123"'; } } }; },
     caches: {
       open: async function (n) { return mk(n); },
       keys: async function () { return Object.keys(stores); },
@@ -190,4 +190,19 @@ test('O04: каждый <script src> из index.html входит в ядро SH
   const core = sw.ctx.CORE || require('vm').runInContext('CORE', sw.ctx);
   const missing = srcs.filter(function (s) { return core.indexOf(s) < 0; });
   expect(missing).toEqual([]);
+});
+
+test('F04: lo-fi не в оболочке, кэшируется при первом включении', async () => {
+  const sw = loadSw({ Response: Response, fetch: async function () { return new Response(new Uint8Array([1, 2, 3, 4]), { status: 200 }); } });
+  expect(sw.ctx.__SHELL.some(function (u) { return /^lofi_/.test(u); })).toBe(false);
+  let resp = null; let waited = null;
+  const req = { url: 'http://local.test/lofi_2.mp3', method: 'GET', mode: 'cors', headers: new Headers({ range: 'bytes=0-1' }) };
+  sw.handlers.fetch[0]({ request: req, respondWith: function (x) { resp = x; }, waitUntil: function (x) { waited = x; } });
+  await resp;
+  await waited;
+  expect(Object.keys(sw.stores['fxmedia-v1'] || {})).toEqual(['http://local.test/lofi_2.mp3']);
+  /* Второе включение — из кэша, с 206. */
+  let p2 = null;
+  sw.handlers.fetch[0]({ request: req, respondWith: function (x) { p2 = x; }, waitUntil: function () {} });
+  expect((await p2).status).toBe(206);
 });
