@@ -2,6 +2,14 @@
 
 Формат: дата, этап, что сделано, какие файлы. Обновляется при каждом пуше в main.
 
+## 2026-12-20 — Аудит, шаг 3 (F01)
+- F01: сборка esbuild в CI (build.js, build/scripts.json), результат dist/ коммитит бот CI; index.html подключает один `dist/app.min.js` вместо 82 скриптов
+- packs.js: phrases-topup стал ленивым паком (дописывается в конец PHRASES, порядок и индексы прогресса не меняются); при недоступном паке сообщение `packoff` на 8 языках
+- sw.js: ядро = `dist/app.min.js`, паки `dist/pack1/pack2/topup.min.js` в необязательном кэше
+- phrases-old.js и phrases-table.js остались в ядре: они стоят в середине PHRASES
+- Тесты: perf.spec.js (замер), phrase-order.spec.js (порядок id), offline.spec.js (настоящий SW, офлайн), правки sw-precache и stage7
+- Замер: первый рендер 835 → 471 мс локально, 6061 → 4596 мс на 4G; JS на первом экране 1 004 622 → 749 843 б, запросов 90 → 10
+
 ## 2026-12-19 — Аудит, шаг 2 (F02, F03, F04, F05, O01–O04, Q01, Q02)
 - F02: вместо MutationObserver на всём document.body — узкие наблюдатели за #sp, #dg, #tk (attributeFilter class) и #onb; #dg, #tk, #onb ловятся по добавлению прямо в body (pro.js).
 - F03: подмена window.fetch убрана; счётчик переводов вызывается из doAutoTr (extras.js), `FoxPro.hit` открыт.
