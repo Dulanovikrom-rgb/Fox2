@@ -72,10 +72,12 @@ const FoxPro=(()=>{
     .then(function(p){return{h:h,rule:JSON.parse(new TextDecoder().decode(p))}}).catch(function(){return null});
   });
  }
+ /* L01/L08: разрыв считается по локальному календарю (строки YYYY-MM-DD), а не по UTC-времени. */
+ function ymd(k){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(k);return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
  function lastGap(){
   var d=Object.assign({},S.active);Object.keys(S.days||{}).forEach(function(k){if(S.days[k])d[k]=1});
-  var t0=today(),best=0;Object.keys(d).forEach(function(k){if(k<t0&&k>best)best=k});
-  if(!best)return 0;return Math.floor((new Date(t0)-new Date(best))/DAY);
+  var t0=today(),best='';Object.keys(d).forEach(function(k){if(!isNaN(ymd(k))&&k<t0&&k>best)best=k});
+  if(!best)return 0;return Math.round((ymd(t0)-ymd(best))/DAY);
  }
  function apply(raw){
   var code=norm(raw),p=pro(),c=codes();

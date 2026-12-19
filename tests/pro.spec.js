@@ -29,3 +29,19 @@ test('Pro: проверка кода по хэшу, один раз на уст�
   expect(r[7]).toBe('Код закончился');
   expect(r[8]).toBe(true);
 });
+
+test('Pro: код «для вернувшихся» (back) работает по локальному календарю',async({page})=>{
+  await openApp(page);
+  const r=await page.evaluate(async function(){
+    window.PROMO_TEST=[await FoxPro.make('zz-back',{who:'back',d:1})];
+    function ago(n){var d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+    S.active={};S.days={};S.active[ago(3)]=1;
+    var a=await FoxPro.apply('zz-back');
+    S.active={};S.days={};S.active[ago(10)]=1;S.codes.used={};
+    var b=await FoxPro.apply('zz-back');
+    return [a.ok,b.ok,FoxPro.isPro()];
+  });
+  expect(r[0]).toBe(0);
+  expect(r[1]).toBe(1);
+  expect(r[2]).toBe(true);
+});
