@@ -1,7 +1,14 @@
 /* FoxSpeak — sw.js: service worker, network-first для кода + offline app-shell. */
 'use strict';
 const BASE='foxspeak-';
-let CACHE=BASE+'v4';
+/* O03: имя кэша не держим в переменной (service worker засыпает и теряет память): оно лежит в кэше-метке,
+   запасной вариант — самый новый foxspeak-* из caches.keys(). */
+const META='fxmeta-v1',DEFAULT=BASE+'v4';
+function setName(v){return caches.open(META).then(c=>c.put('cache-name',new Response(v))).catch(()=>{})}
+function getName(){
+ return caches.open(META).then(c=>c.match('cache-name')).then(r=>r?r.clone().text():null).catch(()=>null)
+  .then(n=>n||caches.keys().then(ks=>{const k=ks.filter(x=>x.startsWith(BASE));return k.length?k[k.length-1]:DEFAULT}));
+}
 /* Озвучка и lo-fi живут в отдельном кэше: он не стирается при каждой смене версии оболочки. */
 const MEDIA='fxmedia-v1';
 const VOICE_KEYS=['fq0','fqerr','fqok','newrecord','ntfbody','proud','ucal','udone','ugoal','uhi'];
@@ -40,10 +47,10 @@ function precache(c,list){
  return next();
 }
 self.addEventListener('install',e=>{
- e.waitUntil(stamp().then(v=>{CACHE=v;return caches.open(CACHE)}).then(c=>precache(c,SHELL)).then(()=>self.skipWaiting()));
+ e.waitUntil(stamp().then(v=>caches.open(v).then(c=>precache(c,SHELL)).then(()=>setName(v))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
- e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+ e.waitUntil(getName().then(CACHE=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k))))).then(()=>self.clients.claim()));
 });
 /* O02: Safari требует 206 на Range-запросы медиа. Для mp3 из кэша отдаём нужный срез. */
 function rangeResponse(req,res){
@@ -63,7 +70,7 @@ self.addEventListener('fetch',e=>{
  if(r.method!=='GET'||url.origin!==location.origin)return;
  const fresh=r.mode==='navigate'||/\.(js|css|html|webmanifest)$/.test(url.pathname);
  const net=()=>(fresh?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
-  if(res.status===200){const copy=res.clone();caches.open(CACHE).then(c=>c.put(r,copy));}
+  if(res.status===200){const copy=res.clone();getName().then(n=>caches.open(n)).then(c=>c.put(r,copy));}
   return res;
  });
  e.respondWith(fresh

@@ -76,7 +76,7 @@ test('B37: precache survives a missing file', async () => {
 function loadSw(opts) {
   opts = opts || {};
   const code = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
-  const stores = {};
+  const stores = opts.stores || {};
   const handlers = {};
   function mk(name) {
     const m = stores[name] = stores[name] || {};
@@ -151,4 +151,22 @@ test('O02: Range-запрос к mp3 из кэша получает 206 с ну�
   expect(Array.from(new Uint8Array(await c.arrayBuffer()))).toEqual([7, 8, 9]);
   expect((await ask('bytes=50-60')).status).toBe(416);
   expect((await ask(null)).status).toBe(200);
+});
+
+test('O03: имя кэша переживает перезапуск service worker и activate не стирает свежий кэш', async () => {
+  const sw1 = loadSw({ Response: Response });
+  let waited = null;
+  sw1.handlers.install[0]({ waitUntil: function (p) { waited = p; } });
+  await waited;
+  const current = Object.keys(sw1.stores).filter(function (k) { return k.indexOf('foxspeak-') === 0; });
+  expect(current.length).toBe(1);
+  sw1.stores['foxspeak-old'] = {};
+  /* «Перезапуск»: новый экземпляр sw.js без памяти, те же хранилища. */
+  const sw2 = loadSw({ Response: Response, stores: sw1.stores });
+  sw2.handlers.activate[0]({ waitUntil: function (p) { waited = p; } });
+  await waited;
+  const left = Object.keys(sw1.stores);
+  expect(left).toContain(current[0]);
+  expect(left).not.toContain('foxspeak-old');
+  expect(left).toContain('fxmedia-v1');
 });
