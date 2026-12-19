@@ -21,11 +21,11 @@ const CORE=[
  'phrases-table.js','phrases-old.js','phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js',
  'phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js','phrases-migrant-arrival.js','phrases-migrant-transport.js',
  'phrases-migrant-housing.js','phrases-migrant-shopping.js','phrases-migrant-work.js','phrases-migrant-health.js','phrases-migrant-admin.js','phrases-migrant-everyday.js','phrases-restaurant.js','phrases-emergency.js',
- 'phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js','phrases-topup.js','hint.js','stories.js','plan.js'
+ 'phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js','phrases-topup.js','hint.js','stories.js','plan.js','icons.js'
 ];
 const OPTIONAL=[
  'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2',
- 'fonts/plus-jakarta-sans-latin.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','privacy.html','terms.html','icons.js','phrases-pack1.js','phrases-pack2.js','fox_full.webp','fox_card.webp',
+ 'fonts/plus-jakarta-sans-latin.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','privacy.html','terms.html','phrases-pack1.js','phrases-pack2.js','fox_full.webp','fox_card.webp',
  'fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
 ];
 const SHELL=CORE.concat(OPTIONAL);
