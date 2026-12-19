@@ -59,14 +59,14 @@ test('B37: precache survives a missing file', async () => {
 
   const shell = ctx.__SHELL;
   expect(Array.isArray(shell)).toBe(true);
-  expect(shell.length).toBeGreaterThan(50);
+  expect(shell.length).toBeGreaterThan(20);
 
   let waited = null;
   handlers.install[0]({ waitUntil: function (p) { waited = p; } });
   await waited;
 
   expect(stored.length).toBe(shell.length - 1);
-  expect(stored.some(function (u) { return u.endsWith('/i18n.js'); })).toBe(true);
+  expect(stored.some(function (u) { return u.endsWith('/dist/app.min.js'); })).toBe(true);
   expect(stored.some(function (u) { return u.endsWith('/index.html'); })).toBe(true);
   expect(warned.join(' ')).toContain('not cached');
 });
@@ -172,7 +172,7 @@ test('O03: имя кэша переживает перезапуск service wor
 });
 
 test('O04: ошибка ядра роняет установку, ошибка необязательного — нет', async () => {
-  const bad = loadSw({ Response: Response, fail: function (u) { return u.endsWith('/state.js'); } });
+  const bad = loadSw({ Response: Response, fail: function (u) { return u.endsWith('/dist/app.min.js'); } });
   let p = null;
   bad.handlers.install[0]({ waitUntil: function (x) { p = x; } });
   await expect(p).rejects.toThrow('core not cached');
