@@ -73,7 +73,7 @@ const FoxExtras=(()=>{
    +'<p class="mut" style="margin-top:8px;font-size:12px">'+t('vwarn')+'</p>';
   el('vx').onclick=function(){el('vm').classList.remove('on');if(window.FoxScreens)FoxScreens.render()};
   el('vdir').onclick=function(){S.mwdir=trFirst?'en':'tr';save();paintVoc()};
-  el('vlng').onchange=function(){S.lang=this.value;save();if(window.FoxScreens)FoxScreens.render();paintVoc()};
+  el('vlng').onchange=function(){S.lang=this.value;save();if(window.FoxPWA)FoxPWA.voice(S.lang);if(window.FoxScreens)FoxScreens.render();paintVoc()};
   box.querySelectorAll('[data-vt]').forEach(function(b){
    b.onclick=function(){vtab=b.getAttribute('data-vt');paintVoc()};
   });

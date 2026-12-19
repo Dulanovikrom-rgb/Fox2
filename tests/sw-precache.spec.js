@@ -70,3 +70,63 @@ test('B37: precache survives a missing file', async () => {
   expect(stored.some(function (u) { return u.endsWith('/index.html'); })).toBe(true);
   expect(warned.join(' ')).toContain('not cached');
 });
+
+
+/* Общий мини-стенд для service worker в Node. */
+function loadSw(opts) {
+  opts = opts || {};
+  const code = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
+  const stores = {};
+  const handlers = {};
+  function mk(name) {
+    const m = stores[name] = stores[name] || {};
+    return {
+      add: async function (req) {
+        const url = new URL(typeof req === 'string' ? req : req.url, 'http://local.test/').href;
+        if (opts.fail && opts.fail(url)) throw new Error('404');
+        m[url] = { url: url, status: 200 };
+      },
+      put: async function (req, res) { m[new URL(typeof req === 'string' ? req : req.url, 'http://local.test/').href] = res; },
+      match: async function (req) { return m[new URL(typeof req === 'string' ? req : req.url, 'http://local.test/').href]; }
+    };
+  }
+  function FakeRequest(u, o) { this.url = new URL(u, 'http://local.test/').href; this.method = 'GET'; this.mode = 'cors'; if (o) Object.assign(this, o); }
+  const ctx = {
+    URL: URL, Request: FakeRequest, Response: opts.Response || { error: function () { return { error: true }; } },
+    fetch: async function () { return { headers: { get: function () { return '"stamp123"'; } } }; },
+    caches: {
+      open: async function (n) { return mk(n); },
+      keys: async function () { return Object.keys(stores); },
+      delete: async function (n) { delete stores[n]; return true; },
+      match: async function (req) {
+        const u = new URL(typeof req === 'string' ? req : req.url, 'http://local.test/').href;
+        for (const n of Object.keys(stores)) if (stores[n][u]) return stores[n][u];
+      }
+    },
+    location: { origin: 'http://local.test' },
+    console: { warn: function () {} },
+    setTimeout: setTimeout
+  };
+  ctx.self = {
+    addEventListener: function (k, fn) { (handlers[k] = handlers[k] || []).push(fn); },
+    skipWaiting: function () { return Promise.resolve(); },
+    clients: { claim: function () { return Promise.resolve(); }, matchAll: async function () { return []; } },
+    registration: { showNotification: function () {} }
+  };
+  vm.createContext(ctx);
+  vm.runInContext(code + '\n;globalThis.__SHELL = SHELL;', ctx);
+  return { ctx: ctx, handlers: handlers, stores: stores };
+}
+
+test('O01: озвучка выбранного языка кэшируется по запросу, а не все 8 сразу', async () => {
+  const sw = loadSw();
+  let waited = null;
+  sw.handlers.message[0]({ data: { type: 'voice', lang: 'uz' }, waitUntil: function (p) { waited = p; } });
+  await waited;
+  const keys = Object.keys(sw.stores['fxmedia-v1'] || {});
+  expect(keys.length).toBe(10);
+  expect(keys.every(function (u) { return u.indexOf('/voice/uz-') >= 0; })).toBe(true);
+  sw.handlers.message[0]({ data: { type: 'voice', lang: '../x' }, waitUntil: function (p) { waited = p; } });
+  await waited;
+  expect(Object.keys(sw.stores['fxmedia-v1']).length).toBe(10);
+});

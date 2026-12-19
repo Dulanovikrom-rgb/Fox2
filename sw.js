@@ -2,6 +2,9 @@
 'use strict';
 const BASE='foxspeak-';
 let CACHE=BASE+'v4';
+/* Озвучка и lo-fi живут в отдельном кэше: он не стирается при каждой смене версии оболочки. */
+const MEDIA='fxmedia-v1';
+const VOICE_KEYS=['fq0','fqerr','fqok','newrecord','ntfbody','proud','ucal','udone','ugoal','uhi'];
 const SHELL=[
  'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2','fonts/plus-jakarta-sans-latin.woff2',
  '.','index.html','styles.css','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png',
@@ -66,7 +69,16 @@ self.addEventListener('notificationclick',e=>{
   return self.clients.openWindow('.');
  }));
 });
+/* O01: озвучка выбранного языка кэшируется по запросу страницы, не все 8 языков сразу. */
+function cacheVoice(lang){
+ if(!/^[a-z]{2}$/.test(lang||''))return Promise.resolve();
+ return caches.open(MEDIA).then(c=>Promise.all(VOICE_KEYS.map(k=>{
+  const u='voice/'+lang+'-'+k+'.mp3';
+  return c.match(u).then(h=>h||c.add(new Request(u,{cache:'reload'}))).catch(()=>{});
+ })));
+}
 self.addEventListener('message',e=>{
+ if(e.data&&e.data.type==='voice'){e.waitUntil(cacheVoice(e.data.lang));return}
  if(e.data&&e.data.type==='notify'){
   self.registration.showNotification(e.data.title||'FoxSpeak',{body:e.data.body||'',icon:'icon.svg',tag:'fox-reminder',data:{url:'.'}});
  }

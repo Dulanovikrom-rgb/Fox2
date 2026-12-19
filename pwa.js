@@ -6,7 +6,7 @@ const FoxPWA=(()=>{
  let deferred=null,reg=null,schedTimer=null;
  function init(){
   if('serviceWorker' in navigator&&!window.Capacitor){
-   navigator.serviceWorker.register('sw.js').then(function(r){reg=r}).catch(function(){});
+   navigator.serviceWorker.register('sw.js').then(function(r){reg=r;voice(S.lang)}).catch(function(){});
   }
   window.addEventListener('beforeinstallprompt',function(e){
    e.preventDefault();deferred=e;
@@ -15,6 +15,10 @@ const FoxPWA=(()=>{
   });
   window.addEventListener('appinstalled',function(){deferred=null;var b=document.getElementById('pwaInstall');if(b)b.style.display='none'});
   schedule();
+ }
+ /* O01: попросить service worker закэшировать озвучку языка для офлайна. */
+ function voice(lang){
+  try{if('serviceWorker' in navigator&&!window.Capacitor)navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({type:'voice',lang:lang})}).catch(function(){})}catch(e){}
  }
  function install(){
   if(deferred){deferred.prompt();deferred=null;return}
@@ -50,6 +54,6 @@ const FoxPWA=(()=>{
   if(reg&&reg.showNotification){reg.showNotification('FoxSpeak',{body:body,icon:'icon.svg',tag:'fox-reminder'})}
   else if(Notification.permission==='granted'){new Notification('FoxSpeak',{body:body})}
  }
- return{init:init,install:install,canInstall:function(){return !!deferred},askNotif:askNotif,schedule:schedule};
+ return{init:init,voice:voice,install:install,canInstall:function(){return !!deferred},askNotif:askNotif,schedule:schedule};
 })();
 window.FoxPWA=FoxPWA;

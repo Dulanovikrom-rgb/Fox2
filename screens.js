@@ -321,7 +321,7 @@ const FoxScreens=(()=>{
  }
  function bind(){
   var wk=el('wkrep');if(wk)wk.onclick=function(){if(window.FoxSprint)FoxSprint.open('weak')};
-  var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();render();if(window.FoxAudio)FoxAudio.greetLang()};
+  var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();if(window.FoxPWA)FoxPWA.voice(S.lang);render();if(window.FoxAudio)FoxAudio.greetLang()};
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};
   var fo=el('feedopen');if(fo)fo.onclick=function(){FoxStories.open()};

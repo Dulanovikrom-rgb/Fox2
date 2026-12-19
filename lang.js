@@ -13,7 +13,7 @@ const FoxLang=(()=>{
  }
  function bind(root,cb){
   root.querySelectorAll('[data-lg]').forEach(function(b){b.onclick=function(){
-   var k=b.getAttribute('data-lg');S.lang=k;save();
+   var k=b.getAttribute('data-lg');S.lang=k;save();if(window.FoxPWA)FoxPWA.voice(k);
    root.querySelectorAll('[data-lg]').forEach(function(x){var on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});
    if(window.FoxAudio&&FoxAudio.greetLang)FoxAudio.greetLang();
    if(cb)cb(k);
