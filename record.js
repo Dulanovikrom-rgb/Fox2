@@ -14,7 +14,6 @@ const FoxRecord=(()=>{
   try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}
  }
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
  function submit(kind,value){
   load();

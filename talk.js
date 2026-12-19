@@ -73,7 +73,6 @@ const FoxTalk=(()=>{
  let key=null,idx=0,tries=0,rec=null,listening=false,done=0;
 
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function norm(w){return String(w).toLowerCase().replace(/[^a-z0-9']/g,'')}
  function words(s){return String(s).split(/\s+/).map(norm).filter(Boolean)}
 

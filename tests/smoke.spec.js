@@ -175,3 +175,9 @@ test('a11y: нет критических нарушений WCAG на глав�
     expect(bad.length, 'Нарушения WCAG на вкладке ' + tab + ':\n' + report).toBe(0);
   }
 });
+
+test('esc(): пять замен, одна общая функция', async ({ page }) => {
+  await openApp(page);
+  const r = await page.evaluate(function () { return esc('<a href="x" t=\'y\'>&</a>'); });
+  expect(r).toBe('&lt;a href=&quot;x&quot; t=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
+});

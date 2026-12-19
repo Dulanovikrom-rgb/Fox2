@@ -15,7 +15,6 @@ const FoxPlan=(()=>{
  function talk(sec){var r=rec();r.talk=1;add(sec||90)}
  function minutes(){return Math.floor((rec().sec||0)/60)}
  function reached(){return minutes()>=goal()}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function steps(){
   var r=rec(),weak=window.FoxProgress?FoxProgress.weakList().length:0,due=window.FoxProgress?FoxProgress.dueWords():0;
   var list=[

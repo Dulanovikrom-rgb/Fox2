@@ -8,7 +8,6 @@ const FoxMentor=(()=>{
  let mode=null,topic=null,q=[],qi=0,score=0,wrong=0,box=null,rec=null,listening=false;
 
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function norm(w){return String(w).toLowerCase().replace(/[^a-z0-9']/g,'')}
  function words(s){return String(s).split(/\s+/).map(norm).filter(Boolean)}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,x=a[i];a[i]=a[j];a[j]=x}return a}

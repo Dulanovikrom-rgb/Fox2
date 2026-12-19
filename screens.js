@@ -33,7 +33,6 @@ const FoxScreens=(()=>{
  };
  function ui(k){return '<svg class="ui ui-'+k+'" viewBox="0 0 24 24" aria-hidden="true">'+UI[k]+'</svg>'}
  function head(title,extra){return '<header class="top"><h1>'+title+'</h1>'+(extra||'')+'</header>'}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function rank(){var w=S.words||0;if(w>=3000)return t('r4');if(w>=1200)return t('r3');if(w>=400)return t('r2');return t('r1')}
  function week(){
   var out=[],d=new Date();

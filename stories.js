@@ -21,7 +21,6 @@ const FoxStories=(()=>{
   {id:'s8b',g:'i8',ti:'Планы на неделю',en:['I plan my week on Sunday.','On Monday I study English.','On Friday I rest with my family.'],ru:['В воскресенье я планирую неделю.','В понедельник я учу английский.','В пятницу я отдыхаю с семьёй.']}
  ];
  const wr=s=>String(s).toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(function(w){return w.length>2});
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function el(id){return document.getElementById(id)}
  /* Слова: target — из слабых и повторяемых фраз, known — из выученных. */
  function wordSets(){

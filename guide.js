@@ -34,7 +34,6 @@ const FoxGuide=(()=>{
    rows:[['Я уже поел','I *HAVE* eaten'],['Они приехали','They *HAVE* arrived'],['Она закончила','She *HAS* finished'],['Мы все это видели','*ALL* of us have seen it']],
    x:[['I have eat','I have *EATEN*'],['She have finished','She *HAS* finished']],say:'*ALL* of us — все мы; *SOME* of us — некоторые из нас; *EACH* of us — каждый из нас.',re:/\b(have|has) (been|done|seen|told|finished|lived|already|\w+ed)\b/i}
  ];
- const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const hl=s=>esc(s).replace(/\*([^*]+)\*/g,'<b class="hl">$1</b>');
  const plain=s=>s.replace(/\*/g,'');
  /* Фразы темы: сначала младшие уровни, не больше шести. */

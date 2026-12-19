@@ -5,7 +5,6 @@ const FoxSprint=(()=>{
 
  function el(id){return document.getElementById(id)}
  function show(on){var e=el('sp');if(e)e.classList.toggle('on',!!on)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
  function mime(){
   var list=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'];

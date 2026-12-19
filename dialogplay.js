@@ -4,7 +4,6 @@ const FoxDialog=(()=>{
  let cur=null,idx=0,auto=false,timer=null,rec=null,chunks=[],recOn=false,lastURL=null,score=0;
 
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  /* B23: перевод реплики на язык интерфейса, фолбэк на русский. */
  function dtr(l){var g=(typeof S!=='undefined'&&S.lang)||'ru';if(g==='ru')return l.ru;return (l.t&&l.t[g])||l.ru}
  function build(){

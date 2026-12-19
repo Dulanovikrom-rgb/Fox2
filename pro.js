@@ -10,7 +10,6 @@ const FoxPro=(()=>{
  const wd=!!navigator.webdriver;
  let bannerT=null;
  const el=id=>document.getElementById(id);
- const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  function uiOn(){return !wd||!!S.proTest}
  function pro(){S.pro=S.pro||{};S.pro.leads=S.pro.leads||[];S.pro.offers=S.pro.offers||[];if(!S.pro.first)S.pro.first=Date.now();return S.pro}
  function codes(){S.codes=S.codes||{};S.codes.left=S.codes.left||{};S.codes.used=S.codes.used||{};

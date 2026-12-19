@@ -4,7 +4,6 @@ const FoxLang=(()=>{
  const ORDER=['ru','uz','kk','ky','tg','tk','tt','tr'];
  /* Татарский орнамент (тюльпан и ромбы), без флагов */
  const ORN='<svg class="lgo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-4 4-6 8-4 12 1 2 3 3 4 3s3-1 4-3c2-4 0-8-4-12z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 30l4-4 4 4-4 4zM24 30l4-4 4 4-4 4zM16 24l4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
  function html(cur){
   return '<div class="lgrid" role="group">'+ORDER.filter(function(k){return LN[k]}).map(function(k){
    var tt=k==='tt';

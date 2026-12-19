@@ -4,7 +4,6 @@ const FoxGames=(()=>{
  let mode=null,idx=0,score=0,total=5,trlOff=0,rec=null,chunks=[],recOn=false,rhyTimer=null,lastURL=null;
 
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function open(){var e=el('tr');if(e)e.classList.add('on')}
  function close(){
   stopAll();

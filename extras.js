@@ -9,7 +9,6 @@ const FoxExtras=(()=>{
  let vtab='learn',bulk=false;
 
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
  function vinit(){
   if(!S.vocab){

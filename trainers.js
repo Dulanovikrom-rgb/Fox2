@@ -6,7 +6,6 @@ const FoxTrain=(()=>{
  let mode=null,sub=null,idx=0,score=0,total=6,items=[],timer=null,left=0;
  let rec=null,chunks=[],recOn=false,lastURL=null,memFlip=[],memLock=false,anagPick=[],anagTarget='';
  function el(id){return document.getElementById(id)}
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function ic(n,c){return window.FoxIcons?FoxIcons.icon(n,c):''}
  function build(){
   var d=document.createElement('div');

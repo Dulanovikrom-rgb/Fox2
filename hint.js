@@ -31,7 +31,6 @@ const FoxHint=(()=>{
   out.sort(function(a,b){return a.s-b.s});
   return out.slice(0,n);
  }
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  /* mount: кнопка «Забыл слово» внутри host; раскрывает поле и результаты. */
  function mount(host){
   if(!host||host.querySelector('.hfbox'))return;
