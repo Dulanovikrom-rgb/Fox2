@@ -45,6 +45,19 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
+/* O02: Safari требует 206 на Range-запросы медиа. Для mp3 из кэша отдаём нужный срез. */
+function rangeResponse(req,res){
+ const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range')||'');
+ if(!m||(m[1]===''&&m[2]===''))return Promise.resolve(res);
+ return res.arrayBuffer().then(buf=>{
+  const size=buf.byteLength;let start,end;
+  if(m[1]===''){start=Math.max(0,size-(+m[2]));end=size-1}
+  else{start=+m[1];end=m[2]===''?size-1:Math.min(+m[2],size-1)}
+  if(start>=size||start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  return new Response(buf.slice(start,end+1),{status:206,statusText:'Partial Content',headers:{
+   'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+size}});
+ });
+}
 self.addEventListener('fetch',e=>{
  const r=e.request, url=new URL(r.url);
  if(r.method!=='GET'||url.origin!==location.origin)return;
@@ -60,7 +73,7 @@ self.addEventListener('fetch',e=>{
      if(r.mode==='navigate')return caches.match('index.html').then(x=>x||Response.error());
      return Response.error();
     }))
-  : caches.match(r).then(h=>h||net()));
+  : caches.match(r.url).then(h=>h?(r.headers&&r.headers.get('range')?rangeResponse(r,h):h):net()));
 });
 self.addEventListener('notificationclick',e=>{
  e.notification.close();

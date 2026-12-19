@@ -130,3 +130,25 @@ test('O01: озвучка выбранного языка кэшируется �
   await waited;
   expect(Object.keys(sw.stores['fxmedia-v1']).length).toBe(10);
 });
+
+test('O02: Range-запрос к mp3 из кэша получает 206 с нужным срезом', async () => {
+  const sw = loadSw({ Response: Response });
+  const cache = await sw.ctx.caches.open('fxmedia-v1');
+  await cache.put('voice/ru-uhi.mp3', new Response(new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), { status: 200, headers: { 'Content-Type': 'audio/mpeg' } }));
+  async function ask(range) {
+    let p = null;
+    const req = { url: 'http://local.test/voice/ru-uhi.mp3', method: 'GET', mode: 'cors', headers: new Headers(range ? { range: range } : {}) };
+    sw.handlers.fetch[0]({ request: req, respondWith: function (x) { p = x; } });
+    return p;
+  }
+  const a = await ask('bytes=2-5');
+  expect(a.status).toBe(206);
+  expect(a.headers.get('Content-Range')).toBe('bytes 2-5/10');
+  expect(Array.from(new Uint8Array(await a.arrayBuffer()))).toEqual([2, 3, 4, 5]);
+  const b = await ask('bytes=7-');
+  expect(b.headers.get('Content-Range')).toBe('bytes 7-9/10');
+  const c = await ask('bytes=-3');
+  expect(Array.from(new Uint8Array(await c.arrayBuffer()))).toEqual([7, 8, 9]);
+  expect((await ask('bytes=50-60')).status).toBe(416);
+  expect((await ask(null)).status).toBe(200);
+});
