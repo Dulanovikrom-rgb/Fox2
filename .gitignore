@@ -14,3 +14,6 @@ native/node_modules/
 native/android/
 native/ios/
 native/package-lock.json
+webkit-test-error.png
+webkit-test-result.png
+_backup/qwen_test.txt
