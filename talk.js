@@ -311,9 +311,32 @@ const FoxTalk=(()=>{
   if(window.FoxChar&&FoxChar.react)FoxChar.react('win',done*3);
  }
 
+ /* B95: переводы образцов ответов на 7 языков (не проверены носителями). Ключ — английский текст. */
+ const ANS_TR={
+  "I want to buy a jacket.":{"tt": "Мин куртка алырга телим.", "uz": "Men kurtka sotib olmoqchiman.", "tg": "Ман мехоҳам куртка харам.", "kk": "Мен күрте сатып алғым келеді.", "ky": "Мен куртка сатып алгым келет.", "tr": "Bir ceket almak istiyorum.", "tk": "Men gurtka satyn almak isleýärin."},
+  "My size is medium.":{"tt": "Минем размер уртача.", "uz": "Mening o'lchamim o'rtacha.", "tg": "Андозаи ман миёна аст.", "kk": "Менің өлшемім орташа.", "ky": "Менин өлчөмүм орто.", "tr": "Bedenim orta.", "tk": "Meniň ölçegim orta."},
+  "Yes, please.":{"tt": "Әйе, зинһар.", "uz": "Ha, iltimos.", "tg": "Ҳа, лутфан.", "kk": "Иә, өтінемін.", "ky": "Ооба, сураныч.", "tr": "Evet, lütfen.", "tk": "Hawa, haýyş."},
+  "Card, please.":{"tt": "Карта белән, зинһар.", "uz": "Karta bilan, iltimos.", "tg": "Бо корт, лутфан.", "kk": "Картамен, өтінемін.", "ky": "Карта менен, сураныч.", "tr": "Kartla, lütfen.", "tk": "Kart bilen, haýyş."},
+  "To go, please.":{"tt": "Үзем белән алып китәргә, зинһар.", "uz": "Olib ketish uchun, iltimos.", "tg": "Бо худ мебарам, лутфан.", "kk": "Алып кетуге, өтінемін.", "ky": "Алып кетүүгө, сураныч.", "tr": "Paket olsun, lütfen.", "tk": "Alyp gitmäge, haýyş."},
+  "Here you are.":{"tt": "Мә, рәхим итегез.", "uz": "Marhamat.", "tg": "Марҳамат.", "kk": "Мә, алыңыз.", "ky": "Мына, алыңыз.", "tr": "Buyurun.", "tk": "Alyň."},
+  "I have a headache.":{"tt": "Минем башым авырта.", "uz": "Boshim og'riyapti.", "tg": "Сарам дард мекунад.", "kk": "Басым ауырып тұр.", "ky": "Башым ооруп жатат.", "tr": "Başım ağrıyor.", "tk": "Kellem agyrýar."},
+  "Since yesterday.":{"tt": "Кичәдән бирле.", "uz": "Kechadan beri.", "tg": "Аз дирӯз инҷониб.", "kk": "Кешеден бері.", "ky": "Кечээден бери.", "tr": "Dünden beri.", "tk": "Düýnden bäri."},
+  "No, I do not have a fever.":{"tt": "Юк, минем температурам юк.", "uz": "Yo'q, haroratim yo'q.", "tg": "Не, ҳарорати ман нест.", "kk": "Жоқ, менің қызуым жоқ.", "ky": "Жок, менин табым жок.", "tr": "Hayır, ateşim yok.", "tk": "Ýok, meniň gyzgynym ýok."},
+  "Okay, thank you.":{"tt": "Яхшы, рәхмәт.", "uz": "Yaxshi, rahmat.", "tg": "Хуб, раҳмат.", "kk": "Жақсы, рақмет.", "ky": "Макул, рахмат.", "tr": "Tamam, teşekkür ederim.", "tk": "Bolýar, sag boluň."},
+  "Yes, I have a reservation.":{"tt": "Әйе, минем алдан заказым бар.", "uz": "Ha, mening bronim bor.", "tg": "Ҳа, ман брон дорам.", "kk": "Иә, менде броньдау бар.", "ky": "Ооба, менде бронь бар.", "tr": "Evet, rezervasyonum var.", "tk": "Hawa, meniň bronym bar."},
+  "My name is Ikrom.":{"tt": "Минем исемем Икром.", "uz": "Mening ismim Ikrom.", "tg": "Номи ман Икром аст.", "kk": "Менің атым Икром.", "ky": "Менин атым Икром.", "tr": "Benim adım Ikrom.", "tk": "Meniň adym Ikrom."},
+  "Two nights, please.":{"tt": "Ике төн, зинһар.", "uz": "Ikki kecha, iltimos.", "tg": "Ду шаб, лутфан.", "kk": "Екі түн, өтінемін.", "ky": "Эки түн, сураныч.", "tr": "İki gece, lütfen.", "tk": "Iki gije, haýyş."},
+  "I am from a small town.":{"tt": "Мин кечкенә шәһәрдән.", "uz": "Men kichik shaharchadanman.", "tg": "Ман аз як шаҳраки хурд ҳастам.", "kk": "Мен шағын қаладанмын.", "ky": "Мен чакан шаардан болом.", "tr": "Küçük bir kasabadanım.", "tk": "Men kiçi şäherden."},
+  "Yes, I like English.":{"tt": "Әйе, миңа инглиз теле ошый.", "uz": "Ha, menga ingliz tili yoqadi.", "tg": "Ҳа, ба ман забони англисӣ маъқул аст.", "kk": "Иә, маған ағылшын тілі ұнайды.", "ky": "Ооба, мага англис тили жагат.", "tr": "Evet, İngilizceyi seviyorum.", "tk": "Hawa, maňa iňlis dili ýaraýar."},
+  "Yes, I can send it now.":{"tt": "Әйе, хәзер җибәрә алам.", "uz": "Ha, hozir yubora olaman.", "tg": "Ҳа, ҳозир фиристода метавонам.", "kk": "Иә, қазір жібере аламын.", "ky": "Ооба, азыр жиберем.", "tr": "Evet, şimdi gönderebilirim.", "tk": "Hawa, indi iberip bilerin."},
+  "I will finish today.":{"tt": "Мин бүген тәмамлыйм.", "uz": "Bugun tugataman.", "tg": "Ман имрӯз ба анҷом мерасонам.", "kk": "Мен бүгін аяқтаймын.", "ky": "Мен бүгүн бүтүрөм.", "tr": "Bugün bitireceğim.", "tk": "Men şu gün tamamlaryn."},
+  "Good idea. Let us take a break.":{"tt": "Яхшы идея. Аз ял итик.", "uz": "Yaxshi fikr. Tanaffus qilaylik.", "tg": "Фикри хуб. Танаффус кунем.", "kk": "Жақсы идея. Үзіліс жасайық.", "ky": "Жакшы идея. Танапис жасайлы.", "tr": "İyi fikir. Bir mola verelim.", "tk": "Gowy pikir. Dynç alalyň."},
+  "I want to go to the center.":{"tt": "Мин үзәккә барырга телим.", "uz": "Men markazga bormoqchiman.", "tg": "Ман мехоҳам ба марказ равам.", "kk": "Мен орталыққа барғым келеді.", "ky": "Мен борборго баргым келет.", "tr": "Merkeze gitmek istiyorum.", "tk": "Men merkeze gitmek isleýärin."},
+  "How much is it?":{"tt": "Бу күпме тора?", "uz": "Bu qancha turadi?", "tg": "Нархаш чанд аст?", "kk": "Бұл қанша тұрады?", "ky": "Бул канча турат?", "tr": "Bu ne kadar?", "tk": "Bu näçe durýar?"}
+ };
  function samples(){
   var out=[];
-  Object.keys(SC).forEach(function(k){SC[k].steps.forEach(function(s,i){if(s.ans)out.push({id:'tk_'+k+'_'+i,en:s.ans[0],ru:s.ans[1],lvl:'A1',em:''})})});
+  Object.keys(SC).forEach(function(k){SC[k].steps.forEach(function(s,i){if(s.ans)out.push({id:'tk_'+k+'_'+i,en:s.ans[0],ru:s.ans[1],lvl:'A1',em:'',tr:ANS_TR[s.ans[0]]})})});
   return out;
  }
  return{open:open,close:close,supported:supported,samples:samples};

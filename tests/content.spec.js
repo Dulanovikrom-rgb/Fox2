@@ -22,3 +22,14 @@ test('контент: уникальные id и тексты; у каждого
   expect(r.empty).toEqual([]);
   expect(r.small).toEqual([]);
 });
+
+test('B95: у каждой фразы есть перевод на все 8 языков',async({page})=>{
+  await openApp(page);
+  await expect.poll(function(){return page.evaluate(function(){return PHRASES.some(function(p){return p.id>=6000&&!p.dlg})})},{timeout:20000}).toBe(true);
+  const gaps=await page.evaluate(function(){
+    const need=['ru','tt','uz','tg','kk','ky','tr','tk'],g=[];
+    PHRASES.forEach(function(p){need.forEach(function(k){if(!p[k]||!String(p[k]).trim())g.push(p.id+':'+k)})});
+    return g;
+  });
+  expect(gaps.slice(0,10)).toEqual([]);
+});
