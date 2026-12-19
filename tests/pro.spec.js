@@ -67,3 +67,9 @@ test('F02: открытие спринта и диалога считается 
   });
   expect(r).toEqual([1,1]);
 });
+
+test('F03: window.fetch не подменяется, перевод слова считается из doAutoTr',async({page})=>{
+  await openApp(page);
+  const r=await page.evaluate(function(){return String(window.fetch).indexOf('[native code]')>=0});
+  expect(r).toBe(true);
+});

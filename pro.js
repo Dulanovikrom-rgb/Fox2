@@ -233,8 +233,6 @@ const FoxPro=(()=>{
   new MutationObserver(function(list){
    list.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1&&['dg','tk','onb'].indexOf(n.id)>=0)attach(n)})});
   }).observe(document.body,{childList:true});
-  var of=window.fetch;
-  if(of)window.fetch=function(u){try{if(String(u).indexOf('mymemory')>=0)hit('tr')}catch(e){}return of.apply(this,arguments)};
   if(window.FoxBackup){
    var ex=FoxBackup.exportFile,im=FoxBackup.importFile;
    FoxBackup.exportFile=function(){log('export');return ex.apply(this,arguments)};
@@ -248,6 +246,6 @@ const FoxPro=(()=>{
   pro();codes();var a=A();a.days[today()]=1;
   log('app_open');watch();
  }
- return{init:init,isPro:isPro,apply:apply,open:open,card:card,cardsSettings:cardsSettings,bind:bind,make:make,weakCap:weakCap,status:status,uiOn:uiOn};
+ return{init:init,hit:hit,isPro:isPro,apply:apply,open:open,card:card,cardsSettings:cardsSettings,bind:bind,make:make,weakCap:weakCap,status:status,uiOn:uiOn};
 })();
 window.FoxPro=FoxPro;

@@ -158,6 +158,8 @@ const FoxExtras=(()=>{
  function doAutoTr(en,ck){
   var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(en)+'&langpair='+encodeURIComponent('en|'+S.lang);
   FoxAudio.toast('...');
+  /* F03: счётчик переводов вызывается здесь, а не подменой window.fetch. */
+  if(window.FoxPro)FoxPro.hit('tr');
   fetch(url).then(function(r){return r.json()}).then(function(j){
    var v=j&&j.responseData&&j.responseData.translatedText;
    if(v){el('vi2').value=v;try{localStorage.setItem(ck,v)}catch(e){}FoxAudio.toast(t('autochk'))}else{FoxAudio.toast('-')}
