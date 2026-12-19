@@ -170,3 +170,24 @@ test('O03: имя кэша переживает перезапуск service wor
   expect(left).not.toContain('foxspeak-old');
   expect(left).toContain('fxmeta-v1');
 });
+
+test('O04: ошибка ядра роняет установку, ошибка необязательного — нет', async () => {
+  const bad = loadSw({ Response: Response, fail: function (u) { return u.endsWith('/state.js'); } });
+  let p = null;
+  bad.handlers.install[0]({ waitUntil: function (x) { p = x; } });
+  await expect(p).rejects.toThrow('core not cached');
+  const ok = loadSw({ Response: Response, fail: function (u) { return u.endsWith('/icon-192.png') || u.endsWith('/fonts/fonts.css'); } });
+  ok.handlers.install[0]({ waitUntil: function (x) { p = x; } });
+  await p;
+  expect(Object.keys(ok.stores).some(function (k) { return k.indexOf('foxspeak-') === 0; })).toBe(true);
+});
+
+test('O04: каждый <script src> из index.html входит в ядро SHELL', async () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const srcs = Array.from(html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)).map(function (m) { return m[1].split('?')[0]; })
+    .filter(function (s) { return !/^(https?:)?\/\//.test(s); });
+  const sw = loadSw();
+  const core = sw.ctx.CORE || require('vm').runInContext('CORE', sw.ctx);
+  const missing = srcs.filter(function (s) { return core.indexOf(s) < 0; });
+  expect(missing).toEqual([]);
+});

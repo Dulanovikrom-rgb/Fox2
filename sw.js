@@ -12,17 +12,23 @@ function getName(){
 /* Озвучка и lo-fi живут в отдельном кэше: он не стирается при каждой смене версии оболочки. */
 const MEDIA='fxmedia-v1';
 const VOICE_KEYS=['fq0','fqerr','fqok','newrecord','ntfbody','proud','ucal','udone','ugoal','uhi'];
-const SHELL=[
- 'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2','fonts/plus-jakarta-sans-latin.woff2',
- '.','index.html','styles.css','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png',
- 'i18n.js','i18n2.js','lang.js','content.js','cheats.js','guide.js','data-extra.js','phrases-life.js','phrases-work.js','phrases.js','packs.js','state.js','audio.js','music.js','progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','mentor.js','record.js','retention.js','screens.js','extras.js','backup.js','promo-data.js','pro.js','stats.js','onboarding.js','privacy.html','terms.html','fox.js','icons.js','scenes.js','fox2d.js','notify.js','pwa.js','boot.js',
- 'phrases-be.js','phrases-present.js','phrases-modal.js','phrases-past.js','phrases-future.js','phrases-other.js','phrases-extra.js','phrases-b1.js','phrases-b2.js','phrases-table.js','phrases-old.js',
- 'phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js','phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js',
- 'phrases-migrant-arrival.js','phrases-migrant-transport.js','phrases-migrant-housing.js','phrases-migrant-shopping.js','phrases-migrant-work.js','phrases-migrant-health.js','phrases-migrant-admin.js','phrases-migrant-everyday.js',
- 'phrases-restaurant.js','phrases-emergency.js','phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js',
- 'phrases-topup.js','phrases-pack1.js','phrases-pack2.js','hint.js','stories.js','plan.js',
- 'fox_full.webp','fox_card.webp','fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
+/* O04: ядро — без него приложение не работает офлайн: при ошибке установка падает и остаётся прежняя версия.
+   Необязательное (шрифты, иконки, картинки, ленивые паки) докачивается по возможности. */
+const CORE=[
+ '.','index.html','styles.css','manifest.webmanifest','i18n.js','i18n2.js','lang.js','content.js','cheats.js','guide.js','data-extra.js','phrases-life.js','phrases-work.js','phrases.js','packs.js','state.js','audio.js','music.js',
+ 'progress.js','sprint.js','games.js','trainers.js','dialog.js','dialogplay.js','talk.js','mentor.js','record.js','retention.js','screens.js','extras.js','backup.js','promo-data.js','pro.js','stats.js','onboarding.js','fox.js',
+ 'scenes.js','fox2d.js','notify.js','pwa.js','boot.js','phrases-be.js','phrases-present.js','phrases-modal.js','phrases-past.js','phrases-future.js','phrases-other.js','phrases-extra.js','phrases-b1.js','phrases-b2.js',
+ 'phrases-table.js','phrases-old.js','phrases-grammar-be.js','phrases-grammar-present.js','phrases-grammar-negation.js','phrases-grammar-modal.js','phrases-grammar-past.js','phrases-grammar-future.js','phrases-grammar-perfect.js',
+ 'phrases-grammar-passive.js','phrases-grammar-conditional.js','phrases-grammar-reported.js','phrases-grammar-gerund.js','phrases-grammar-phrasal.js','phrases-migrant-arrival.js','phrases-migrant-transport.js',
+ 'phrases-migrant-housing.js','phrases-migrant-shopping.js','phrases-migrant-work.js','phrases-migrant-health.js','phrases-migrant-admin.js','phrases-migrant-everyday.js','phrases-restaurant.js','phrases-emergency.js',
+ 'phrases-transport.js','phrases-interview.js','phrases-shopping.js','phrases-tech.js','phrases-bank.js','phrases-everyday.js','phrases-housing.js','phrases-topup.js','hint.js','stories.js','plan.js'
 ];
+const OPTIONAL=[
+ 'fonts/fonts.css','fonts/caveat-cyrillic-ext.woff2','fonts/caveat-cyrillic.woff2','fonts/caveat-latin-ext.woff2','fonts/caveat-latin.woff2','fonts/plus-jakarta-sans-cyrillic-ext.woff2','fonts/plus-jakarta-sans-latin-ext.woff2',
+ 'fonts/plus-jakarta-sans-latin.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','privacy.html','terms.html','icons.js','phrases-pack1.js','phrases-pack2.js','fox_full.webp','fox_card.webp',
+ 'fox_call.webp','lofi_1.mp3','lofi_2.mp3','lofi_3.mp3','lofi_4.mp3','lofi_5.mp3'
+];
+const SHELL=CORE.concat(OPTIONAL);
 /* B11: cache version derived from server fingerprint - no manual bump on each deploy. */
 function stamp(){
  return fetch('index.html',{cache:'no-store'}).then(r=>{
@@ -37,7 +43,7 @@ function precache(c,list){
  function next(){
   if(i>=list.length){
    if(bad.length)console.warn('[sw] not cached:',bad.length,bad.slice(0,8));
-   return ok;
+   return bad;
   }
   var batch=list.slice(i,i+6);i+=6;
   return Promise.all(batch.map(function(u){
@@ -47,7 +53,7 @@ function precache(c,list){
  return next();
 }
 self.addEventListener('install',e=>{
- e.waitUntil(stamp().then(v=>caches.open(v).then(c=>precache(c,SHELL)).then(()=>setName(v))).then(()=>self.skipWaiting()));
+ e.waitUntil(stamp().then(v=>caches.open(v).then(c=>precache(c,CORE).then(bad=>{if(bad.length)throw new Error('core not cached: '+bad.join(','))}).then(()=>precache(c,OPTIONAL))).then(()=>setName(v))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
  e.waitUntil(getName().then(CACHE=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k))))).then(()=>self.clients.claim()));
