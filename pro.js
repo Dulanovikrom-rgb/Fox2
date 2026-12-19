@@ -13,7 +13,10 @@ const FoxPro=(()=>{
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  function uiOn(){return !wd||!!S.proTest}
  function pro(){S.pro=S.pro||{};S.pro.leads=S.pro.leads||[];S.pro.offers=S.pro.offers||[];if(!S.pro.first)S.pro.first=Date.now();return S.pro}
- function codes(){S.codes=S.codes||{};S.codes.left=S.codes.left||{};S.codes.used=S.codes.used||{};return S.codes}
+ function codes(){S.codes=S.codes||{};S.codes.left=S.codes.left||{};S.codes.used=S.codes.used||{};
+  /* L04: старые записи могли хранить сырой код в n — стираем, оставляем только время. */
+  Object.keys(S.codes.used).forEach(function(h){var u=S.codes.used[h];if(u&&typeof u==='object'&&'n' in u)delete u.n});
+  return S.codes}
  function fmt(ts){var d=new Date(ts);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
  function isPro(){var p=pro(),n=Date.now();return !!(p.life||(p.until&&p.until>n))}
  
@@ -92,7 +95,7 @@ const FoxPro=(()=>{
    if(def.who==='new'&&Date.now()-p.first>14*DAY)return{ok:0,msg:'Код для новых пользователей'};
    if(def.who==='streak'&&(!window.FoxRetention||FoxRetention.streak()<3))return{ok:0,msg:'Нужна серия занятий 3 дня подряд'};
    if(def.who==='back'&&lastGap()<7)return{ok:0,msg:'Код для тех, кто вернулся после перерыва от 7 дней'};
-   c.used[h]={t:Date.now(),n:code};
+   c.used[h]={t:Date.now()};
    if(def.lim)c.left[h]-=1;
    var msg;
    if(def.d){p.until=Math.max(Date.now(),p.until||0)+def.d*DAY;msg='Pro активен до '+fmt(p.until)}
@@ -189,7 +192,7 @@ const FoxPro=(()=>{
  function diag(){
   var f=funnel(),a=A(),c=codes();
   var st=['app_open','onboarding_step_2','first_sprint','first_dialog','first_weak','limit_hit','pro_view','promo_try','promo_ok','export','import','error','exit'].map(function(k){return k+': '+(a.cnt[k]||0)}).join('\n');
-  var rows=Object.keys(c.used).map(function(h){var u=c.used[h];return esc(u.n||'?')+': применён '+fmt(u.t)+(c.left[h]!=null?', осталось '+c.left[h]:'')}).join('\n')||'нет';
+  var rows=Object.keys(c.used).map(function(h){var u=c.used[h];return esc(h.slice(0,8))+': применён '+fmt(u.t)+(c.left[h]!=null?', осталось '+c.left[h]:'')}).join('\n')||'нет';
   return'<div class="glass setc" id="diagc"><h3>Диагностика</h3><p class="mut">Только данные этого устройства, никуда не отправляются.</p><pre style="white-space:pre-wrap;font-size:12px">Первый запуск: '+f.first+'\nПоследний шаг: '+esc(f.last_stage)+'\nПричина ухода: '+esc(f.last_reason)+'\nD1: '+(f.D1?'да':'нет')+' · D3: '+(f.D3?'да':'нет')+' · D7: '+(f.D7?'да':'нет')+'\n\n'+st+'\n\nПрименённые коды:\n'+rows+'</pre>'
    +'<button class="btn g" id="diagdl" type="button">Скачать события JSON</button></div>';
  }
@@ -197,7 +200,7 @@ const FoxPro=(()=>{
  function bind(){
   var c=el('proc');if(c)c.onclick=open;
   var dl=el('diagdl');if(dl)dl.onclick=function(){
-   var blob=new Blob([JSON.stringify({funnel:funnel(),events:A().ev,codes:codes()},null,1)],{type:'application/json'});
+   var blob=new Blob([JSON.stringify({funnel:funnel(),events:A().ev},null,1)],{type:'application/json'});
    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='foxspeak-events.json';document.body.appendChild(a);a.click();a.remove();
   };
   var h=el('appver');

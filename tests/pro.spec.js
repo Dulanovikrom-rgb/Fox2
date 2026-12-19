@@ -45,3 +45,13 @@ test('Pro: код «для вернувшихся» (back) работает по
   expect(r[1]).toBe(1);
   expect(r[2]).toBe(true);
 });
+
+test('Pro: сырой промокод не хранится в S.codes',async({page})=>{
+  await openApp(page);
+  const r=await page.evaluate(async function(){
+    window.PROMO_TEST=[await FoxPro.make('zz-secret',{d:1})];
+    await FoxPro.apply('zz-secret');
+    return JSON.stringify(S.codes);
+  });
+  expect(r.toUpperCase()).not.toContain('ZZ-SECRET');
+});
