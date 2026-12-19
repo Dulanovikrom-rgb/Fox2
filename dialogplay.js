@@ -8,8 +8,8 @@ const FoxDialog=(()=>{
  function dtr(l){var g=(typeof S!=='undefined'&&S.lang)||'ru';if(g==='ru')return l.ru;return (l.t&&l.t[g])||l.ru}
  function build(){
   var d=document.createElement('div');
-  d.className='ov';d.id='dg';
-  d.innerHTML='<div class="row sp"><button class="btn g" id="dgx" type="button">&#10005;</button><b id="dgt"></b><span class="mut" id="dgs"></span></div><div id="dgb"></div>';
+  d.className='ov';d.id='dg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="row sp"><button class="btn g" id="dgx" type="button" aria-label="'+t('close')+'">&#10005;</button><b id="dgt"></b><span class="mut" id="dgs"></span></div><div id="dgb"></div>';
   document.body.appendChild(d);
   el('dgx').onclick=close;
   return d;

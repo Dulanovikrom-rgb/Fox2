@@ -8,7 +8,7 @@ const FoxOnb=(()=>{
  function open(done){
   var m=el('onb');
   if(!m){
-   m=document.createElement('div');m.className='modal onb';m.id='onb';m.style.zIndex=38;
+   m=document.createElement('div');m.className='modal onb';m.id='onb';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.style.zIndex=38;
    m.innerHTML='<div class="glass mbox onbox" id="onbx"></div>';
    document.body.appendChild(m);
   }

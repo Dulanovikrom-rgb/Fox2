@@ -95,8 +95,8 @@ const FoxTalk=(()=>{
 
  function build(){
   var d=document.createElement('div');
-  d.className='ov';d.id='tk';
-  d.innerHTML='<div class="row sp"><button class="btn g" id="tkx" type="button">&#10005;</button><b id="tkt"></b><span class="mut" id="tks"></span></div><div id="tkb"></div>';
+  d.className='ov';d.id='tk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="row sp"><button class="btn g" id="tkx" type="button" aria-label="'+t('close')+'">&#10005;</button><b id="tkt"></b><span class="mut" id="tks"></span></div><div id="tkb"></div>';
   document.body.appendChild(d);
   el('tkx').onclick=close;
   return d;

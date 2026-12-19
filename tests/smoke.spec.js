@@ -181,3 +181,20 @@ test('esc(): пять замен, одна общая функция', async ({ 
   const r = await page.evaluate(function () { return esc('<a href="x" t=\'y\'>&</a>'); });
   expect(r).toBe('&lt;a href=&quot;x&quot; t=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
 });
+
+test('Y02: кнопки «✕» подписаны, модалки и тосты размечены', async ({ page }) => {
+  await openApp(page);
+  const r = await page.evaluate(function () {
+    const unl = Array.from(document.querySelectorAll('button')).filter(function (b) {
+      return b.textContent.trim() === '✕' && !b.getAttribute('aria-label');
+    }).length;
+    FoxAudio.toast('x');
+    const toast = document.querySelector('.toast').getAttribute('role');
+    const dlg = ['sp', 'tr', 'md', 'vm'].every(function (i) {
+      const e = document.getElementById(i);
+      return e && e.getAttribute('role') === 'dialog' && e.getAttribute('aria-modal') === 'true';
+    });
+    return [unl, toast, dlg];
+  });
+  expect(r).toEqual([0, 'status', true]);
+});

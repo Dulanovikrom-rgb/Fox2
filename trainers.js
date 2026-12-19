@@ -9,8 +9,8 @@ const FoxTrain=(()=>{
  function ic(n,c){return window.FoxIcons?FoxIcons.icon(n,c):''}
  function build(){
   var d=document.createElement('div');
-  d.className='ov';d.id='tn2';
-  d.innerHTML='<div class="row sp"><button class="btn g" id="tnx" type="button">&#10005;</button><b id="tnt"></b><span class="mut" id="tns"></span></div><div id="tnb"></div>';
+  d.className='ov';d.id='tn2';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="row sp"><button class="btn g" id="tnx" type="button" aria-label="'+t('close')+'">&#10005;</button><b id="tnt"></b><span class="mut" id="tns"></span></div><div id="tnb"></div>';
   document.body.appendChild(d);
   el('tnx').onclick=close;
   return d;

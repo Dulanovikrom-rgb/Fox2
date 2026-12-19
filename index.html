@@ -14,20 +14,20 @@
 :root{color-scheme:light dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:light-dark(#FAF7F2,#16121F);color:light-dark(#1E1B26,#F5EFE6);padding:env(safe-area-inset-top) 0 0;overflow:hidden}
+body{font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:#FAF7F2;background:light-dark(#FAF7F2,#16121F);color:#1E1B26;color:light-dark(#1E1B26,#F5EFE6);padding:env(safe-area-inset-top) 0 0;overflow:hidden}
 #app{height:100%;overflow-y:auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
 .ov,.sheet,.modal,.drop{display:none}
-nav#nav{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5;background:light-dark(#FFFFFF,#221C31)}
-.boot-err{margin:40px auto;max-width:340px;padding:20px;text-align:center;border:1px solid light-dark(#E8E2D9,#332B45);border-radius:18px}
-.boot-err code{display:block;margin-top:10px;font-size:12px;color:light-dark(#DC2626,#F87171);word-break:break-all;text-align:left}
+nav#nav{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5;background:#FFFFFF;background:light-dark(#FFFFFF,#221C31)}
+.boot-err{margin:40px auto;max-width:340px;padding:20px;text-align:center;border:1px solid #E8E2D9;border:1px solid light-dark(#E8E2D9,#332B45);border-radius:18px}
+.boot-err code{display:block;margin-top:10px;font-size:12px;color:#DC2626;color:light-dark(#DC2626,#F87171);word-break:break-all;text-align:left}
 </style>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="app"></div>
 <nav class="glass" id="nav"></nav>
-<div class="ov" id="sp">
- <div class="row sp"><button class="btn g" id="spx" type="button">&#10005;</button><div class="mut" id="hud"></div><div class="mut" id="tt"></div></div>
+<div class="ov" id="sp" role="dialog" aria-modal="true">
+ <div class="row sp"><button class="btn g" id="spx" type="button" aria-label="Закрыть">&#10005;</button><div class="mut" id="hud"></div><div class="mut" id="tt"></div></div>
  <div class="lvlbadge" id="lvbadge"></div>
  <div class="bar" style="margin-top:10px"><i id="tb"></i></div>
  <div class="mut" id="cal" style="margin-top:8px;text-align:center"></div>
@@ -36,10 +36,10 @@ nav#nav{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 12px cal
  <div class="row" style="gap:10px"><button class="btn g" style="flex:1" id="hb" type="button"></button><button class="btn g" id="vb" type="button"></button></div>
 </div>
 <div class="sheet" id="sh"><div class="sl" id="sl"></div><div class="dots" id="dt"></div><div style="padding:0 24px"><button class="btn big" id="shx" type="button"></button></div></div>
-<div class="ov" id="tour"><div class="glass" style="padding:24px;max-width:340px;text-align:center"><div class="note" id="tn"></div><p id="tp"></p><button class="btn" id="tb2" type="button"></button></div></div>
-<div class="modal" id="md"><div class="glass mbox" id="mb"></div></div>
-<div class="modal" id="vm"><div class="glass mbox" id="vsh"></div></div>
-<div class="ov" id="tr"><div class="row sp"><button class="btn g" id="trx" type="button">&#10005;</button><b id="trt"></b><span id="trs" class="mut"></span></div><div id="trb"></div></div>
+<div class="ov" id="tour" role="dialog" aria-modal="true"><div class="glass" style="padding:24px;max-width:340px;text-align:center"><div class="note" id="tn"></div><p id="tp"></p><button class="btn" id="tb2" type="button"></button></div></div>
+<div class="modal" id="md" role="dialog" aria-modal="true"><div class="glass mbox" id="mb"></div></div>
+<div class="modal" id="vm" role="dialog" aria-modal="true"><div class="glass mbox" id="vsh"></div></div>
+<div class="ov" id="tr" role="dialog" aria-modal="true"><div class="row sp"><button class="btn g" id="trx" type="button" aria-label="Закрыть">&#10005;</button><b id="trt"></b><span id="trs" class="mut"></span></div><div id="trb"></div></div>
 <div class="drop glass" id="dr"></div>
 <script src="i18n.js"></script>
 <script src="i18n2.js"></script>

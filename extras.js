@@ -59,7 +59,7 @@ const FoxExtras=(()=>{
   }).join('');
   var code=String(S.lang).toUpperCase();
   var langs=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
-  box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+t('mwords')+'</h2><button class="btn g" id="vx" type="button">&#10005;</button></div>'
+  box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+t('mwords')+'</h2><button class="btn g" id="vx" type="button" aria-label="'+t('close')+'">&#10005;</button></div>'
    +'<div class="row" style="gap:8px;margin-bottom:10px"><button class="btn g" id="vdir" type="button" style="flex:1">'+(trFirst?code+' &#8594; EN':'EN &#8594; '+code)+'</button><select id="vlng" style="flex:1">'+langs+'</select></div>'
    +'<h3 class="vah">'+t('addw')+'</h3>'
    +(bulk

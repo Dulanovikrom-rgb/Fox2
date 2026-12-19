@@ -9,10 +9,11 @@
  --border:light-dark(#E8E2D9,#332B45);
  --tx:light-dark(#1E1B26,#F5EFE6);
  --mut:light-dark(#6B6478,#A79DB8);
- --or:light-dark(#E85D14,#FF8A3D);
+ --or:light-dark(#C2410C,#FF8A3D);
  --or-soft:light-dark(#FFF0E6,#3A2418);
  --on-or:light-dark(#FFFFFF,#1A1206);
- --ok:light-dark(#0E9F6E,#4ADE9B);
+ --ok:light-dark(#047857,#4ADE9B);
+ --on-ok:light-dark(#FFFFFF,#06281B);
  --err:light-dark(#DC2626,#F87171);
  --shadow:light-dark(0 2px 8px rgba(30,27,38,.08),0 2px 12px rgba(0,0,0,.4));
  --glass:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06));
@@ -36,13 +37,13 @@ h2{font-size:20px;margin:18px 0 10px}
 nav.glass{position:fixed;left:0;right:0;bottom:0;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;background:var(--surface)}
 nav button{flex:1;background:0;border:0;color:var(--mut);font:700 11px var(--sys);padding:8px 2px;border-radius:var(--r)}
 /* WCAG AA: белый на #E85D14 даёт ~3.5:1 (<4.5 для 11px) — в светлой теме фон темнее. */
-nav button.on{color:var(--on-or);background:light-dark(#C2410C,#FF8A3D)}
+nav button.on{color:var(--on-or);background:#C2410C;background:light-dark(#C2410C,#FF8A3D)}
 .pill{padding:12px 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--tx);font:700 16px var(--acc);transition:transform .1s}
 .pill:active{transform:scale(.95)}
 /* WCAG AA: белый на #E85D14 ~3.5:1 (<4.5 для 16px) — в светлой теме фон темнее. */
-.pill.sel{background:light-dark(#C2410C,#FF8A3D);color:var(--on-or);border-color:light-dark(#C2410C,#FF8A3D)}
+.pill.sel{background:#C2410C;background:light-dark(#C2410C,#FF8A3D);color:var(--on-or);border-color:#C2410C;border-color:light-dark(#C2410C,#FF8A3D)}
 .pill.wrong{background:var(--err);color:#fff;border-color:var(--err)}
-.pill.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pill.right{background:var(--ok);color:var(--on-ok);border-color:var(--ok)}
 .pill:disabled{opacity:.9}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .ov.on{display:flex}
@@ -151,10 +152,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-of
 /* ===== V2 premium: акварель, бумага, стекло с бликом, двухслойные тени ===== */
 :root{--shadow:light-dark(0 1px 2px rgba(30,27,38,.06),0 10px 28px rgba(30,27,38,.10)),light-dark(0 1px 2px rgba(0,0,0,.42),0 12px 32px rgba(0,0,0,.5))}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E")}
-.stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(44% 36% at 78% 30%,var(--or-soft),transparent 72%),radial-gradient(38% 32% at 16% 64%,light-dark(#EAF4EE,#1E2A26),transparent 72%),radial-gradient(30% 26% at 50% 90%,light-dark(#F4EDE2,#241D33),transparent 74%)}
-.glass{backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);box-shadow:var(--shadow),inset 0 1px 0 light-dark(rgba(255,255,255,.65),rgba(255,255,255,.10))}
+.stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(44% 36% at 78% 30%,var(--or-soft),transparent 72%),radial-gradient(38% 32% at 16% 64%,#EAF4EE,transparent 72%),radial-gradient(30% 26% at 50% 90%,#F4EDE2,transparent 74%);background:radial-gradient(44% 36% at 78% 30%,var(--or-soft),transparent 72%),radial-gradient(38% 32% at 16% 64%,light-dark(#EAF4EE,#1E2A26),transparent 72%),radial-gradient(30% 26% at 50% 90%,light-dark(#F4EDE2,#241D33),transparent 74%)}
+.glass{backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.65);box-shadow:var(--shadow),inset 0 1px 0 light-dark(rgba(255,255,255,.65),rgba(255,255,255,.10))}
 .btn{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%)}
-.btn.g{background-image:linear-gradient(180deg,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.07)),rgba(255,255,255,0) 52%)}
+.btn.g{background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 52%);background-image:linear-gradient(180deg,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.07)),rgba(255,255,255,0) 52%)}
 b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .ic{width:1.15em;height:1.15em;vertical-align:-.22em;color:inherit;flex:none}
 .em-ic{width:56px;height:56px;color:var(--or)}
@@ -513,3 +514,41 @@ html,body,#app{max-width:100%;overflow-x:hidden}
 .vah{margin:4px 0 0;font-size:15px}
 .hero2 .hgo{background-color:#C2410C;background-image:none;color:#fff;font-size:19px}
 .feedline,.feedline span{color:var(--tx)}
+
+/* Y04: запасные цвета для браузеров без light-dark(). */
+@supports not (color:light-dark(#000,#fff)){
+ :root{
+  --bg:#FAF7F2;
+  --surface:#FFFFFF;
+  --surface-2:#F3EEE7;
+  --border:#E8E2D9;
+  --tx:#1E1B26;
+  --mut:#6B6478;
+  --or:#C2410C;
+  --or-soft:#FFF0E6;
+  --on-or:#FFFFFF;
+  --ok:#047857;
+  --on-ok:#FFFFFF;
+  --err:#DC2626;
+  --shadow:0 2px 8px rgba(30,27,38,.08);
+  --glass:rgba(255,255,255,.72);
+ }
+ @media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16121F;
+    --surface:#221C31;
+    --surface-2:#2C2440;
+    --border:#332B45;
+    --tx:#F5EFE6;
+    --mut:#A79DB8;
+    --or:#FF8A3D;
+    --or-soft:#3A2418;
+    --on-or:#1A1206;
+    --ok:#4ADE9B;
+    --on-ok:#06281B;
+    --err:#F87171;
+    --shadow:0 2px 12px rgba(0,0,0,.4);
+    --glass:rgba(255,255,255,.06);
+  }
+ }
+}

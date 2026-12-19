@@ -112,7 +112,7 @@ const FoxMentor=(()=>{
 
  /* ---------- оболочка ---------- */
  function build(){
-  var d=document.createElement('div');d.className='ov';d.id='mt';
+  var d=document.createElement('div');d.className='ov';d.id='mt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   d.innerHTML='<div class="row sp"><button class="btn g" id="mtx" type="button" aria-label="Закрыть">&#10005;</button><b id="mtt"></b><span class="mut" id="mts"></span></div><div id="mtb" class="mt-body"></div><p class="mut mt-label">'+LABEL+'</p>';
   document.body.appendChild(d);
   el('mtx').onclick=close;

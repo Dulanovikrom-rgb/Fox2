@@ -33,7 +33,7 @@ const FoxNotify=(()=>{
   var m=el('ntf');
   if(!m){
    m=document.createElement('div');
-   m.className='modal';m.id='ntf';m.style.zIndex=36;
+   m.className='modal';m.id='ntf';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.style.zIndex=36;
    m.innerHTML='<div class="glass mbox" id="ntfb"></div>';
    document.body.appendChild(m);
   }

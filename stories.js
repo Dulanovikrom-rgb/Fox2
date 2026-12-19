@@ -71,8 +71,8 @@ const FoxStories=(()=>{
  }
  function build(){
   var d=document.createElement('div');
-  d.className='ov';d.id='fd';
-  d.innerHTML='<div class="row sp"><button class="btn g" id="fdx" type="button">&#10005;</button><b id="fdt"></b><span class="mut"></span></div><div id="fdb"></div>';
+  d.className='ov';d.id='fd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="row sp"><button class="btn g" id="fdx" type="button" aria-label="'+t('close')+'">&#10005;</button><b id="fdt"></b><span class="mut"></span></div><div id="fdb"></div>';
   document.body.appendChild(d);
   el('fdx').onclick=close;
   return d;

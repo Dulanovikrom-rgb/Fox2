@@ -374,7 +374,7 @@ const FoxScreens=(()=>{
   var orig=p[S.lang]||p.ru||p.e.join(' ');
   var old=document.getElementById('mytrov');if(old)old.remove();
   var d=document.createElement('div');
-  d.className='ov';d.id='mytrov';
+  d.className='ov';d.id='mytrov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   d.innerHTML='<div class="glass" style="max-width:420px;width:100%;padding:14px">'
    +'<div class="row sp"><b>'+esc(t('suggest'))+'</b><button class="btn g" id="mytx" type="button">'+(window.FoxIcons?FoxIcons.icon('cross'):'x')+'</button></div>'
    +'<div style="margin:10px 0 6px"><b>'+esc(p.e.join(' '))+'</b></div>'

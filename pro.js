@@ -117,7 +117,7 @@ const FoxPro=(()=>{
   log('limit_hit',text.slice(0,24));
   if(!uiOn()||isPro())return;
   var b=el('probn');
-  if(!b){b=document.createElement('div');b.id='probn';b.className='glass';
+  if(!b){b=document.createElement('div');b.id='probn';b.setAttribute('role','status');b.className='glass';
    b.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;padding:12px;display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:auto';
    document.body.appendChild(b)}
   b.innerHTML='<span style="flex:1">'+esc(text)+'</span><button class="btn" id="probo" type="button">Открыть Pro</button><button class="btn g" id="probx" type="button" aria-label="Закрыть">✕</button>';
@@ -144,7 +144,7 @@ const FoxPro=(()=>{
   var a=A(),k=today();
   if(a.surveyDay===k||el('prosv'))return;
   a.surveyDay=k;save();
-  var m=document.createElement('div');m.className='modal on';m.id='prosv';m.style.zIndex=70;
+  var m=document.createElement('div');m.className='modal on';m.id='prosv';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.style.zIndex=70;
   m.innerHTML='<div class="mbox glass"><h3>Что не так?</h3><div style="display:grid;gap:8px">'
    +SURVEY.map(function(s){return'<button class="btn g" type="button" data-sv="'+s[0]+'">'+s[1]+'</button>'}).join('')
    +'<button class="btn g" type="button" data-sv="" style="opacity:.7">Пропустить</button></div></div>';
@@ -166,7 +166,7 @@ const FoxPro=(()=>{
  function open(){
   log('pro_view');
   var m=el('promo');if(m)m.remove();
-  m=document.createElement('div');m.className='modal on';m.id='promo';m.style.zIndex=65;
+  m=document.createElement('div');m.className='modal on';m.id='promo';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.style.zIndex=65;
   m.innerHTML='<div class="mbox glass"><h3>FoxSpeak Pro</h3><p id="prost">'+esc(status())+'</p>'
    +'<div style="display:grid;gap:6px;text-align:left;margin:10px 0">'+PLANS.map(function(p,i){return'<label><input type="radio" name="prpl" value="'+p[0]+'"'+(i?'':' checked')+'> '+esc(p[1])+'</label>'}).join('')+'</div>'
    +'<button class="btn big" id="prbuy" type="button">Оформить (скоро)</button>'
