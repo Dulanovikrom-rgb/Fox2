@@ -49,7 +49,7 @@ self.addEventListener('activate',e=>{
 function rangeResponse(req,res){
  const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range')||'');
  if(!m||(m[1]===''&&m[2]===''))return Promise.resolve(res);
- return res.arrayBuffer().then(buf=>{
+ return res.clone().arrayBuffer().then(buf=>{
   const size=buf.byteLength;let start,end;
   if(m[1]===''){start=Math.max(0,size-(+m[2]));end=size-1}
   else{start=+m[1];end=m[2]===''?size-1:Math.min(+m[2],size-1)}
