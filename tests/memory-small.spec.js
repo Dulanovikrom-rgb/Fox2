@@ -53,3 +53,20 @@ test('B89: memory finishes when there are fewer than four pairs', async ({ page 
   await expect(page.locator('#tnb')).toContainText(info.pairs.length + ' / ' + info.pairs.length);
   expect(errors).toEqual([]);
 });
+
+test('B94: закрытие «Найди пару» гасит таймеры, finish не срабатывает после выхода', async ({ page }) => {
+  await openApp(page);
+  await page.click('nav#nav button[data-t="trn"]');
+  await page.waitForTimeout(400);
+  await page.click('#app button[data-train="memory"]');
+  await expect(page.locator('#memg .memcard')).toHaveCount(8);
+  const r = await page.evaluate(async function () {
+    const cards = Array.from(document.querySelectorAll('#memg .memcard'));
+    const a = cards[0], b = cards.find(function (c, i) { return i > 0 && c.getAttribute('data-pair') !== a.getAttribute('data-pair'); });
+    a.click(); b.click();
+    FoxTrain.close();
+    await new Promise(function (res) { setTimeout(res, 1000); });
+    return (document.querySelector('#tn2.on') ? 'open' : 'closed') + ':' + a.classList.contains('open');
+  });
+  expect(r).toBe('closed:true');
+});

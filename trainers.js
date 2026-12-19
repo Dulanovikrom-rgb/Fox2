@@ -4,7 +4,7 @@
 'use strict';
 const FoxTrain=(()=>{
  let mode=null,sub=null,idx=0,score=0,total=6,items=[],timer=null,left=0;
- let rec=null,chunks=[],recOn=false,lastURL=null,memFlip=[],memLock=false,anagPick=[],anagTarget='';
+ let rec=null,chunks=[],recOn=false,lastURL=null,memFlip=[],memLock=false,memT=[],anagPick=[],anagTarget='';
  function el(id){return document.getElementById(id)}
  function ic(n,c){return window.FoxIcons?FoxIcons.icon(n,c):''}
  function build(){
@@ -65,7 +65,11 @@ const FoxTrain=(()=>{
    try{r.start();btn.classList.add('rec')}catch(e){end();FoxAudio.toast(t('micbusy'))}
   };
  }
+ /* B94: таймеры «Найди пару» очищаются при закрытии, иначе finish() сработает после выхода. */
+ function memLater(fn,ms){var id=setTimeout(function(){memT=memT.filter(function(x){return x!==id});fn()},ms);memT.push(id);return id}
+ function memClear(){memT.forEach(clearTimeout);memT=[]}
  function stopAll(){
+  memClear();
   if(sr){try{sr.abort()}catch(e){}sr=null}
   if(timer){clearInterval(timer);timer=null}
   if(rec&&recOn){try{rec.stop()}catch(e){}}
@@ -158,7 +162,7 @@ const FoxTrain=(()=>{
  }
  /* ---- memory pairs ---- */
  function initMemory(){
-  head(t('tr_memory'),'');
+  head(t('tr_memory'),'');memClear();
   var pairs=items.slice(0,4);total=pairs.length;/* B77 */
   var cards=[];
   pairs.forEach(function(p,i){cards.push({pair:i,txt:p.e.join(' '),lang:'en'});cards.push({pair:i,txt:P(p),lang:'ru'})});
@@ -170,7 +174,7 @@ const FoxTrain=(()=>{
    b.onclick=function(){
     if(b.classList.contains('done'))return;
     /* B90: тап во время анимации получает отклик, а не молча теряется. */
-    if(memLock){b.classList.add('nudge');setTimeout(function(){b.classList.remove('nudge')},260);if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);return}
+    if(memLock){b.classList.add('nudge');memLater(function(){b.classList.remove('nudge')},260);if(window.FoxAudio)FoxAudio.sfx(FoxAudio.SND.on);return}
     if(b.classList.contains('open'))return;
     b._was=b.getAttribute('data-seen')==='1';b.setAttribute('data-seen','1');
     b.classList.add('open');
@@ -179,12 +183,12 @@ const FoxTrain=(()=>{
      memLock=true;
      var a=memFlip[0],c=memFlip[1];
      if(a.getAttribute('data-pair')===c.getAttribute('data-pair')&&a!==c){
-      setTimeout(function(){a.classList.add('done');c.classList.add('done');var pi=+a.getAttribute('data-pair');if(!memMiss[pi])FoxProgress.good(pairs[pi]);a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false;score++;
-       if(score>=total){setTimeout(finish,400)}},350);
+      memLater(function(){a.classList.add('done');c.classList.add('done');var pi=+a.getAttribute('data-pair');if(!memMiss[pi])FoxProgress.good(pairs[pi]);a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false;score++;
+       if(score>=total){memLater(finish,400)}},350);
      }else{
       /* Ошибка в паре из уже виденных карточек: слово забыто → «Слабые места». */
       [a,c].forEach(function(x){var pi=+x.getAttribute('data-pair');if(x._was&&!memMiss[pi]&&pairs[pi]){memMiss[pi]=1;FoxProgress.miss(pairs[pi])}});
-      setTimeout(function(){a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false},700);
+      memLater(function(){a.classList.remove('open');c.classList.remove('open');memFlip=[];memLock=false},700);
      }
     }
    };
