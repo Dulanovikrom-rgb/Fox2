@@ -168,5 +168,5 @@ test('O03: имя кэша переживает перезапуск service wor
   const left = Object.keys(sw1.stores);
   expect(left).toContain(current[0]);
   expect(left).not.toContain('foxspeak-old');
-  expect(left).toContain('fxmedia-v1');
+  expect(left).toContain('fxmeta-v1');
 });
