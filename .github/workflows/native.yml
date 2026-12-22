@@ -8,6 +8,9 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -58,11 +61,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/FoxSpeak-debug.apk"
-          gh release delete android-latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
-          gh release create android-latest "$RUNNER_TEMP/FoxSpeak-debug.apk" --repo "$GITHUB_REPOSITORY" --prerelease \
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          cp "$APK" "$RUNNER_TEMP/FoxSpeak-debug.apk"
+          # старый релиз удаляем только если он есть; любая другая ошибка (например 403) роняет шаг
+          if gh release view android-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete android-latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release create android-latest "$RUNNER_TEMP/FoxSpeak-debug.apk" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest=false \
             --title "Android debug (последняя сборка)" \
-            --notes "Отладочный APK без подписи магазина. Сборка ${GITHUB_SHA::7}. Для установки на телефон разрешите установку из неизвестных источников."
+            --notes "Отладочный APK без подписи магазина. Сборка ${GITHUB_SHA::7}. Только для Android. Разрешите установку из неизвестных источников."
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/android-latest/FoxSpeak-debug.apk"
+          # проверка публичной ссылки без токена
+          CODE=$(curl -sL -o /dev/null -r 0-99 -w '%{http_code}' "$URL")
+          echo "Публичная ссылка: $URL -> HTTP $CODE"
+          test "$CODE" = "200" -o "$CODE" = "206"
+          echo "### APK: $URL" >> "$GITHUB_STEP_SUMMARY"
 
   ios:
     runs-on: macos-latest
