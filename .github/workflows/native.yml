@@ -11,6 +11,8 @@ on:
 jobs:
   android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
     defaults:
@@ -52,6 +54,15 @@ jobs:
             native/android/app/build/outputs/apk/debug/*.apk
             native/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: warn
+      - name: Отладочный APK в релиз (скачивается без входа в GitHub)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/FoxSpeak-debug.apk"
+          gh release delete android-latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create android-latest "$RUNNER_TEMP/FoxSpeak-debug.apk" --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Android debug (последняя сборка)" \
+            --notes "Отладочный APK без подписи магазина. Сборка ${GITHUB_SHA::7}. Для установки на телефон разрешите установку из неизвестных источников."
 
   ios:
     runs-on: macos-latest
