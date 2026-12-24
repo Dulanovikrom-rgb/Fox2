@@ -552,3 +552,27 @@ html,body,#app{max-width:100%;overflow-x:hidden}
   }
  }
 }
+
+/* ===== «Мои слова»: свайп по карточке ===== */
+table.vt{table-layout:fixed}
+.vt td[data-vk]{width:100%;padding:4px 0;border:0}
+.vt td[data-vk]:active{background:none}
+.sw{position:relative;overflow:hidden;border-radius:16px;transition:opacity .18s ease}
+.sw-card{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);touch-action:pan-y;transition:transform .22s cubic-bezier(.22,1,.36,1);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sw.drag .sw-card{transition:none}
+.sw-tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.sw-card .btn{flex:none;width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+.sw-go,.sw-tray{position:absolute;top:0;bottom:0;visibility:hidden}
+.sw-go{left:0;right:0;display:flex;align-items:center;padding-left:18px;border-radius:16px;background:#C2470F;color:#fff;font-weight:800;opacity:.75}
+.sw.armed .sw-go{opacity:1}
+.sw-go::before{content:"\2713";margin-right:8px;transition:transform .15s ease}
+.sw.armed .sw-go::before{transform:scale(1.4)}
+.sw-tray{right:0;display:flex;border-radius:0 16px 16px 0;overflow:hidden}
+.sw-tray button{width:88px;padding:4px;border:0;font:800 13px/1.2 var(--sys);overflow-wrap:anywhere;cursor:pointer}
+.sw-base{background:var(--c-cream);color:var(--c-graph)}
+.sw-del{background:var(--c-graph);color:#fff}
+.sw.to-r .sw-go,.sw.to-l .sw-tray{visibility:visible}
+.sw.gone{opacity:0;pointer-events:none}
+#vundo{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 6px 6px 14px;border-radius:16px;background:var(--c-graph);color:#fff}
+#vundo span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#vundo button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--c-cream);color:var(--c-graph);font:800 15px var(--sys);cursor:pointer}

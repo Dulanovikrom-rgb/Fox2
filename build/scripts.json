@@ -65,6 +65,7 @@
   "record.js",
   "retention.js",
   "screens.js",
+  "swipe.js",
   "extras.js",
   "backup.js",
   "promo-data.js",

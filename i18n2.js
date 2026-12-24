@@ -7,5 +7,7 @@ Object.assign(D,{
  mentors:"Разбор ошибок, разговор, грамматика|Хаталарны анализлау, сөйләшү, грамматика|Xatolar tahlili, suhbat, grammatika|Таҳлили хатоҳо, суҳбат, грамматика|Қателерді талдау, әңгіме, грамматика|Каталарды талдоо, сүйлөшүү, грамматика|Hata analizi, sohbet, dilbilgisi|Ýalňyşlary seljermek, söhbet, grammatika",
  addw:"+ Добавить слова|+ Сөз өстәү|+ So‘z qo‘shish|+ Илова кардани калима|+ Сөз қосу|+ Сөз кошуу|+ Kelime ekle|+ Söz goş",
  rules:"Правила|Ережелер|Qoidalar|Қоидаҳо|Ережелер|Эрежелер|Kurallar|Düzgünler",
- vdone:"Готово|Әзер|Tayyor|Тайёр|Дайын|Даяр|Tamam|Taýýar"
+ vdone:"Готово|Әзер|Tayyor|Тайёр|Дайын|Даяр|Tamam|Taýýar",
+ vacts:"Действия|Гамәлләр|Amallar|Амалҳо|Әрекеттер|Аракеттер|İşlemler|Hereketler",
+ vundo:"Отменить|Кире кагу|Bekor qilish|Бекор кардан|Болдырмау|Жокко чыгаруу|Geri al|Yzyna al"
 });

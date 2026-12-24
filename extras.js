@@ -6,7 +6,8 @@ const FoxExtras=(()=>{
   {en:'learn',tr:'учить',st:'base'},{en:'word',tr:'слово',st:'base'},
   {en:'today',tr:'сегодня',st:'base'},{en:'friend',tr:'друг',st:'base'}
  ];
- let vtab='learn',bulk=false;
+ const ACT={done:'v2',base:'v3',del:'a4'};
+ let vtab='learn',bulk=false,undo=null,undoT=0;
 
  function el(id){return document.getElementById(id)}
 
@@ -47,15 +48,65 @@ const FoxExtras=(()=>{
   return out;
  }
 
+ /* Действие над элементом словаря ('p'+индекс фразы или ключ своего слова). */
+ function act(k,a){
+  if(k.charAt(0)==='p'){FoxProgress.move(+k.slice(1),a)}
+  else{
+   var w=S.vocab[k];if(!w)return;
+   if(a==='del'){delete S.vocab[k]}
+   else if(a==='rep'){w.n=(w.n||0)+1;w.st='learn'}
+   else{w.st=a}
+  }
+  save();
+ }
+
+ /* Снимок прогресса по одному элементу; возвращает функцию отмены. */
+ function snapshot(k){
+  var p=k.charAt(0)==='p',id=p?+k.slice(1):k;
+  var names=p?['sr','cyc','weak','base','learned']:['vocab'];
+  var old=names.map(function(n){var o=S[n]||{};return id in o?JSON.stringify(o[id]):null});
+  return function(){
+   names.forEach(function(n,j){
+    if(old[j]===null){if(S[n])delete S[n][id]}
+    else{S[n]=S[n]||{};S[n][id]=JSON.parse(old[j])}
+   });
+   save();
+  };
+ }
+
+ function dropUndo(){clearTimeout(undoT);undo=null;var u=el('vundo');if(u)u.remove()}
+
+ /* Свайп и кнопки под карточкой: применяем сразу (ввод не ждёт анимацию) и даём отменить. */
+ function quick(k,a,row){
+  var back=snapshot(k);
+  dropUndo();
+  FoxSwipe.close();
+  act(k,a);
+  undo={back:back,text:row.querySelector('b').textContent+' → '+t(ACT[a])};
+  undoT=setTimeout(dropUndo,5000);
+  row.classList.add('gone');
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm)paintVoc();else setTimeout(paintVoc,180);
+ }
+
  function paintVoc(){
   var box=el('vsh');
+  FoxSwipe.close();
   var tabs=[['learn','v1'],['done','v2'],['base','v3']];
   var trFirst=S.mwdir==='tr';
   var list=items(vtab);
+  /* Действия строки: то, что уже сделано на этой вкладке, не предлагаем. */
+  var go=vtab==='done'?'':'done';
+  var tray=(vtab==='base'?['del']:['base','del']);
   var rows=list.map(function(w){
    var a=esc(w.en),b=esc(w.tr)+(w.own?' <span class="mut">*</span>':'');
-   return '<tr><td data-vk="'+w.k+'"><b>'+(trFirst&&w.tr?b:a)+'</b><div class="mut">'+(trFirst&&w.tr?a:b)+'</div></td>'
-    +'<td style="width:1%"><button class="btn g" data-vs="'+a.replace(/"/g,'&quot;')+'" type="button" aria-label="'+a.replace(/"/g,'&quot;')+'">'+(window.FoxIcons?FoxIcons.icon('speaker'):'&#128266;')+'</button></td></tr>';
+   var q=a.replace(/"/g,'&quot;');
+   return '<tr><td data-vk="'+w.k+'"><div class="sw" data-go="'+go+'">'
+    +(go?'<div class="sw-go" aria-hidden="true">'+t(ACT.done)+'</div>':'')
+    +'<div class="sw-tray">'+tray.map(function(x){return '<button class="sw-'+x+'" data-va="'+x+'" type="button">'+t(ACT[x])+'</button>'}).join('')+'</div>'
+    +'<div class="sw-card"><div class="sw-tx"><b>'+(trFirst&&w.tr?b:a)+'</b><div class="mut">'+(trFirst&&w.tr?a:b)+'</div></div>'
+    +'<button class="btn g" data-vs="'+q+'" type="button" aria-label="'+q+'">'+(window.FoxIcons?FoxIcons.icon('speaker'):'&#128266;')+'</button>'
+    +'<button class="btn g" data-vm type="button" aria-haspopup="true" aria-label="'+t('vacts')+': '+q+'">&#8943;</button></div></div></td></tr>';
   }).join('');
   var code=String(S.lang).toUpperCase();
   var langs=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
@@ -69,9 +120,10 @@ const FoxExtras=(()=>{
    +'<button class="btn" id="'+(bulk?'vbulkadd':'vadd')+'" type="button" style="width:100%;margin-top:8px">'+t('vadd')+'</button>'
    +'<button class="sgt-s" id="vmode" type="button" aria-pressed="'+bulk+'">'+t(bulk?'vone':'vmany')+'</button>'
    +'<div class="tabs">'+tabs.map(function(x){return '<button class="pill'+(vtab===x[0]?' sel':'')+'" data-vt="'+x[0]+'" type="button">'+t(x[1])+' ('+items(x[0]).length+')</button>'}).join('')+'</div>'
-   +'<table>'+(rows||'<tr><td class="mut">'+t('vempty')+'</td></tr>')+'</table>'
+   +'<table class="vt">'+(rows||'<tr><td class="mut">'+t('vempty')+'</td></tr>')+'</table>'
+   +(undo?'<div id="vundo" role="status"><span>'+esc(undo.text)+'</span><button id="vundob" type="button">'+t('vundo')+'</button></div>':'')
    +'<p class="mut" style="margin-top:8px;font-size:12px">'+t('vwarn')+'</p>';
-  el('vx').onclick=function(){el('vm').classList.remove('on');if(window.FoxScreens)FoxScreens.render()};
+  el('vx').onclick=function(){dropUndo();el('vm').classList.remove('on');if(window.FoxScreens)FoxScreens.render()};
   el('vdir').onclick=function(){S.mwdir=trFirst?'en':'tr';save();paintVoc()};
   el('vlng').onchange=function(){S.lang=this.value;save();if(window.FoxPWA)FoxPWA.voice(S.lang);if(window.FoxScreens)FoxScreens.render();paintVoc()};
   box.querySelectorAll('[data-vt]').forEach(function(b){
@@ -80,9 +132,16 @@ const FoxExtras=(()=>{
   box.querySelectorAll('[data-vs]').forEach(function(b){
    b.onclick=function(){say(b.getAttribute('data-vs'),'en-US')};
   });
-  box.querySelectorAll('[data-vk]').forEach(function(b){
-   b.onclick=function(){vsheet(b.getAttribute('data-vk'))};
+  box.querySelectorAll('[data-vk]').forEach(function(td){
+   var k=td.getAttribute('data-vk'),row=td.querySelector('.sw');
+   td.onclick=function(e){if(!e.target.closest('button'))vsheet(k)};
+   td.querySelector('[data-vm]').onclick=function(){vsheet(k)};
+   FoxSwipe.bind(row,function(){quick(k,'done',row)});
+   row.querySelectorAll('.sw-tray [data-va]').forEach(function(b){
+    b.onclick=function(){quick(k,b.getAttribute('data-va'),row)};
+   });
   });
+  if(undo)el('vundob').onclick=function(){undo.back();dropUndo();paintVoc()};
   el('vmode').onclick=function(){bulk=!bulk;paintVoc()};
   if(bulk)el('vbulkadd').onclick=addList;
   else{el('vadd').onclick=addWord;el('vauto').onclick=autoTr}
@@ -171,6 +230,7 @@ const FoxExtras=(()=>{
   var w=pi>=0?(PHRASES[pi]&&{en:PHRASES[pi].e.join(' '),tr:P(PHRASES[pi])}):S.vocab[k];
   if(!w)return;
   var box=el('vsh');
+  dropUndo();
   box.innerHTML='<div class="row sp" style="margin-bottom:10px"><h2>'+esc(w.en)+'</h2><button class="btn g" id="vb2" type="button">'+t('uback')+'</button></div>'
    +'<div class="note">'+esc(w.tr)+'</div>'
    +(w.own?'<p class="mut">'+t('ownmk')+'</p>':'')
@@ -183,12 +243,8 @@ const FoxExtras=(()=>{
   el('vb2').onclick=paintVoc;
   box.querySelectorAll('[data-va]').forEach(function(b){
    b.onclick=function(){
-    var a=b.getAttribute('data-va');
-    if(pi>=0){FoxProgress.move(pi,a)}
-    else if(a==='del'){delete S.vocab[k]}
-    else if(a==='rep'){w.n=(w.n||0)+1;w.st='learn'}
-    else{w.st=a}
-    save();paintVoc();
+    act(k,b.getAttribute('data-va'));
+    paintVoc();
    };
   });
  }
