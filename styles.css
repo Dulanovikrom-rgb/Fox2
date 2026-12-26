@@ -576,3 +576,9 @@ table.vt{table-layout:fixed}
 #vundo{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 6px 6px 14px;border-radius:16px;background:var(--c-graph);color:#fff}
 #vundo span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #vundo button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--c-cream);color:var(--c-graph);font:800 15px var(--sys);cursor:pointer}
+
+/* Картинки-сцены к фразам (Материалы, подсказка при ошибке, «Слабые места»). */
+.scene-pic{height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.scene-pic.in-row{display:block;width:96px;margin-bottom:6px}
+.scene-pic.in-weak{flex:none;width:56px}
+.scene-pic.in-fb{display:block;width:min(60%,200px);margin:8px auto 0}

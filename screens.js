@@ -149,7 +149,7 @@ const FoxScreens=(()=>{
     if(tpOpen&&tops[tpOpen]){
      var list=[];for(var j=0;j<PHRASES.length;j++){if(PHRASES[j].lvl===l&&(PHRASES[j].topic||'other')===tpOpen)list.push(j)}
      out+='<div class="row sp"><h2>'+esc(topicName(tpOpen))+'</h2><button class="btn g" id="tpb" type="button">'+t('uback')+'</button></div><table>'
-      +list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
+      +list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+(window.FoxScenes?FoxScenes.img(p,'in-row'):'')+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
     }else{
      out+='<div class="tcards">'+order.map(function(k){
       var x=tops[k],ic=x.d>=x.n?'check':(x.d?'half':'ring');
@@ -297,7 +297,7 @@ const FoxScreens=(()=>{
   if(!w.length)return '';
   var all=w.length;if(window.FoxPro)w=FoxPro.weakCap(w);
   return '<div class="glass card2" id="weakbox"><div class="row sp"><b>'+t('weak')+'</b><span class="mut">'+all+'</span></div>'
-   +'<div class="wlist">'+w.map(function(i){var p=PHRASES[i];return '<div class="wrow"><span class="wt"><b>'+esc(p.e.join(' '))+'</b><span class="mut">'+esc(P(p))+'</span></span><span class="wn">'+S.weak[i]+'/'+FoxProgress.NEED+'</span></div>'}).join('')+'</div>'
+   +'<div class="wlist">'+w.map(function(i){var p=PHRASES[i];return '<div class="wrow">'+(window.FoxScenes?FoxScenes.img(p,'in-weak'):'')+'<span class="wt"><b>'+esc(p.e.join(' '))+'</b><span class="mut">'+esc(P(p))+'</span></span><span class="wn">'+S.weak[i]+'/'+FoxProgress.NEED+'</span></div>'}).join('')+'</div>'
    +(all>w.length?'<p class="mut">Ещё '+(all-w.length)+' — в Pro</p>':'')
    +'<button class="btn big" id="wkrep" type="button">'+t('weakgo')+'</button></div>';
  }

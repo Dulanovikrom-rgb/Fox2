@@ -80,10 +80,20 @@ function lofiFetch(e,r){
   return fetch(r);
  }));
 }
+/* Картинки-сцены кэшируются по мере показа в постоянном кэше; в фоне подтягивается свежая версия. */
+function sceneFetch(e,r){
+ e.respondWith(caches.open(MEDIA).then(c=>c.match(r.url).then(h=>{
+  const net=fetch(r.url,{cache:'no-cache'}).then(res=>res.status===200?c.put(r.url,res.clone()).then(()=>res,()=>res):res);
+  if(!h)return net;
+  e.waitUntil(net.catch(()=>{}));
+  return h;
+ })));
+}
 self.addEventListener('fetch',e=>{
  const r=e.request, url=new URL(r.url);
  if(r.method!=='GET'||url.origin!==location.origin)return;
  if(/\/lofi_\d\.mp3$/.test(url.pathname)){lofiFetch(e,r);return}
+ if(/\/scenes\/[a-z0-9_]+\.webp$/.test(url.pathname)){sceneFetch(e,r);return}
  const fresh=r.mode==='navigate'||/\.(js|css|html|webmanifest)$/.test(url.pathname);
  const net=()=>(fresh?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
   if(res.status===200){const copy=res.clone();getName().then(n=>caches.open(n)).then(c=>c.put(r,copy));}

@@ -32,7 +32,12 @@ fs.mkdirSync(out, { recursive: true });
 /* Часть файлов раньше работала без 'use strict'. В бандле строгий режим один на всех:
    безопасно для кода, который не пишет в необъявленные переменные (проверено тестами). */
 const parts = cfg.app.map(function (f) { return stripStrict(minify(f)); });
-const app = '"use strict";\n' + parts.join(';\n') + '\n';
+/* Список готовых картинок-сцен: приложение не запрашивает те, что ещё не сгенерированы. */
+const scenesDir = path.join(root, 'scenes');
+const ready = (fs.existsSync(scenesDir) ? fs.readdirSync(scenesDir) : [])
+  .filter(function (f) { return /\.webp$/.test(f); }).sort()
+  .map(function (f) { return 'scenes/' + f; });
+const app = '"use strict";\nwindow.FOX_SCENES_READY=' + JSON.stringify(ready) + ';\n' + parts.join(';\n') + '\n';
 check('dist/app.min.js', app);
 fs.writeFileSync(path.join(out, 'app.min.js'), app);
 

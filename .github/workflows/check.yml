@@ -100,3 +100,39 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  scenes:
+    needs: [check, robot]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    concurrency:
+      group: scenes
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Установить cwebp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+        continue-on-error: true
+      - name: Сгенерировать недостающие сцены
+        run: python3 build/gen_scenes.py
+      - name: Пересобрать dist со списком готовых сцен
+        run: |
+          npm install --prefix "$RUNNER_TEMP/esb" esbuild@0.25.0
+          NODE_PATH="$RUNNER_TEMP/esb/node_modules" node build.js
+      - name: Закоммитить сцены
+        run: |
+          git config user.name "fox-build"
+          git config user.email "fox-build@users.noreply.github.com"
+          git add 'scenes/*.webp' 2>/dev/null || true
+          git add dist
+          if ! git diff --cached --quiet; then
+            git commit -m "build: сцены из CI [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

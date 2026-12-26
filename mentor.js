@@ -244,7 +244,7 @@ const FoxMentor=(()=>{
   f.className='mt-fb '+(ok?'ok':'bad');
   var n=(S.weak&&S.weak[PHRASES.indexOf(p)]!=null)?(' · подряд верно: '+S.weak[PHRASES.indexOf(p)]+'/'+FoxProgress.NEED):'';
   var gone=ok&&S.weak&&S.weak[PHRASES.indexOf(p)]==null&&opt&&opt.weak;
-  f.innerHTML='<b>'+(ok?'Верно':'Почти')+'</b> '+esc(en(p))+'<span class="mut">'+n+(gone?' · убрано из слабых':'')+'</span>';
+  f.innerHTML='<b>'+(ok?'Верно':'Почти')+'</b> '+esc(en(p))+'<span class="mut">'+n+(gone?' · убрано из слабых':'')+'</span>'+(!ok&&window.FoxScenes?FoxScenes.img(p,'in-fb'):'');
   box.appendChild(f);
   /* после ошибки по слабой фразе остальные задания на неё пропускаем */
   if(!ok&&opt&&opt.weak){var cur=q[qi].i;while(qi+1<q.length&&q[qi+1].i===cur)q.splice(qi+1,1)}
