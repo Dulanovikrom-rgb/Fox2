@@ -105,7 +105,7 @@ jobs:
     needs: [check, robot]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 15
     concurrency:
       group: scenes
       cancel-in-progress: false
@@ -116,9 +116,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Установить cwebp
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
-        continue-on-error: true
+      - name: Установить cwebp и rsvg-convert
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp librsvg2-bin
       - name: Сгенерировать недостающие сцены
         run: python3 build/gen_scenes.py
       - name: Пересобрать dist со списком готовых сцен
@@ -129,7 +128,7 @@ jobs:
         run: |
           git config user.name "fox-build"
           git config user.email "fox-build@users.noreply.github.com"
-          git add 'scenes/*.webp' 2>/dev/null || true
+          git add -A scenes
           git add dist
           if ! git diff --cached --quiet; then
             git commit -m "build: сцены из CI [skip ci]"

@@ -5,12 +5,12 @@ const fs = require('fs');
 const path = require('path');
 const { openApp } = require('./helpers');
 
-const list = require('../scenes/prompts.json');
+const list = require('../scenes/list.json');
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhWmjVgAAAABJRU5ErkJggg==', 'base64');
 
-test('сцены: scenes.js совпадает с prompts.json, id есть в базе', async ({ page }) => {
-  expect(list.length).toBeGreaterThanOrEqual(40);
-  expect(list.length).toBeLessThanOrEqual(50);
+test('сцены: scenes.js совпадает с list.json, id есть в базе', async ({ page }) => {
+  expect(list.length).toBeGreaterThanOrEqual(10);
+  expect(list.length).toBeLessThanOrEqual(15);
   await openApp(page);
   const res = await page.evaluate(function (items) {
     const byId = {};

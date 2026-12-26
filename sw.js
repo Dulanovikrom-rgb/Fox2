@@ -50,8 +50,12 @@ self.addEventListener('install',e=>{
  e.waitUntil(stamp().then(v=>caches.open(v).then(c=>precache(c,CORE).then(bad=>{if(bad.length)throw new Error('core not cached: '+bad.join(','))}).then(()=>precache(c,OPTIONAL))).then(()=>setName(v))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
- e.waitUntil(getName().then(CACHE=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k))))).then(()=>self.clients.claim()));
+ e.waitUntil(getName().then(CACHE=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='fonts-foxspeak-v1'||(k.startsWith('foxspeak-')&&k!==CACHE)).map(k=>caches.delete(k))))).then(dropScenes).then(()=>self.clients.claim()));
 });
+/* Файлы сцен сменились под теми же именами: старые копии из медиа-кэша убираем. */
+function dropScenes(){
+ return caches.open(MEDIA).then(c=>c.keys().then(ks=>Promise.all(ks.filter(q=>/\/scenes\//.test(q.url)).map(q=>c.delete(q))))).catch(()=>{});
+}
 /* O02: Safari требует 206 на Range-запросы медиа. Для mp3 из кэша отдаём нужный срез. */
 function rangeResponse(req,res){
  const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range')||'');
