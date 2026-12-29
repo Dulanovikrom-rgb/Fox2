@@ -15,6 +15,21 @@ const FoxPWA=(()=>{
   });
   window.addEventListener('appinstalled',function(){deferred=null;var b=document.getElementById('pwaInstall');if(b)b.style.display='none'});
   schedule();
+  hintIOS();
+ }
+ /* Разовая подсказка для iPhone/iPad в Safari: добавить на экран «Домой» (офлайн + напоминания). */
+ function hintIOS(){
+  if(S.pwaHint)return false;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var standalone=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!ios||standalone)return false;
+  S.pwaHint=1;save();
+  var b=document.createElement('div');b.id='pwahint';b.className='glass';b.setAttribute('role','status');
+  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(var(--navh,64px) + 12px);z-index:55;padding:12px;display:flex;gap:8px;align-items:center';
+  b.innerHTML='<span style="flex:1">'+esc(t('ioshint'))+'</span><button class="btn g" id="pwahintx" type="button" aria-label="'+t('close')+'">&#10005;</button>';
+  document.body.appendChild(b);
+  document.getElementById('pwahintx').onclick=function(){b.remove()};
+  return true;
  }
  /* O01: попросить service worker закэшировать озвучку языка для офлайна. */
  function voice(lang){
@@ -56,6 +71,6 @@ const FoxPWA=(()=>{
   if(reg&&reg.showNotification){reg.showNotification('FoxSpeak',{body:body,icon:'icon.svg',tag:'fox-reminder'})}
   else if(Notification.permission==='granted'){new Notification('FoxSpeak',{body:body})}
  }
- return{init:init,voice:voice,install:install,canInstall:function(){return !!deferred},askNotif:askNotif,schedule:schedule};
+ return{init:init,voice:voice,install:install,canInstall:function(){return !!deferred},askNotif:askNotif,schedule:schedule,hintIOS:hintIOS};
 })();
 window.FoxPWA=FoxPWA;
