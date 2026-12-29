@@ -1,7 +1,7 @@
 name: apply-patches
 
 # Временный workflow: применяет подготовленные патчи (gist) как отдельные коммиты в main.
-# После применения удаляет сам себя. Патчи проверены локально: дерево совпадает с эталоном.
+# После применения удаляет сам себя. Деревья патчей проверены локально.
 on:
   workflow_dispatch:
 
@@ -26,7 +26,12 @@ jobs:
             curl -fsSL "$base/000$i.patch" -o "/tmp/000$i.patch"
           done
           git am /tmp/0001.patch /tmp/0002.patch /tmp/0003.patch /tmp/0004.patch /tmp/0005.patch /tmp/0006.patch
-          test "$(git rev-parse HEAD^{tree})" = "a416e0786e317b387a05a8198ef32c2f2d409de8"
+          # Эталон: дерево без временного workflow (его содержимое на результат не влияет).
+          export GIT_INDEX_FILE=/tmp/check-idx
+          git read-tree "HEAD^{tree}"
+          git rm --cached -q .github/workflows/apply-patches.yml
+          test "$(git write-tree)" = "a416e0786e317b387a05a8198ef32c2f2d409de8"
+          unset GIT_INDEX_FILE
           git push origin HEAD:main
       - name: Убрать временный workflow
         run: |
