@@ -1,0 +1,37 @@
+name: apply-patches
+
+# Временный workflow: применяет подготовленные патчи (gist) как отдельные коммиты в main.
+# После применения удаляет сам себя. Патчи проверены локально: дерево совпадает с эталоном.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Применить патчи из gist
+        run: |
+          set -euo pipefail
+          git config user.name "fox-build"
+          git config user.email "fox-build@users.noreply.github.com"
+          base="https://gist.githubusercontent.com/Dulanovikrom-rgb/7171f680cc79aa6c23b35141c76ac89d/raw"
+          for i in 1 2 3 4 5 6; do
+            curl -fsSL "$base/000$i.patch" -o "/tmp/000$i.patch"
+          done
+          git am /tmp/0001.patch /tmp/0002.patch /tmp/0003.patch /tmp/0004.patch /tmp/0005.patch /tmp/0006.patch
+          test "$(git rev-parse HEAD^{tree})" = "a416e0786e317b387a05a8198ef32c2f2d409de8"
+          git push origin HEAD:main
+      - name: Убрать временный workflow
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/apply-patches.yml
+          git commit -m "ci: убрать временный workflow применения патчей [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
