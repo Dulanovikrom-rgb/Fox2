@@ -83,7 +83,7 @@ jobs:
       - name: Робот Playwright (smoke)
         run: npx playwright test
       - name: Закоммитить dist (сборка из CI)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         run: |
           git config user.name "fox-build"
           git config user.email "fox-build@users.noreply.github.com"
