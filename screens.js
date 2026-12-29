@@ -536,6 +536,8 @@ const FoxScreens=(()=>{
    else if(tab==='set')html=settings();
    else html=prof();
    a.innerHTML=html;a.scrollTop=same?y:0;nav();bind();
+   /* B6: в профиле лишняя иконка озвучки (Lo-Fi) скрыта; звук остаётся по тапу, переключатель — в настройках. */
+   var fs=el('fxsnd');if(fs)fs.style.display=(tab==='prof')?'none':'';
    var nv=el('nav');if(nv){var nh=Math.ceil(nv.getBoundingClientRect().height);if(nh>0)document.documentElement.style.setProperty('--navh',nh+'px')}
    var pi2=el('pwaInstall'),ac=el('appc');if(pi2&&ac&&window.FoxPWA&&FoxPWA.canInstall&&FoxPWA.canInstall()){pi2.style.display='';ac.style.display=''}
    if(tab==='home'&&window.Fox2D)Fox2D.mount();
