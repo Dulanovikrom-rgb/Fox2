@@ -9,5 +9,7 @@ Object.assign(D,{
  rules:"Правила|Ережелер|Qoidalar|Қоидаҳо|Ережелер|Эрежелер|Kurallar|Düzgünler",
  vdone:"Готово|Әзер|Tayyor|Тайёр|Дайын|Даяр|Tamam|Taýýar",
  vacts:"Действия|Гамәлләр|Amallar|Амалҳо|Әрекеттер|Аракеттер|İşlemler|Hereketler",
- vundo:"Отменить|Кире кагу|Bekor qilish|Бекор кардан|Болдырмау|Жокко чыгаруу|Geri al|Yzyna al"
+ vundo:"Отменить|Кире кагу|Bekor qilish|Бекор кардан|Болдырмау|Жокко чыгаруу|Geri al|Yzyna al",
+ wbase:"В базу|Базага|Bazaga|Ба база|Базаға|Базага|Kayıtlarıma|Gaznama",
+ wdrop:"Убрать из слабых|Зәгыйфьләрдән алу|Zaiflardan olib tashlash|Аз сустҳо бардоштан|Әлсіздерден алып тастау|Алсыздардан алып салуу|Zayıflardan çıkar|Gowşaklardan aýyr"
 });

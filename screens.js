@@ -2,7 +2,26 @@
 'use strict';
 const FoxScreens=(()=>{
  let tab='home',mtab='k3',lvOpen=null,tpOpen=null,dlgOpen=false;
+ let undo=null,undoT=0;
  function el(id){return document.getElementById(id)}
+ /* Свайп-действия списков: снимок прогресса по индексам фраз и отмена на 5 секунд (как в «Моих словах»). */
+ function snapIdx(list){
+  var names=['sr','cyc','weak','base','learned'];
+  var old=list.map(function(i){return names.map(function(n){var o=S[n]||{};return i in o?JSON.stringify(o[i]):null})});
+  return function(){
+   list.forEach(function(i,j){
+    names.forEach(function(n,k){
+     if(old[j][k]===null){if(S[n])delete S[n][i]}
+     else{S[n]=S[n]||{};S[n][i]=JSON.parse(old[j][k])}
+    });
+   });
+   save();
+  };
+ }
+ function dropUndo(){clearTimeout(undoT);undo=null}
+ function offerUndo(where,back,text){dropUndo();undo={where:where,back:back,text:text};undoT=setTimeout(function(){dropUndo();if(tab==='prof'||tab==='mat')render()},5000)}
+ function undoHtml(where){return undo&&undo.where===where?'<div id="fxundo" role="status"><span>'+esc(undo.text)+'</span><button id="fxundob" type="button">'+t('vundo')+'</button></div>':''}
+ function calm(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}
  /* Единый набор линейных иконок 24x24 (меню, тренажёры, кнопки) */
  var UI={
   home:'<path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/>',
@@ -292,14 +311,47 @@ const FoxScreens=(()=>{
    +'</div><div class="glass setc" id="appc" style="display:none"><h3>'+t('app')+'</h3><button class="btn g" id="pwaInstall" type="button" style="display:none">'+t('install')+'</button>'
    +'</div>';
  }
+ /* «Слабые места»: свайп вправо — «Повторить» (спринт по слабым), влево — «В базу» и «Убрать из слабых»;
+    кнопка «⋯» и тап по строке открывают те же действия. Прогресс меняется сразу, отмена — 5 секунд. */
  function weakBox(){
   var w=window.FoxProgress&&typeof PHRASES!=='undefined'?FoxProgress.weakList():[];
-  if(!w.length)return '';
+  if(!w.length)return undoHtml('weak');
   var all=w.length;if(window.FoxPro)w=FoxPro.weakCap(w);
   return '<div class="glass card2" id="weakbox"><div class="row sp"><b>'+t('weak')+'</b><span class="mut">'+all+'</span></div>'
-   +'<div class="wlist">'+w.map(function(i){var p=PHRASES[i];return '<div class="wrow">'+(window.FoxScenes?FoxScenes.img(p,'in-weak'):'')+'<span class="wt"><b>'+esc(p.e.join(' '))+'</b><span class="mut">'+esc(P(p))+'</span></span><span class="wn">'+S.weak[i]+'/'+FoxProgress.NEED+'</span></div>'}).join('')+'</div>'
+   +'<div class="wlist">'+w.map(function(i){var p=PHRASES[i],q=esc(p.e.join(' '));
+    return '<div class="sw go-rep" data-wk="'+i+'" data-go="rep">'
+     +'<div class="sw-go" aria-hidden="true">'+t('redo')+'</div>'
+     +'<div class="sw-tray"><button class="sw-base" data-va="base" type="button">'+t('wbase')+'</button><button class="sw-drop" data-va="drop" type="button">'+t('wdrop')+'</button></div>'
+     +'<div class="sw-card"><div class="wrow">'+(window.FoxScenes?FoxScenes.img(p,'in-weak'):'')+'<span class="wt"><b>'+q+'</b><span class="mut">'+esc(P(p))+'</span></span><span class="wn">'+S.weak[i]+'/'+FoxProgress.NEED+'</span></div>'
+     +'<button class="btn g" data-wm type="button" aria-haspopup="true" aria-label="'+t('vacts')+': '+q+'">&#8943;</button></div></div>';
+   }).join('')+'</div>'
    +(all>w.length?'<p class="mut">Ещё '+(all-w.length)+' — в Pro</p>':'')
-   +'<button class="btn big" id="wkrep" type="button">'+t('weakgo')+'</button></div>';
+   +'<button class="btn big" id="wkrep" type="button">'+t('weakgo')+'</button></div>'+undoHtml('weak');
+ }
+ function weakQuick(i,a,row){
+  if(!PHRASES[i])return;
+  var back=snapIdx([i]);
+  dropUndo();FoxSwipe.close();
+  if(a==='base')FoxProgress.move(i,'base');
+  else{delete S.weak[i];save()}
+  offerUndo('weak',back,PHRASES[i].e.join(' ')+' → '+t(a==='base'?'wbase':'wdrop'));
+  if(row){row.classList.add('gone');if(calm())render();else setTimeout(render,180)}
+  else render();
+ }
+ function weakSheet(i){
+  var p=PHRASES[i];if(!p)return;
+  sheet(esc(p.e.join(' ')),'<div class="note">'+esc(P(p))+'</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'
+   +'<button class="btn g" data-wa="rep" type="button">'+t('redo')+'</button>'
+   +'<button class="btn g" data-wa="base" type="button">'+t('wbase')+'</button>'
+   +'<button class="btn g" data-wa="drop" type="button">'+t('wdrop')+'</button></div>');
+  document.querySelectorAll('[data-wa]').forEach(function(b){
+   b.onclick=function(){
+    var a=b.getAttribute('data-wa');
+    el('md').classList.remove('on');
+    if(a==='rep'){if(window.FoxSprint)FoxSprint.open('weak');return}
+    weakQuick(i,a,document.querySelector('#weakbox [data-wk="'+i+'"]'));
+   };
+  });
  }
  function prof(){
   var done=(window.FoxProgress&&typeof PHRASES!=='undefined')?FoxProgress.doneCount():0;
@@ -321,6 +373,20 @@ const FoxScreens=(()=>{
  }
  function bind(){
   var wk=el('wkrep');if(wk)wk.onclick=function(){if(window.FoxSprint)FoxSprint.open('weak')};
+  document.querySelectorAll('#weakbox [data-wk]').forEach(function(row){
+   var i=+row.getAttribute('data-wk');
+   if(window.FoxSwipe)FoxSwipe.bind(row,function(){
+    /* «Повторить»: строка остаётся, карточку возвращаем до открытия спринта. */
+    row.querySelector('.sw-card').style.transform='';row.classList.remove('to-r','armed');
+    if(window.FoxSprint)FoxSprint.open('weak');
+   });
+   row.querySelectorAll('.sw-tray [data-va]').forEach(function(b){
+    b.onclick=function(){weakQuick(i,b.getAttribute('data-va'),row)};
+   });
+   row.querySelector('[data-wm]').onclick=function(){weakSheet(i)};
+   row.addEventListener('click',function(e){if(!e.target.closest('button'))weakSheet(i)});
+  });
+  var ub=el('fxundob');if(ub)ub.onclick=function(){var u=undo;dropUndo();if(u){u.back();render()}};
   var lng=el('lng');if(lng)lng.onchange=function(){S.lang=lng.value;save();if(window.FoxPWA)FoxPWA.voice(S.lang);render();if(window.FoxAudio)FoxAudio.greetLang()};
   var go=el('hgo');if(go)go.onclick=function(){if(window.FoxSprint)FoxSprint.open()};
   var gs=el('goset');if(gs)gs.onclick=function(){setNav('set')};

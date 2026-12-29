@@ -574,9 +574,16 @@ table.vt{table-layout:fixed}
 .sw-del{background:var(--c-graph);color:#fff}
 .sw.to-r .sw-go,.sw.to-l .sw-tray{visibility:visible}
 .sw.gone{opacity:0;pointer-events:none}
-#vundo{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 6px 6px 14px;border-radius:16px;background:var(--c-graph);color:#fff}
-#vundo span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#vundo button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--c-cream);color:var(--c-graph);font:800 15px var(--sys);cursor:pointer}
+#vundo,#fxundo{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 6px 6px 14px;border-radius:16px;background:var(--c-graph);color:#fff}
+#vundo span,#fxundo span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#vundo button,#fxundo button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--c-cream);color:var(--c-graph);font:800 15px var(--sys);cursor:pointer}
+
+/* «Слабые места»: свайп по строке (вправо — «Повторить», влево — «В базу» / «Убрать из слабых»). */
+.wlist{gap:6px}
+.wlist .sw-card{padding:8px 10px}
+.wlist .wrow{flex:1;min-width:0;border-top:0;padding:0}
+.sw-drop{background:var(--c-graph);color:#fff}
+.sw.go-rep .sw-go::before{content:"\21BB"}
 
 /* Картинки-сцены к фразам (Материалы, подсказка при ошибке, «Слабые места»). */
 .scene-pic{height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
