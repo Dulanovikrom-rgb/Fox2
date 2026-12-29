@@ -4,7 +4,7 @@ const FoxNotify=(()=>{
  let timer=null;
  function el(id){return document.getElementById(id)}
  function busy(){
-  var ids=['sp','md','vm','tr','tk','dg','sh','tour'];
+  var ids=['sp','md','vm','tr','tk','dg','sh','tour','tc'];
   for(var i=0;i<ids.length;i++){
    var e=el(ids[i]);
    if(e&&e.classList.contains('on'))return true;
@@ -39,6 +39,9 @@ const FoxNotify=(()=>{
   }
   var dw=(window.FoxProgress)?FoxProgress.dueWords():0;
   var body=(dw>0&&S.ntfWords!==false)?ruN(t('ntfwords').replace('{n}',dw)):t('ntfbody');
+  /* «Учитель»: дедлайн близко — «осталось N дней», просрочен — мягкое сообщение. */
+  var tt=(window.FoxTeacher)?FoxTeacher.reminderText():'';
+  if(tt)body+=' · '+tt;
   if(window.FoxAudio)FoxAudio.line(dw>0?'ucal':'ntfbody');
   el('ntfb').innerHTML='<div class="em">'+(window.FoxIcons?FoxIcons.icon('fox','em-ic'):'')+'</div><h2>'+t('ntftitle')+'</h2>'
    +'<div class="note">'+body+'</div>'
@@ -47,7 +50,8 @@ const FoxNotify=(()=>{
   m.classList.add('on');
   el('ntfgo').onclick=function(){
    m.classList.remove('on');
-   if(window.FoxSprint)FoxSprint.open();
+   if(window.FoxTeacher&&FoxTeacher.active())FoxTeacher.open();
+   else if(window.FoxSprint)FoxSprint.open();
   };
   el('ntfl').onclick=function(){
    m.classList.remove('on');

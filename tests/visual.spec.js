@@ -8,8 +8,8 @@ test('visual: Home', async ({ page }) => {
   await openApp(page);
   await page.waitForTimeout(600);
   await dismissOverlays(page);
-  /* План дня и лента проверяются в stage7.spec.js; для снимка скрываем, чтобы раскладка осталась прежней. */
-  await page.addStyleTag({ content: '#plan,#feedopen{display:none!important}' });
+  /* План дня, лента и «Учитель» проверяются в отдельных тестах; для снимка скрываем, чтобы раскладка осталась прежней. */
+  await page.addStyleTag({ content: '#plan,#feedopen,#teacheropen{display:none!important}' });
   await expect(page).toHaveScreenshot('home.png', {
     ...SHOT,
     mask: [page.locator('#fx'), page.locator('#fxb')]

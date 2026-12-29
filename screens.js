@@ -43,6 +43,7 @@ const FoxScreens=(()=>{
   play:'<path d="M7 4v16l13-8z"/>',
   rep:'<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>',
   mentor:'<circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M9 9h.010M15 9h.010"/>',
+  teacher:'<path d="m12 4 10 5-10 5L2 9zM6 11.5V16c0 1.5 2.700 3 6 3s6-1.500 6-3v-4.5M22 9v5"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   star:'<path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/>',
   check:'<path d="m5 12 5 5 9-10"/>',
@@ -74,6 +75,8 @@ const FoxScreens=(()=>{
   n.querySelectorAll('button').forEach(function(b){b.onclick=function(){setNav(b.getAttribute('data-t'))}});
  }
  function setNav(k){tab=k;lvOpen=null;tpOpen=null;dlgOpen=false;render()}
+ /* Открыть «Материалы» на конкретной вкладке (шаги «Учителя»). */
+ function openMat(m){mtab=m||'k3';setNav('mat')}
  function pro(where){return window.FoxPro?FoxPro.card(where):''}
  function home(){
   var opts=Object.keys(LN).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LN[k]+'</option>'}).join('');
@@ -92,6 +95,7 @@ const FoxScreens=(()=>{
    +row('id="memopen"','memory',t('memtab'),'')
    +row('id="talkopen"','chat',t('talk'),'')
    +(window.FoxMentor?row('id="mentoropen"','mentor',t('mentorh'),t('mentors')):'')
+   +(window.FoxTeacher?row('id="teacheropen"','teacher',t('teacherh'),t('teachers')):'')
    +(window.FoxStories?'<button class="feedline" id="feedopen" type="button">'+ui('book')+'<span>'+t('feedgo')+'</span>'+ui('go')+'</button>':'');
  }
  function ph(s){return '<button class="pill ph" data-say="'+esc(s)+'" type="button">'+esc(s)+'</button>'}
@@ -435,6 +439,7 @@ const FoxScreens=(()=>{
   if(window.FoxPlan)FoxPlan.bind();
   var tk=el('talkopen');if(tk)tk.onclick=function(){if(window.FoxTalk)FoxTalk.open()};
   ['mentoropen','mentoropen2'].forEach(function(id){var b=el(id);if(b)b.onclick=function(){if(window.FoxMentor)FoxMentor.open()}});
+  var tch=el('teacheropen');if(tch)tch.onclick=function(){if(window.FoxTeacher)FoxTeacher.open()};
   var vo=el('vopen');if(vo)vo.onclick=function(){if(window.FoxExtras)FoxExtras.voc()};
   var fbt=el('fbtop');if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;tpOpen=null;render()}});
@@ -539,6 +544,6 @@ const FoxScreens=(()=>{
   if(!same&&document.startViewTransition){try{document.startViewTransition(paint);return}catch(e){}}
   paint();
  }
- return{render:render,setNav:setNav,rank:rank};
+ return{render:render,setNav:setNav,openMat:openMat,rank:rank};
 })();
 window.FoxScreens=FoxScreens;

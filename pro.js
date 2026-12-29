@@ -1,16 +1,18 @@
 /* FoxSpeak — pro.js: экран Pro, промокоды, мягкие лимиты, локальная аналитика оттока.
-   Оплаты нет: заявки и коды хранятся только на устройстве (S.pro, S.codes, S.analytics).
-   Тексты пока только на русском (переводы на 7 языков ждут проверки). */
+   Платное скрыто полностью (PAID=false): лимитов, экрана Pro, промокодов и подписки в UI нет, всё открыто.
+   Код и локальные данные (S.pro, S.codes, S.analytics) сохранены, оплаты нет. */
 'use strict';
 const FoxPro=(()=>{
  const BUILD='2026-12-18',DAY=864e5;
- const PLANS=[['m','399 ₽/мес'],['y','2 490 ₽/год'],['life','Lifetime 4 990 ₽'],['fam','Family 699 ₽/мес']];
+ /* Платное отключено: тарифы и цены убраны, UI не показывается. */
+ const PAID=false;
+ const PLANS=[];
  const SURVEY=[['hard','Сложно'],['unclear','Непонятно'],['boring','Скучно'],['tech','Техническая проблема'],['other','Другое']];
  const FREE={sprint:1,dialog:1,tr:20,weak:10};
  const wd=!!navigator.webdriver;
  let bannerT=null;
  const el=id=>document.getElementById(id);
- function uiOn(){return !wd||!!S.proTest}
+ function uiOn(){return PAID&&(!wd||!!S.proTest)}
  function pro(){S.pro=S.pro||{};S.pro.leads=S.pro.leads||[];S.pro.offers=S.pro.offers||[];if(!S.pro.first)S.pro.first=Date.now();return S.pro}
  function codes(){S.codes=S.codes||{};S.codes.left=S.codes.left||{};S.codes.used=S.codes.used||{};
   /* L04: старые записи могли хранить сырой код в n — стираем, оставляем только время. */

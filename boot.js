@@ -67,6 +67,7 @@
     try { if (window.FoxChar) FoxChar.init(); } catch (e) {}
     try { if (window.Fox2D) Fox2D.init(); } catch (e) {}
     try { if (window.FoxNotify) FoxNotify.init(); } catch (e) {}
+    try { if (window.FoxTeacher) FoxTeacher.init(); } catch (e) {}
     try { if (window.FoxPacks) FoxPacks.loadAll(); } catch (e) {}
     try { if (window.FoxPWA) FoxPWA.init(); } catch (e) {}
     try { if (window.FoxPro) FoxPro.init(); } catch (e) {}

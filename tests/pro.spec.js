@@ -73,3 +73,34 @@ test('F03: window.fetch не подменяется, перевод слова �
   const r=await page.evaluate(function(){return String(window.fetch).indexOf('[native code]')>=0});
   expect(r).toBe(true);
 });
+
+test('платное скрыто: экранов Pro нет, лимитов нет, всё открыто',async({page})=>{
+  await openApp(page);
+  const r=await page.evaluate(function(){
+    var weak=[];for(var i=0;i<12;i++){FoxProgress.bad(i);weak.push(i)}
+    var capped=FoxPro.weakCap(weak).length;
+    for(var k=0;k<25;k++)FoxPro.hit('sprint');
+    FoxScreens.setNav('home');
+    var homeProc=!!document.getElementById('proc');
+    FoxScreens.setNav('set');
+    var setProc=!!document.getElementById('proc');
+    return {ui:FoxPro.uiOn(),chip:FoxPro.card('chip'),row:FoxPro.card('row'),homeCard:FoxPro.card('home'),
+      capped:capped,banner:!!document.getElementById('probn'),survey:!!document.getElementById('prosv'),
+      homeProc:homeProc,setProc:setProc};
+  });
+  expect(r.ui).toBe(false);
+  expect(r.chip).toBe('');
+  expect(r.row).toBe('');
+  expect(r.homeCard).toBe('');
+  expect(r.capped).toBe(12);
+  expect(r.banner).toBe(false);
+  expect(r.survey).toBe(false);
+  expect(r.homeProc).toBe(false);
+  expect(r.setProc).toBe(false);
+});
+
+test('платное скрыто: в публичном pro.js нет цен',async()=>{
+  const src=fs.readFileSync('pro.js','utf8');
+  expect(src).not.toContain('₽');
+  expect(src).toContain('PAID=false');
+});
