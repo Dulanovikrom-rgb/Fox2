@@ -159,6 +159,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 b,#hud,.lvlbadge{font-variant-numeric:tabular-nums}
 .ic{width:1.15em;height:1.15em;vertical-align:-.22em;color:inherit;flex:none}
 .em-ic{width:56px;height:56px;color:var(--or)}
+/* Диалог: своя реплика — спокойный бейдж «Ты», без оранжевой иконки человека. */
+.you-badge{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 20px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);color:var(--tx);font:800 20px var(--acc)}
 .tre .ic{width:52px;height:52px;color:#fff}
 .dlg-ic .ic{width:32px;height:32px;color:var(--or)}
 .mh-ic .ic{width:26px;height:26px;color:var(--or)}

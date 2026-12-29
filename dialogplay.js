@@ -74,7 +74,7 @@ const FoxDialog=(()=>{
   }
   var body=(cur.goal?'<div class="ins">'+esc(cur.goal)+'</div>':'')
    +'<div class="glass" style="padding:12px;max-height:120px;overflow-y:auto;margin-bottom:12px">'+(hist||'<div class="mut">'+t('dlgstart')+'</div>')+'</div>'
-   +'<div class="em">'+(window.FoxIcons?(mine?FoxIcons.icon('person','em-ic'):FoxIcons.emoji(cur.em)):(mine?'&#129489;':cur.em))+'</div>'
+   +'<div class="em">'+(mine?'<span class="you-badge">'+esc(t('you'))+'</span>':(window.FoxIcons?FoxIcons.emoji(cur.em):cur.em))+'</div>'
    +'<div class="mut">'+esc(who)+'</div>'
    +'<h2>'+esc(line.en)+'</h2>'
    +'<div class="note">'+esc(dtr(line))+'</div>';
