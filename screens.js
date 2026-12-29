@@ -410,6 +410,7 @@ const FoxScreens=(()=>{
   return head((N[S.lang]||N.ru)[2])
    +'<div class="glass lvlcard"><div class="lvh"><b class="lvl">'+myLevel()+'</b><span class="mut">'+t('mylvl')+' · '+rank()+'</span></div><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><div class="mut">'+t('learned2').replace('{a}',done).replace('{b}',total)+'</div></div>'
    +'<div class="grid stats">'+stat(S.words||0,t('wtotal'))+stat(mins,t('mins'))+stat(voc,t('wvoc'))+stat(st,streakWord(st))+'</div>'
+   +(window.FoxTeacher&&FoxTeacher.active()?FoxTeacher.weekReport():'')
    +weakBox()
    +rec+(window.FoxStats?FoxStats.html():'')
    +'<div class="glass card2"><div class="mut" style="margin-bottom:8px">'+t('week')+'</div>'+week()

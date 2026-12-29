@@ -173,6 +173,21 @@ const FoxTeacher=(()=>{
   return out;
  }
  function goalName(g){return t('tg'+(GOALS.indexOf(g)+1))}
+ /* Недельный отчёт для профиля: дни занятий, шаги, ошибки (последние ответы), лучший день. */
+ function weekReport(){
+  if(!active())return '';
+  var c=cfg(),days=(c.week&&c.week.days)||[],study=0,steps=0,best=null,bestN=-1;
+  days.forEach(function(x){
+   if(x.rest)return;
+   study++;
+   var dn=doneOf(x.d).length;steps+=dn;
+   if(dn>bestN){bestN=dn;best=x.d}
+  });
+  var err=Math.round(errRate()*100),bestLabel=best&&bestN>0?String(pYmd(best).getDate()):'—';
+  function cell(n,l){return '<div class="glass stat"><b>'+n+'</b><div class="mut">'+l+'</div></div>'}
+  return '<div class="glass card2" id="tweekrep"><div class="row sp"><b>'+t('tweekrep')+'</b><span class="mut">'+t('tweek')+'</span></div>'
+   +'<div class="grid stats">'+cell(study,t('twdays'))+cell(steps,t('twsteps'))+cell(err+'%',t('twerr'))+cell(bestLabel,t('twbest'))+'</div></div>';
+ }
  function paint(){
   var c=cfg(),box=el('tcb');if(!box)return;
   var dl=daysLeft(),t0=today(),m=mode();
@@ -273,6 +288,6 @@ const FoxTeacher=(()=>{
   m.onclick=function(e){if(e.target===m){m.classList.remove('on');if(active())open()}};
  }
  function init(){if(timer)return;timer=setInterval(tick,10000)}
- return{init:init,open:open,close:close,setup:setup,active:active,mode:mode,reminderText:reminderText,daysLeft:daysLeft,tick:tick,launch:launch,genWeek:genWeek,ensureWeek:ensureWeek,overdueNow:overdueNow,stepLabel:stepLabel,nextUndone:nextUndone};
+ return{init:init,open:open,close:close,setup:setup,active:active,mode:mode,reminderText:reminderText,daysLeft:daysLeft,tick:tick,launch:launch,genWeek:genWeek,ensureWeek:ensureWeek,overdueNow:overdueNow,stepLabel:stepLabel,nextUndone:nextUndone,weekReport:weekReport};
 })();
 window.FoxTeacher=FoxTeacher;
