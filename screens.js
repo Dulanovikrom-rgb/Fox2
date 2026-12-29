@@ -144,7 +144,7 @@ const FoxScreens=(()=>{
   }else{
    body=ladder();
   }
-  return head((N[S.lang]||N.ru)[1])+bar+body;
+  return head((N[S.lang]||N.ru)[1])+bar+body+undoHtml('topic');
  }
  /* Лестница уровней: цветная плашка с прогрессом; внутри — компактные карточки тем. */
  var LVC=['c0','c1','c2','c3','c0'];
@@ -170,14 +170,55 @@ const FoxScreens=(()=>{
      out+='<div class="row sp"><h2>'+esc(topicName(tpOpen))+'</h2><button class="btn g" id="tpb" type="button">'+t('uback')+'</button></div><table>'
       +list.map(function(i){var p=PHRASES[i];var my=window.FoxMyTr&&FoxMyTr.get(p.id,S.lang);return '<tr><td data-say="'+esc(p.e.join(' '))+'">'+(window.FoxScenes?FoxScenes.img(p,'in-row'):'')+esc(p.e.join(' '))+'</td><td>'+esc(P(p))+(my?' <span class="mut" style="font-size:11px">(ваш)</span>':'')+' <button class="pill" data-myt="'+p.id+'" type="button" style="font-size:11px;padding:3px 8px;margin-left:4px">'+(my?t('mytr_reset'):t('suggest'))+'</button></td></tr>'}).join('')+'</table>';
     }else{
+     /* Карточка темы — свайп: вправо «Тренировать», влево «Изучено»; «⋯» и тап открывают меню/тему. */
      out+='<div class="tcards">'+order.map(function(k){
-      var x=tops[k],ic=x.d>=x.n?'check':(x.d?'half':'ring');
-      return '<button class="tcard '+ic+'" data-tp="'+esc(k)+'" type="button">'+ui(ic)+'<span class="tn">'+esc(topicName(k))+'</span><span class="mut">'+x.d+'/'+x.n+'</span></button>';
+      var x=tops[k],ic=x.d>=x.n?'check':(x.d?'half':'ring'),q=esc(topicName(k));
+      return '<div class="sw go-train tsw" data-tp="'+esc(k)+'" data-tpl="'+esc(l)+'" data-go="train">'
+       +'<div class="sw-go" aria-hidden="true">'+t('train')+'</div>'
+       +'<div class="sw-tray"><button class="sw-done" data-va="done" type="button">'+t('tdone')+'</button></div>'
+       +'<div class="sw-card tcard '+ic+'" role="button" tabindex="0" aria-label="'+q+'">'+ui(ic)+'<span class="tn">'+q+'</span><span class="mut">'+x.d+'/'+x.n+'</span>'
+       +'<button class="btn g" data-tm type="button" aria-haspopup="true" aria-label="'+t('vacts')+': '+q+'">&#8943;</button></div></div>';
      }).join('')+'</div>';
     }
    }
   });
   return out+'</div>';
+ }
+ /* Темы: «Тренировать» — спринт по фразам темы (режим topic), «Изучено» — отметить фразы темы выученными с отменой. */
+ function topicList(k,l){
+  var out=[];for(var i=0;i<PHRASES.length;i++){if(PHRASES[i].lvl===l&&(PHRASES[i].topic||'other')===k)out.push(i)}
+  return out;
+ }
+ function topicTrain(k,l){
+  var list=topicList(k,l);
+  if(list.length&&window.FoxSprint)FoxSprint.open('topic',list,topicName(k));
+ }
+ function topicQuick(k,l,row){
+  var list=topicList(k,l);if(!list.length)return;
+  var back=snapIdx(list);
+  dropUndo();FoxSwipe.close();
+  list.forEach(function(i){FoxProgress.move(i,'done')});
+  offerUndo('topic',back,topicName(k)+' → '+t('tdone'));
+  if(row){row.classList.add('gone');if(calm())render();else setTimeout(render,180)}
+  else render();
+ }
+ function topicRow(k,l){
+  var row=null;
+  document.querySelectorAll('.tsw').forEach(function(r){if(r.getAttribute('data-tp')===k&&r.getAttribute('data-tpl')===l)row=r});
+  return row;
+ }
+ function topicSheet(k,l){
+  sheet(esc(topicName(k)),'<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'
+   +'<button class="btn g" data-ta="train" type="button">'+t('train')+'</button>'
+   +'<button class="btn g" data-ta="done" type="button">'+t('tdone')+'</button></div>');
+  document.querySelectorAll('[data-ta]').forEach(function(b){
+   b.onclick=function(){
+    var a=b.getAttribute('data-ta');
+    el('md').classList.remove('on');
+    if(a==='train')topicTrain(k,l);
+    else topicQuick(k,l,topicRow(k,l));
+   };
+  });
  }
  function row(attr,icon,title,sub){
   return '<button class="glass rowc" '+attr+' type="button"><span class="ric">'+ui(icon)+'</span><span class="rtx"><b>'+title+'</b>'+(sub?'<span class="mut">'+sub+'</span>':'')+'</span>'+ui('go')+'</button>';
@@ -398,7 +439,22 @@ const FoxScreens=(()=>{
   var fbt=el('fbtop');if(fbt)fbt.onclick=function(){if(window.FoxExtras)FoxExtras.feedback()};
   document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mtab=b.getAttribute('data-m');lvOpen=null;tpOpen=null;render()}});
   document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-lv');lvOpen=lvOpen===v?null:v;tpOpen=null;render()}});
-  document.querySelectorAll('[data-tp]').forEach(function(b){b.onclick=function(){tpOpen=b.getAttribute('data-tp');render()}});
+  document.querySelectorAll('.tsw[data-tp]').forEach(function(row){
+   var k=row.getAttribute('data-tp'),l=row.getAttribute('data-tpl');
+   var card=row.querySelector('.sw-card');
+   function openTopic(){tpOpen=k;render()}
+   if(window.FoxSwipe)FoxSwipe.bind(row,function(){
+    /* «Тренировать»: карточка остаётся, возвращаем её до открытия спринта. */
+    card.style.transform='';row.classList.remove('to-r','armed');
+    topicTrain(k,l);
+   });
+   row.querySelectorAll('.sw-tray [data-va]').forEach(function(b){
+    b.onclick=function(){topicQuick(k,l,row)};
+   });
+   row.querySelector('[data-tm]').onclick=function(){topicSheet(k,l)};
+   row.addEventListener('click',function(e){if(!e.target.closest('button'))openTopic()});
+   card.addEventListener('keydown',function(e){if(e.target.closest('button'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openTopic()}});
+  });
   var tpb=el('tpb');if(tpb)tpb.onclick=function(){tpOpen=null;render()};
   var mo=el('memopen');if(mo)mo.onclick=function(){mtab='mem';setNav('mat')};
   document.querySelectorAll('[data-dlg]').forEach(function(b){b.onclick=function(){if(window.FoxDialog)FoxDialog.open(b.getAttribute('data-dlg'))}});

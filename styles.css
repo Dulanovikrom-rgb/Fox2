@@ -591,6 +591,11 @@ table.vt{table-layout:fixed}
 .sw-save{background:var(--c-cream);color:var(--c-graph)}
 #fdsaved .pills{justify-content:flex-start}
 
+/* Темы «Материалов»: свайп по карточке темы (вправо — «Тренировать», влево — «Изучено»). */
+.tcard.sw-card{cursor:pointer}
+.sw.go-train .sw-go::before{content:"\25B6"}
+.sw-done{background:var(--or);color:var(--on-or,#fff)}
+
 /* Картинки-сцены к фразам (Материалы, подсказка при ошибке, «Слабые места»). */
 .scene-pic{height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .scene-pic.in-row{display:block;width:96px;margin-bottom:6px}

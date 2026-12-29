@@ -16,5 +16,6 @@ Object.assign(D,{
  fsave:"Сохранить|Саклау|Saqlash|Захира кардан|Сақтау|Сактоо|Kaydet|Ýatda sakla",
  fsaved:"Сохранено|Сакланды|Saqlandi|Захира шуд|Сақталды|Сакталды|Kaydedildi|Saklandy",
  funsave:"Убрать из сохранённых|Сакланганнарнан алу|Saqlanganlardan olib tashlash|Аз захирашудаҳо бардоштан|Сақталғандардан алып тастау|Сакталгандардан алып салуу|Kaydedilenlerden çıkar|Saklananlardan aýyr",
- fsavelist:"Сохранённые|Сакланганнар|Saqlanganlar|Захирашудаҳо|Сақталғандар|Сакталгандар|Kaydedilenler|Saklananlar"
+ fsavelist:"Сохранённые|Сакланганнар|Saqlanganlar|Захирашудаҳо|Сақталғандар|Сакталгандар|Kaydedilenler|Saklananlar",
+ tdone:"Изучено|Өйрәнелде|O‘rganildi|Омӯхта шуд|Үйренілді|Үйрөнүлдү|Öğrenildi|Öwrenildi"
 });
