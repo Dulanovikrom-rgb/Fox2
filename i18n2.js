@@ -60,5 +60,9 @@ Object.assign(D,{
  tm_prep:"подготовка к теме|темага әзерлек|mavzuga tayyorgarlik|омодагӣ ба мавзӯъ|тақырыпқа дайындық|темага даярдык|konuya hazırlık|tema taýýarlyk",
  tmin:"{n} мин|{n} мин|{n} daq|{n} дақ|{n} мин|{n} мүн|{n} dk|{n} min",
  tstreak:"Серия|Серия|Seriya|Силсила|Серия|Серия|Seri|Yzygiderlik",
- ttotal:"Шагов выполнено|Адымнар башкарылды|Qadamlar bajarildi|Қадамҳо иҷро шуд|Қадамдар орындалды|Кадамдар аткарылды|Adımlar tamam|Ädimler ýerine ýetirildi"
+ ttotal:"Шагов выполнено|Адымнар башкарылды|Qadamlar bajarildi|Қадамҳо иҷро шуд|Қадамдар орындалды|Кадамдар аткарылды|Adımlar tamam|Ädimler ýerine ýetirildi",
+ tcontinue:"Продолжить|Дәвам итү|Davom etish|Идома додан|Жалғастыру|Улантуу|Devam et|Dowam et",
+ tstep_done:"Шаг выполнен|Адым башкарылды|Qadam bajarildi|Қадам иҷро шуд|Қадам орындалды|Кадам аткарылды|Adım tamam|Ädim ýerine ýetirildi",
+ ttoday_done:"Все шаги на сегодня выполнены ✓|Бүгенге барлык адымнар башкарылды ✓|Bugungi barcha qadamlar bajarildi ✓|Ҳамаи қадамҳои имрӯза иҷро шуд ✓|Бүгінгі барлық қадамдар орындалды ✓|Бүгүнкү бардык кадамдар аткарылды ✓|Bugünkü tüm adımlar tamam ✓|Şu günki ähli ädimler ýerine ýetirildi ✓",
+ tdayprog:"Прогресс за день|Көнлек прогресс|Kunlik progress|Пешрафти рӯз|Күндік прогресс|Күнүндүк прогресс|Günlük ilerleme|Gündelik ösüş"
 });

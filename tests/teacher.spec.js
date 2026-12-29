@@ -139,3 +139,28 @@ test('учитель: модуль в бандле (офлайн-ядро)',asyn
   const app=fs.readFileSync('dist/app.min.js','utf8');
   expect(app).toContain('FoxTeacher');
 });
+
+test('учитель: «Сегодня» — прогресс-бар, «Продолжить», фидбек и переход к следующему',async({page})=>{
+  const errors=await setup(page);
+  await program(page);
+  const t0=await page.evaluate(function(){
+    var t=today(),day=S.teacher.week.days.filter(function(x){return x.d===t})[0];
+    day.rest=0;day.steps=[{k:'sprint'},{k:'mat',a:'k3'}];S.teacher.done={};S.teacher.cur=null;S.teacher.fb=null;save();
+    return t;
+  });
+  await page.click('#tcb [data-td="'+t0+'"]');
+  await expect(page.locator('#tcb .tdayprog .bar')).toHaveCount(1);
+  await expect(page.locator('#tcont')).toBeVisible();
+  await expect(page.locator('#tcb .tsteps .plst.next')).toHaveCount(1);
+  /* «Продолжить» запускает первый шаг (спринт) */
+  await page.click('#tcont');
+  await expect(page.locator('#sp.on')).toHaveCount(1);
+  await page.click('#spx');
+  /* шаг засчитан → фидбек и прогресс, «Продолжить» ведёт к следующему (материалы) */
+  await page.evaluate(function(){S.secs=(S.secs||0)+60;FoxTeacher.tick();FoxTeacher.open()});
+  await expect(page.locator('#tcb .tfb')).toHaveCount(1);
+  expect(await page.evaluate(function(){return document.querySelector('#tcb .tdayprog .bar').getAttribute('aria-valuenow')})).toBe('1');
+  await page.click('#tcont');
+  await expect.poll(function(){return page.evaluate(function(){var b=document.querySelector('#nav button.on');return b?b.getAttribute('data-t'):''})}).toBe('mat');
+  expect(errors).toEqual([]);
+});

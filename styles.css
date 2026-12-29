@@ -610,6 +610,12 @@ table.vt{table-layout:fixed}
 .tsteps{margin:0}
 .tgo{display:block;width:100%;text-align:left;background:0;border:0;color:var(--tx);font:inherit;padding:10px 12px;min-height:44px;cursor:pointer;border-radius:12px}
 .tgo:active{background:var(--or-soft)}
+/* «Сегодня»: прогресс дня, следующий шаг, короткий фидбек после выполнения. */
+.tdayprog{margin:8px 0}
+.tdayprog .mut{font-size:12px;margin-top:4px}
+.tsteps .plst.next{border-left:3px solid var(--or);padding-left:8px;border-radius:8px}
+.tsteps .plst.next .tgo{font-weight:800}
+.tfb{margin:8px 0}
 
 /* Картинки-сцены к фразам (Материалы, подсказка при ошибке, «Слабые места»). */
 .scene-pic{height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}

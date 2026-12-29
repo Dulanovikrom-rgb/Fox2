@@ -104,7 +104,15 @@ const FoxTeacher=(()=>{
  }
  function markDone(ds,i){
   var c=cfg();c.done=c.done||{};var a=c.done[ds]||[];
-  if(a.indexOf(i)<0){a.push(i);c.done[ds]=a;c.totalDone=(c.totalDone||0)+1;save()}
+  if(a.indexOf(i)<0){a.push(i);c.done[ds]=a;c.totalDone=(c.totalDone||0)+1;if(ds===today())c.fb={d:ds,i:i,at:Date.now()};save()}
+ }
+ /* Первый невыполненный шаг сегодня — для кнопки «Продолжить». */
+ function nextUndone(){
+  var day=(cfg().week&&cfg().week.days||[]).filter(function(x){return x.d===today()})[0];
+  if(!day||day.rest)return -1;
+  var dn=doneOf(today());
+  for(var i=0;i<day.steps.length;i++){if(dn.indexOf(i)<0)return i}
+  return -1;
  }
  /* Выполнение шага: практика — по секундам занятия (S.secs), чтение — по времени в шаге. */
  function tick(){
@@ -118,7 +126,7 @@ const FoxTeacher=(()=>{
  function launch(i){
   var c=cfg(),ds=today(),day=(c.week.days||[]).filter(function(x){return x.d===ds})[0];
   var s=day&&day.steps[i];if(!s)return;
-  c.cur={d:ds,i:i,at:Date.now(),sec0:S.secs||0};save();
+  c.cur={d:ds,i:i,at:Date.now(),sec0:S.secs||0};c.fb=null;save();
   /* оверлей «Учителя» закрываем, чтобы не перекрывать запущенное действие */
   close();
   if(s.k==='sprint'&&window.FoxSprint)FoxSprint.open();
@@ -177,15 +185,25 @@ const FoxTeacher=(()=>{
    return '<button class="tday'+cls+(x.rest?' rest':'')+(past&&!x.rest&&dn<x.steps.length?' late':'')+'" data-td="'+x.d+'" type="button" aria-pressed="'+(x.d===viewDay)+'"><span>'+pYmd(x.d).getDate()+'</span><b>'+inner+'</b></button>';
   }).join('')+'</div>';
   var day=(c.week.days||[]).filter(function(x){return x.d===viewDay})[0]||{rest:1,steps:[]};
-  var steps;
+  var steps='',todayExtra='',contIdx=-1;
   if(day.rest)steps='<p class="mut">'+t('trest')+'</p>';
   else{
-   var dn=doneOf(viewDay),isToday=viewDay===t0;
+   var dn=doneOf(viewDay),isToday=viewDay===t0,total=day.steps.length,ndone=dn.length;
+   var nu=-1;for(var q=0;q<total;q++){if(dn.indexOf(q)<0){nu=q;break}}
    steps='<ul class="plsteps tsteps">'+day.steps.map(function(s,i){
     var done=dn.indexOf(i)>=0;
     var label=(done?'✓ ':'○ ')+esc(stepLabel(s));
-    return '<li class="plst'+(done?' done':'')+'">'+(isToday&&!done?'<button class="tgo" data-ti="'+i+'" type="button">'+label+' ›</button>':label)+'</li>';
+    var cls='plst'+(done?' done':'')+(isToday&&i===nu?' next':'');
+    return '<li class="'+cls+'">'+(isToday&&!done?'<button class="tgo" data-ti="'+i+'" type="button">'+label+' ›</button>':label)+'</li>';
    }).join('')+'</ul>';
+   if(isToday){
+    contIdx=nu;
+    var pct=total?Math.round(ndone/total*100):0;
+    var fb=(c.fb&&c.fb.d===viewDay&&Date.now()-c.fb.at<600000&&dn.indexOf(c.fb.i)>=0&&day.steps[c.fb.i])?'<div class="note tfb" role="status">✓ '+t('tstep_done')+': '+esc(stepLabel(day.steps[c.fb.i]))+'</div>':'';
+    todayExtra='<div class="tdayprog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+ndone+'" aria-label="'+esc(t('tdayprog'))+'"><i style="width:'+pct+'%"></i></div><div class="mut">'+ndone+' / '+total+'</div></div>'
+     +fb
+     +(nu>=0?'<button class="btn big" id="tcont" type="button">'+t('tcontinue')+' ›</button>':'<div class="note">'+t('ttoday_done')+'</div>');
+   }
   }
   var st=(window.FoxRetention)?FoxRetention.streak():0;
   var prog='<div class="glass card2"><div class="grid stats">'
@@ -193,10 +211,11 @@ const FoxTeacher=(()=>{
    +'<div class="glass stat"><b>'+(c.totalDone||0)+'</b><div class="mut">'+t('ttotal')+'</div></div>'
    +'<div class="glass stat"><b>'+overdueNow()+'</b><div class="mut">'+t('toverdue')+'</div></div>'
    +'</div></div>';
-  box.innerHTML=head+'<h3 class="vah">'+t('tweek')+'</h3>'+week+'<h3 class="vah">'+(viewDay===t0?t('ttoday'):esc(viewDay))+'</h3>'+steps+prog
+  box.innerHTML=head+'<h3 class="vah">'+t('tweek')+'</h3>'+week+'<h3 class="vah">'+(viewDay===t0?t('ttoday'):esc(viewDay))+'</h3>'+steps+todayExtra+prog
    +'<div class="row" style="gap:8px;margin-top:12px"><button class="btn g" id="tedit" type="button" style="flex:1">'+t('tedit')+'</button><button class="btn g" id="treset" type="button">'+t('treset')+'</button></div>';
   box.querySelectorAll('[data-td]').forEach(function(b){b.onclick=function(){viewDay=b.getAttribute('data-td');paint()}});
   box.querySelectorAll('[data-ti]').forEach(function(b){b.onclick=function(){launch(+b.getAttribute('data-ti'))}});
+  var cont=el('tcont');if(cont)cont.onclick=function(){if(contIdx>=0)launch(contIdx)};
   el('tedit').onclick=setup;
   el('treset').onclick=function(){S.teacher=null;save();close();if(window.FoxScreens)FoxScreens.render()};
  }
@@ -254,6 +273,6 @@ const FoxTeacher=(()=>{
   m.onclick=function(e){if(e.target===m){m.classList.remove('on');if(active())open()}};
  }
  function init(){if(timer)return;timer=setInterval(tick,10000)}
- return{init:init,open:open,close:close,setup:setup,active:active,mode:mode,reminderText:reminderText,daysLeft:daysLeft,tick:tick,launch:launch,genWeek:genWeek,ensureWeek:ensureWeek,overdueNow:overdueNow,stepLabel:stepLabel};
+ return{init:init,open:open,close:close,setup:setup,active:active,mode:mode,reminderText:reminderText,daysLeft:daysLeft,tick:tick,launch:launch,genWeek:genWeek,ensureWeek:ensureWeek,overdueNow:overdueNow,stepLabel:stepLabel,nextUndone:nextUndone};
 })();
 window.FoxTeacher=FoxTeacher;
