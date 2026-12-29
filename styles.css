@@ -585,6 +585,12 @@ table.vt{table-layout:fixed}
 .sw-drop{background:var(--c-graph);color:#fff}
 .sw.go-rep .sw-go::before{content:"\21BB"}
 
+/* Лента историй: свайп по карточке истории (вправо — «Далее», влево — «Сохранить»). */
+.fdcard{display:block;padding:14px;text-align:left}
+.sw.go-next .sw-go::before{content:"\2192"}
+.sw-save{background:var(--c-cream);color:var(--c-graph)}
+#fdsaved .pills{justify-content:flex-start}
+
 /* Картинки-сцены к фразам (Материалы, подсказка при ошибке, «Слабые места»). */
 .scene-pic{height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .scene-pic.in-row{display:block;width:96px;margin-bottom:6px}

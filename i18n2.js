@@ -11,5 +11,10 @@ Object.assign(D,{
  vacts:"Действия|Гамәлләр|Amallar|Амалҳо|Әрекеттер|Аракеттер|İşlemler|Hereketler",
  vundo:"Отменить|Кире кагу|Bekor qilish|Бекор кардан|Болдырмау|Жокко чыгаруу|Geri al|Yzyna al",
  wbase:"В базу|Базага|Bazaga|Ба база|Базаға|Базага|Kayıtlarıma|Gaznama",
- wdrop:"Убрать из слабых|Зәгыйфьләрдән алу|Zaiflardan olib tashlash|Аз сустҳо бардоштан|Әлсіздерден алып тастау|Алсыздардан алып салуу|Zayıflardan çıkar|Gowşaklardan aýyr"
+ wdrop:"Убрать из слабых|Зәгыйфьләрдән алу|Zaiflardan olib tashlash|Аз сустҳо бардоштан|Әлсіздерден алып тастау|Алсыздардан алып салуу|Zayıflardan çıkar|Gowşaklardan aýyr",
+ fdnext:"Далее|Алга|Keyingi|Баъдӣ|Әрі қарай|Андан ары|İleri|Indiki",
+ fsave:"Сохранить|Саклау|Saqlash|Захира кардан|Сақтау|Сактоо|Kaydet|Ýatda sakla",
+ fsaved:"Сохранено|Сакланды|Saqlandi|Захира шуд|Сақталды|Сакталды|Kaydedildi|Saklandy",
+ funsave:"Убрать из сохранённых|Сакланганнарнан алу|Saqlanganlardan olib tashlash|Аз захирашудаҳо бардоштан|Сақталғандардан алып тастау|Сакталгандардан алып салуу|Kaydedilenlerden çıkar|Saklananlardan aýyr",
+ fsavelist:"Сохранённые|Сакланганнар|Saqlanganlar|Захирашудаҳо|Сақталғандар|Сакталгандар|Kaydedilenler|Saklananlar"
 });

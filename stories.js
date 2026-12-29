@@ -44,6 +44,27 @@ const FoxStories=(()=>{
   }).sort(function(a,b){return b.v-a.v});
   return (scored[0]||{s:ST[0]}).s;
  }
+ /* Сохранённые истории: список id в S.savedStories (новые сверху, не больше 30). */
+ function isSaved(id){return (S.savedStories||[]).indexOf(id)>=0}
+ function toggleSave(id){
+  var a=(S.savedStories||[]).slice(),i=a.indexOf(id);
+  if(i>=0)a.splice(i,1);else{a.unshift(id);if(a.length>30)a.pop()}
+  S.savedStories=a;save();
+  return i<0;
+ }
+ function savedHtml(){
+  var out=(S.savedStories||[]).map(function(id){
+   var s=ST.filter(function(x){return x.id===id})[0];
+   return s?'<button class="pill" data-fs="'+id+'" type="button">'+esc(s.ti)+'</button>':'';
+  }).join('');
+  return out?'<h3 class="vah">'+t('fsavelist')+'</h3><div class="pills">'+out+'</div>':'';
+ }
+ function bindSaved(){
+  el('fdb').querySelectorAll('[data-fs]').forEach(function(b){
+   b.onclick=function(){var s=ST.filter(function(x){return x.id===b.getAttribute('data-fs')})[0];if(s)show(s)};
+  });
+ }
+ /* Свайп по карточке истории: вправо — «Далее», влево — «Сохранить»; «⋯» открывает те же действия. */
  function html(s){
   var ws=wordSets();
   var en=s.en.map(function(line){
@@ -54,18 +75,56 @@ const FoxStories=(()=>{
     return esc(tok);
    }).join('')+'</p>';
   }).join('');
-  return '<h2>'+esc(s.ti)+'</h2><div class="glass" style="padding:14px;text-align:left">'+en+'</div>'
+  var saved=isSaved(s.id);
+  return '<h2>'+esc(s.ti)+'</h2>'
+   +'<div class="sw go-next fdsw" data-go="next">'
+   +'<div class="sw-go" aria-hidden="true">'+t('fdnext')+'</div>'
+   +'<div class="sw-tray"><button class="sw-save" data-va="save" type="button" aria-pressed="'+saved+'">'+t(saved?'fsaved':'fsave')+'</button></div>'
+   +'<div class="sw-card glass fdcard">'+en+'</div></div>'
    +'<div class="mut"><mark class="fdt">&nbsp;</mark> '+t('feedtg')+'</div>'
-   +'<button class="sgt-s" id="fdtr" type="button">'+t('feedtr')+'</button><div id="fdru" class="note" hidden>'+s.ru.map(esc).join(' ')+'</div>'
-   +'<button class="btn big" id="fdnext" type="button">'+t('feednew')+'</button>';
+   +'<div class="row" style="gap:8px"><button class="sgt-s" id="fdtr" type="button" style="flex:1">'+t('feedtr')+'</button>'
+   +'<button class="btn g" id="fdmore" type="button" aria-haspopup="true" aria-label="'+t('vacts')+'">&#8943;</button></div>'
+   +'<div id="fdru" class="note" hidden>'+s.ru.map(esc).join(' ')+'</div>'
+   +'<button class="btn big" id="fdnext" type="button">'+t('feednew')+'</button>'
+   +'<div id="fdsaved">'+savedHtml()+'</div>';
+ }
+ function fmenu(){
+  var s=cur;if(!s)return;
+  el('fdb').innerHTML='<h2>'+esc(s.ti)+'</h2><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'
+   +'<button class="btn g" data-fa="next" type="button">'+t('fdnext')+'</button>'
+   +'<button class="btn g" data-fa="save" type="button">'+t(isSaved(s.id)?'funsave':'fsave')+'</button>'
+   +'<button class="btn g" data-fa="back" type="button">'+t('uback')+'</button></div>';
+  el('fdb').querySelector('[data-fa="next"]').onclick=function(){show(pick(s.id))};
+  el('fdb').querySelector('[data-fa="save"]').onclick=function(){
+   var now=toggleSave(s.id);
+   if(now&&window.FoxAudio)FoxAudio.toast(t('fsaved'));
+   show(s);
+  };
+  el('fdb').querySelector('[data-fa="back"]').onclick=function(){show(s)};
  }
  let cur=null;
  function show(s){
   cur=s;
   el('fdt').textContent=t('feedh');
   el('fdb').innerHTML=html(s);
-  el('fdb').querySelectorAll('.fdl').forEach(function(p){p.onclick=function(){if(typeof say==='function')say(p.getAttribute('data-line'),'en-US')}});
+  var row=el('fdb').querySelector('.fdsw');
+  /* Клик по строке — делегирование на строке списка: после жеста swipe.js гасит клик, озвучка не срабатывает. */
+  row.addEventListener('click',function(e){
+   if(e.target.closest('button'))return;
+   var p=e.target.closest('.fdl');
+   if(p&&typeof say==='function')say(p.getAttribute('data-line'),'en-US');
+  });
+  if(window.FoxSwipe)FoxSwipe.bind(row,function(){show(pick(cur.id))});
+  row.querySelector('[data-va="save"]').onclick=function(){
+   var now=toggleSave(s.id);
+   this.setAttribute('aria-pressed',String(now));
+   this.textContent=t(now?'fsaved':'fsave');
+   if(now&&window.FoxAudio)FoxAudio.toast(t('fsaved'));
+   el('fdsaved').innerHTML=savedHtml();bindSaved();
+  };
+  bindSaved();
   el('fdtr').onclick=function(){el('fdru').hidden=!el('fdru').hidden};
+  el('fdmore').onclick=fmenu;
   el('fdnext').onclick=function(){show(pick(cur.id))};
   S.feedN=(S.feedN||0)+1;save();
  }
