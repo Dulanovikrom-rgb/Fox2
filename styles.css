@@ -567,8 +567,9 @@ table.vt{table-layout:fixed}
 .sw.armed .sw-go{opacity:1}
 .sw-go::before{content:"\2713";margin-right:8px;transition:transform .15s ease}
 .sw.armed .sw-go::before{transform:scale(1.4)}
-.sw-tray{right:0;display:flex;border-radius:0 16px 16px 0;overflow:hidden}
-.sw-tray button{width:88px;padding:4px;border:0;font:800 13px/1.2 var(--sys);overflow-wrap:anywhere;cursor:pointer}
+.sw-tray{right:0;display:flex;border-radius:0 16px 16px 0;overflow:hidden;max-width:calc(100% - 48px)}
+.sw-tray button{flex:0 1 88px;width:88px;min-width:0;padding:4px;border:0;font:800 13px/1.2 var(--sys);overflow-wrap:anywhere;cursor:pointer}
+.sw-rep{background:var(--or);color:var(--on-or,#fff)}
 .sw-base{background:var(--c-cream);color:var(--c-graph)}
 .sw-del{background:var(--c-graph);color:#fff}
 .sw.to-r .sw-go,.sw.to-l .sw-tray{visibility:visible}

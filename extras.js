@@ -6,7 +6,7 @@ const FoxExtras=(()=>{
   {en:'learn',tr:'учить',st:'base'},{en:'word',tr:'слово',st:'base'},
   {en:'today',tr:'сегодня',st:'base'},{en:'friend',tr:'друг',st:'base'}
  ];
- const ACT={done:'v2',base:'v3',del:'a4'};
+ const ACT={done:'v2',base:'v3',del:'a4',rep:'a1'};
  let vtab='learn',bulk=false,undo=null,undoT=0;
 
  function el(id){return document.getElementById(id)}
@@ -97,7 +97,7 @@ const FoxExtras=(()=>{
   var list=items(vtab);
   /* Действия строки: то, что уже сделано на этой вкладке, не предлагаем. */
   var go=vtab==='done'?'':'done';
-  var tray=(vtab==='base'?['del']:['base','del']);
+  var tray=(vtab==='base'?['rep','del']:['rep','base','del']);
   var rows=list.map(function(w){
    var a=esc(w.en),b=esc(w.tr)+(w.own?' <span class="mut">*</span>':'');
    var q=a.replace(/"/g,'&quot;');
