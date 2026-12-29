@@ -64,3 +64,21 @@ test('сцены: пока файла нет в сборке, картинка �
   await expect(page.locator('img.scene-pic')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('сцены: единый стиль всего набора или 0 — частичный показ запрещён', async ({ page }) => {
+  await openApp(page);
+  const res = await page.evaluate(function () {
+    const pics = window.FoxScenes.PICS;
+    const ids = Object.keys(pics);
+    /* без подтверждённого единого стиля ни одна сцена не выводится */
+    const none = ids.every(function (id) {
+      const p = window.PHRASES.filter(function (x) { return String(x.id) === id; })[0];
+      return window.FoxScenes.img(p, 'in-row') === '';
+    });
+    return { unified: window.FoxScenes.unified(), style: window.FoxScenes.SET_STYLE, count: ids.length, none: none };
+  });
+  expect(res.count).toBeGreaterThanOrEqual(10);
+  expect(res.style).toBe('');
+  expect(res.unified).toBe(false);
+  expect(res.none).toBe(true);
+});

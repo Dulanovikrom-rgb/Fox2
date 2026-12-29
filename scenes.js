@@ -128,19 +128,24 @@ const FoxScenes=(()=>{
  /* Показ картинок-сцен (набор Pastelki) скрыт до подбора стиля: файлы scenes/ и список PICS остаются,
     генерация в CI не меняется. SVG-сцены forPhrase (спринт, тренажёры) — не из scenes/, их не трогаем. */
  const SHOW_PICS=false;
+ /* Правило «всё или ничего»: сцены показываются, только если ВЕСЬ набор в одном стиле
+    (одна палитра, один контур, один маскот). SET_STYLE — подтверждённый стиль всего набора;
+    пусто = единого стиля нет → не показываем ни одной сцены. Частичный показ запрещён. */
+ const SET_STYLE='';
+ function unified(){return !!SET_STYLE&&SHOW_PICS}
  /* FOX_SCENES_READY пишет build.js: только реально существующие файлы, без запросов за отсутствующими. */
  function src(p){
   var u=(p&&PICS[p.id])||'',ready=window.FOX_SCENES_READY;
   return u&&(!ready||ready.indexOf(u)>=0)?u:'';
  }
- /* img: разметка картинки для списков и подсказок; показ скрыт или нет сцены — пустая строка. */
+ /* img: разметка картинки для списков и подсказок; нет единого стиля всего набора или нет сцены — пустая строка. */
  function img(p,cls){
-  if(!SHOW_PICS)return '';
+  if(!unified())return '';
   var u=src(p);if(!u)return '';
   return '<img class="scene-pic'+(cls?' '+cls:'')+'" loading="lazy" decoding="async" width="512" height="512" src="'+u+'" alt="'+String(p.e.join(' ')).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">';
  }
  /* Файла нет или он не загрузился — убираем картинку, вёрстка остаётся прежней. */
  if(typeof document!=='undefined')document.addEventListener('error',function(e){var x=e.target;if(x&&x.classList&&x.classList.contains('scene-pic'))x.remove()},true);
- return{inject:inject,forPhrase:forPhrase,src:src,img:img,PICS:PICS};
+ return{inject:inject,forPhrase:forPhrase,src:src,img:img,PICS:PICS,unified:unified,SET_STYLE:SET_STYLE};
 })();
 window.FoxScenes=FoxScenes;
