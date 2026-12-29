@@ -125,13 +125,17 @@ const FoxScenes=(()=>{
    +'<g color="'+pal[0]+'"><use href="#i-'+(window.FoxIcons&&FoxIcons.has(motif)?motif:'chat')+'" x="76" y="36" width="88" height="88"/></g>'
    +'</svg>';
  }
+ /* Показ картинок-сцен (набор Pastelki) скрыт до подбора стиля: файлы scenes/ и список PICS остаются,
+    генерация в CI не меняется. SVG-сцены forPhrase (спринт, тренажёры) — не из scenes/, их не трогаем. */
+ const SHOW_PICS=false;
  /* FOX_SCENES_READY пишет build.js: только реально существующие файлы, без запросов за отсутствующими. */
  function src(p){
   var u=(p&&PICS[p.id])||'',ready=window.FOX_SCENES_READY;
   return u&&(!ready||ready.indexOf(u)>=0)?u:'';
  }
- /* img: разметка картинки для списков и подсказок; нет сцены — пустая строка. */
+ /* img: разметка картинки для списков и подсказок; показ скрыт или нет сцены — пустая строка. */
  function img(p,cls){
+  if(!SHOW_PICS)return '';
   var u=src(p);if(!u)return '';
   return '<img class="scene-pic'+(cls?' '+cls:'')+'" loading="lazy" decoding="async" width="512" height="512" src="'+u+'" alt="'+String(p.e.join(' ')).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">';
  }

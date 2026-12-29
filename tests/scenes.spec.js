@@ -1,4 +1,4 @@
-/* Картинки-сцены: список сцен, показ в «Материалах», скрытие отсутствующих. */
+/* Картинки-сцены: список сцен, показ скрыт до подбора стиля, отсутствие запросов к scenes/. */
 'use strict';
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
@@ -39,24 +39,21 @@ async function openTopic(page) {
   await page.click('[data-tp="' + topic + '"]');
 }
 
-test('сцены: картинка видна в «Материалах» с alt, без файла убирается', async ({ page }) => {
-  await openApp(page);
+test('сцены: показ картинок скрыт до подбора стиля, запросов к scenes/ нет', async ({ page }) => {
+  const errors = await openApp(page);
+  let reqs = 0;
+  page.on('request', function (r) { if (/\/scenes\/[^/]+\.webp/.test(r.url())) reqs++; });
   await page.route('**/scenes/*.webp', function (r) { return r.fulfill({ status: 200, contentType: 'image/png', body: PNG }); });
   await page.evaluate(function () { window.FOX_SCENES_READY = Object.values(window.FoxScenes.PICS); });
   await openTopic(page);
-  const img = page.locator('img.scene-pic[alt="It is cold"]');
-  await expect(img).toHaveCount(1);
-  await expect(img).toHaveAttribute('loading', 'lazy');
-
-  await page.unroute('**/scenes/*.webp');
-  await page.route('**/scenes/*.webp', function (r) { return r.fulfill({ status: 404, body: '' }); });
-  await page.reload();
-  await expect(page.locator('nav#nav button')).toHaveCount(5);
-  await page.evaluate(function () { window.FOX_SCENES_READY = Object.values(window.FoxScenes.PICS); });
-  await openTopic(page);
   await expect(page.locator('#app td[data-say="It is cold"]')).toHaveText('It is cold');
-  await page.locator('#app td[data-say="It is cold"]').scrollIntoViewIfNeeded();
-  await expect(page.locator('img.scene-pic[alt="It is cold"]')).toHaveCount(0);
+  await expect(page.locator('img.scene-pic')).toHaveCount(0);
+  /* «Слабые места» тоже без картинок */
+  await page.evaluate(function () { FoxProgress.bad(0); FoxScreens.setNav('prof'); });
+  await expect(page.locator('#weakbox')).toHaveCount(1);
+  await expect(page.locator('img.scene-pic')).toHaveCount(0);
+  expect(reqs).toBe(0);
+  expect(errors).toEqual([]);
 });
 
 test('сцены: пока файла нет в сборке, картинка не выводится', async ({ page }) => {
